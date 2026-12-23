@@ -1,0 +1,181 @@
+{
+ "format": "atlas-web-store",
+ "version": 2,
+ "data_rev": 7,
+ "last_saved_utc": 1797411614000,
+ "threads": [
+  {
+   "id": "t-sine",
+   "subject": "math",
+   "title": "Sine",
+   "kind": "lesson",
+   "topic": "sine",
+   "created_utc": 1797411601000,
+   "updated_utc": 1797411613000,
+   "archived": false
+  }
+ ],
+ "states": {
+  "t-sine": {
+   "thread_id": "t-sine",
+   "session_id": "s-sine.sine-210.guided",
+   "note": "",
+   "draft": "",
+   "scene": null,
+   "view": null,
+   "seq": 0,
+   "updated_utc": 1797411609000
+  }
+ },
+ "messages": [
+  {
+   "id": "m-a-1b55562b57d1f617996b01cf6126f8a2400e067a",
+   "thread_id": "t-sine",
+   "kind": "system",
+   "body": "",
+   "attachment": {
+    "attempt_id": "a-1b55562b57d1f617996b01cf6126f8a2400e067a",
+    "client_event": "c-1",
+    "correct": false,
+    "feedback": {
+     "kind": "wrong_choice"
+    },
+    "hints_at_submission": 0,
+    "misconception": {
+     "repair": "Below the horizontal axis every height is negative, whichever side of the circle the point is on.",
+     "tag": "quadrant-sign"
+    },
+    "session_id": "s-sine.sign-210.guided",
+    "solved": false
+   },
+   "status": "complete",
+   "ordinal": 1,
+   "attempt_id": "a-1b55562b57d1f617996b01cf6126f8a2400e067a",
+   "created_utc": 1797411605000
+  },
+  {
+   "id": "m-a-c9a48b7c3cf5b156f6976f7b9e537a8a0919d109",
+   "thread_id": "t-sine",
+   "kind": "system",
+   "body": "",
+   "attachment": {
+    "attempt_id": "a-c9a48b7c3cf5b156f6976f7b9e537a8a0919d109",
+    "client_event": "c-2",
+    "correct": true,
+    "feedback": {
+     "kind": "correct"
+    },
+    "hints_at_submission": 0,
+    "misconception": null,
+    "session_id": "s-sine.sign-210.guided",
+    "solved": true
+   },
+   "status": "complete",
+   "ordinal": 2,
+   "attempt_id": "a-c9a48b7c3cf5b156f6976f7b9e537a8a0919d109",
+   "created_utc": 1797411607000
+  },
+  {
+   "id": "m-a-368f17f4f95d87ef16919e1278ccb62beb347834",
+   "thread_id": "t-sine",
+   "kind": "system",
+   "body": "",
+   "attachment": {
+    "attempt_id": "a-368f17f4f95d87ef16919e1278ccb62beb347834",
+    "client_event": "c-3",
+    "correct": true,
+    "feedback": {
+     "kind": "correct"
+    },
+    "hints_at_submission": 1,
+    "misconception": null,
+    "session_id": "s-sine.sine-210.guided",
+    "solved": true
+   },
+   "status": "complete",
+   "ordinal": 3,
+   "attempt_id": "a-368f17f4f95d87ef16919e1278ccb62beb347834",
+   "created_utc": 1797411613000
+  }
+ ],
+ "notes": [],
+ "sessions": {
+  "s-sine.sign-210.guided": {
+   "thread_id": "t-sine",
+   "pack_id": "atlas.sine",
+   "pack_rev": 1,
+   "task_id": "sign-210",
+   "mode": "guided",
+   "seed": null,
+   "started_utc": 1797411603000,
+   "snapshot": "{\"id\":\"s-sine.sign-210.guided\",\"pack\":{\"id\":\"atlas.sine\",\"rev\":1,\"digest\":\"848f978df05b8dcbf178e2b5c0cb0e18b792dbf4618c9dde66550361ec3e34e3\"},\"task\":{\"id\":\"sign-210\",\"requires\":[\"sine-30\"],\"title\":\"Sign below the axis\",\"prompt\":\"At 210 degrees the point lies below the horizontal axis, on the left. What is the sign of sin 210°?\",\"hint\":\"The sine is a height. What is the sign of a height below the horizontal axis?\",\"scene\":null,\"answer\":{\"kind\":\"keyed_choice\",\"options\":[{\"key\":\"pos\",\"text\":\"Positive\"},{\"key\":\"neg\",\"text\":\"Negative\"},{\"key\":\"zero\",\"text\":\"Zero\"}],\"correct\":\"neg\"},\"misconceptions\":[{\"tag\":\"quadrant-sign\",\"repair\":\"Below the horizontal axis every height is negative, whichever side of the circle the point is on.\",\"answers\":[{\"kind\":\"choice\",\"key\":\"pos\"}]}],\"sources\":[]},\"mode\":\"guided\",\"seed\":1410006872107097583,\"draft_seq\":0,\"draft\":null,\"hints\":[],\"attempts\":[{\"id\":\"a-1b55562b57d1f617996b01cf6126f8a2400e067a\",\"client_event\":\"c-1\",\"mode\":\"practice\",\"answer\":{\"kind\":\"choice\",\"key\":\"pos\"},\"answer_digest\":\"24345e82f2f8dd60245fbdd4b6f7f35f51330571ab2a6d0fbc942e67a4ffd297\",\"correct\":false,\"feedback\":{\"kind\":\"wrong_choice\"},\"hints\":0,\"solution_seen\":false,\"misconception\":\"quadrant-sign\",\"ordinal\":1,\"submitted_utc\":1797411605000},{\"id\":\"a-c9a48b7c3cf5b156f6976f7b9e537a8a0919d109\",\"client_event\":\"c-2\",\"mode\":\"practice\",\"answer\":{\"kind\":\"choice\",\"key\":\"neg\"},\"answer_digest\":\"b561c68043eb7ba005802885d25beeb825c644aacb762da9f59bbe69f736db5c\",\"correct\":true,\"feedback\":{\"kind\":\"correct\"},\"hints\":0,\"solution_seen\":false,\"misconception\":null,\"ordinal\":2,\"submitted_utc\":1797411607000}]}"
+  },
+  "s-sine.sine-210.guided": {
+   "thread_id": "t-sine",
+   "pack_id": "atlas.sine",
+   "pack_rev": 1,
+   "task_id": "sine-210",
+   "mode": "guided",
+   "seed": null,
+   "started_utc": 1797411609000,
+   "snapshot": "{\"id\":\"s-sine.sine-210.guided\",\"pack\":{\"id\":\"atlas.sine\",\"rev\":1,\"digest\":\"848f978df05b8dcbf178e2b5c0cb0e18b792dbf4618c9dde66550361ec3e34e3\"},\"task\":{\"id\":\"sine-210\",\"requires\":[\"sign-210\"],\"title\":\"Sine of 210 degrees\",\"prompt\":\"What is sin 210°?\",\"hint\":\"210 degrees is 30 degrees past the half turn: the height has the size of sin 30° and the sign of the lower half.\",\"scene\":null,\"answer\":{\"kind\":\"numeric\",\"value\":-0.5,\"tolerance\":0.005,\"rel_tolerance\":0.0},\"misconceptions\":[{\"tag\":\"quadrant-sign\",\"repair\":\"The size is right, but the point is below the horizontal axis, so its height is negative.\",\"answers\":[{\"kind\":\"numeric\",\"value\":0.5}]}],\"sources\":[]},\"mode\":\"guided\",\"seed\":2546631056343905548,\"draft_seq\":0,\"draft\":null,\"hints\":[{\"level\":\"worked_example\",\"at\":1797411611000,\"after_attempts\":0}],\"attempts\":[{\"id\":\"a-368f17f4f95d87ef16919e1278ccb62beb347834\",\"client_event\":\"c-3\",\"mode\":\"practice\",\"answer\":{\"kind\":\"numeric\",\"value\":-0.5},\"answer_digest\":\"e4d9456f90e5e5b917691b559f599425380f86cee633e0c8f19ac9608f7ccbe3\",\"correct\":true,\"feedback\":{\"kind\":\"correct\"},\"hints\":1,\"solution_seen\":true,\"misconception\":null,\"ordinal\":1,\"submitted_utc\":1797411613000}]}"
+  }
+ },
+ "runs": {},
+ "plan": {
+  "revisions": [],
+  "active": null
+ },
+ "preferences": {},
+ "reviews": [
+  {
+   "skill": "atlas.sine/sign-210",
+   "memory": {
+    "due_utc": 1797498007000,
+    "first_success_utc": 1797411607000,
+    "lapses": 0,
+    "last_grade": "after_retries",
+    "last_utc": 1797411607000,
+    "memory": {
+     "difficulty": 5.112170705601055,
+     "stability": 1.2931
+    },
+    "reps": 1,
+    "scheduler": {
+     "name": "fsrs",
+     "params": "w=0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542;retention=0.9;max_interval_days=36500",
+     "version": 6
+    }
+   }
+  },
+  {
+   "skill": "atlas.sine/sine-210",
+   "memory": {
+    "due_utc": 1797498013000,
+    "lapses": 1,
+    "last_grade": "assisted",
+    "last_utc": 1797411613000,
+    "memory": {
+     "difficulty": 6.4133,
+     "stability": 0.212
+    },
+    "reps": 1,
+    "scheduler": {
+     "name": "fsrs",
+     "params": "w=0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542;retention=0.9;max_interval_days=36500",
+     "version": 6
+    }
+   }
+  }
+ ],
+ "review_answers": {},
+ "evidence": {
+  "attempt:a-c9a48b7c3cf5b156f6976f7b9e537a8a0919d109": {
+   "attempt_id": "a-c9a48b7c3cf5b156f6976f7b9e537a8a0919d109",
+   "confidence": 3,
+   "reasoning": "Negative because it's on the left",
+   "recorded_utc": 1797411607000,
+   "topic": "atlas.sine"
+  }
+ }
+}

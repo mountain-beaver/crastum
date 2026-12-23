@@ -1,0 +1,20 @@
+{
+  "goal-only-guessable.json": [
+    {
+      "code": "goal_only_guessable",
+      "path": "/goals/1"
+    }
+  ],
+  "too-few-tasks.json": [
+    {
+      "code": "generated_task_count",
+      "path": "/tasks"
+    }
+  ],
+  "too-many-tasks.json": [
+    {
+      "code": "generated_task_count",
+      "path": "/tasks"
+    }
+  ]
+}

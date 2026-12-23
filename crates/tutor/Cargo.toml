@@ -1,0 +1,82 @@
+[package]
+name = "atlas-tutor"
+description = "Atlas tutor: skill registry, mode gating, consent, output contracts, local tutor and model adapters (stage 05)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+# Every dependency is recorded with its reason in docs/dependencies.md (checked by gate 05).
+#
+# Without default features the crate is pure (registry, policy, consent, contracts, the
+# local tutor, slots and the meter) and builds for wasm32 like atlas-core. The `adapters`
+# feature adds the network and CLI adapters (native host only).
+[features]
+default = ["adapters"]
+adapters = ["dep:tokio", "dep:reqwest", "dep:rustls", "dep:futures-util", "dep:tempfile", "dep:process-wrap"]
+
+[dependencies]
+atlas-core.workspace = true
+serde.workspace = true
+serde_json = "1.0.157"
+thiserror = { version = "2.0.21", default-features = false }
+
+tokio = { version = "1.54.2", optional = true, default-features = false, features = ["rt", "time", "process", "io-util", "sync", "macros"] }
+futures-util = { version = "0.3.34", optional = true, default-features = false, features = ["std"] }
+tempfile = { version = "3.27.0", optional = true }
+# rustls (TLS in Rust), streaming bodies, no system
+# proxy lookup (a proxy would be an unapproved destination), no redirects (set per client).
+reqwest = { version = "0.13.5", optional = true, default-features = false, features = ["rustls-no-provider", "stream", "http2"] }
+# The ring crypto provider for rustls: pure Rust and assembly, no CMake or NASM on Windows
+# and macOS CI (aws-lc-sys would need them).
+rustls = { version = "0.23.46", optional = true, default-features = false, features = ["ring", "std", "tls12", "logging"] }
+
+# Windows only: a CLI runs in a Job Object that ends its whole process tree (D-108). A safe
+# API, so this crate keeps `forbid(unsafe_code)`; Unix uses a process group.
+[target.'cfg(windows)'.dependencies]
+process-wrap = { version = "11.1.0", optional = true, default-features = false, features = ["tokio1", "job-object", "kill-on-drop", "creation-flags"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.2", default-features = false, features = ["rt-multi-thread", "net", "macros", "time", "io-util"] }
+
+[lints]
+workspace = true
+
+# Adapter suites need the adapters; the pure build (--no-default-features) skips them.
+[[test]]
+name = "fixture_http"
+required-features = ["adapters"]
+
+[[test]]
+name = "fake_cli"
+required-features = ["adapters"]
+
+[[test]]
+name = "runner"
+required-features = ["adapters"]
+
+# Stage 05b: the repair loop over adapters (the pure `generate` suite needs no feature).
+[[test]]
+name = "draft_loop"
+required-features = ["adapters"]
+
+# Stage 05ui: stable reason codes of the adapter outcomes and their docs table.
+[[test]]
+name = "reason_codes"
+required-features = ["adapters"]
+
+# Live provider checks (automation/lib/live_05.sh); never part of the gate.
+[[example]]
+name = "live"
+required-features = ["adapters"]
+
+# Stage 05b live check: one pack draft on local Ollama (automation/lib/live_05b.sh).
+[[example]]
+name = "draft_live"
+required-features = ["adapters"]

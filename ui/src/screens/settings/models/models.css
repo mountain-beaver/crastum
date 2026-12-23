@@ -1,0 +1,119 @@
+/* Settings > AI & Tutor: the flat groups its parts share (the frame is in ../page.css). */
+.m-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--control-h-sm);
+  margin-bottom: var(--space-2);
+  padding: 0 2px;
+}
+
+.m-title {
+  color: var(--text-muted);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+}
+
+/* A row of a group: never a card of its own. */
+.m-card {
+  min-width: 0;
+  padding: 14px var(--space-4);
+}
+
+.m-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.m-name {
+  color: var(--text-strong);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.m-fact,
+.m-bad,
+.m-ok {
+  font-size: var(--text-meta);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+}
+
+.m-fact {
+  color: var(--text-muted);
+}
+
+.m-bad {
+  color: var(--danger);
+}
+
+.m-ok {
+  color: var(--success);
+}
+
+.m-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.m-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: var(--border) solid var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+
+.m-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.m-badge .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.m-input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-h);
+  padding: 0 var(--space-3);
+  border: var(--border) solid var(--control-border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text-strong);
+  font-size: var(--text-small);
+}
+
+.m-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.m-mono {
+  font-family: var(--font-mono);
+}
+
+/* A busy control keeps its focus, so it is marked instead of disabled. */
+.models [aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .m-input {
+    font-size: 16px;
+  }
+}

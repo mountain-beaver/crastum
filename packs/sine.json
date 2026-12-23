@@ -1,0 +1,134 @@
+{
+  "schema": 2,
+  "id": "atlas.sine",
+  "rev": 1,
+  "locale": "en",
+  "title": "Sine and the unit circle",
+  "goals": ["sine-210", "same-sine", "full-turn"],
+  "tasks": [
+    {
+      "id": "highest-point",
+      "title": "Find the highest point",
+      "prompt": "Drag the point around the unit circle to where its height above the horizontal axis is greatest.",
+      "hint": "The height of the point is its sine. Where on the circle is the point highest?",
+      "scene": {
+        "kind": "unit_circle",
+        "params": [0],
+        "table": {
+          "caption": "Height of the point on the unit circle at selected angles",
+          "columns": ["angle (degrees)", "height (sine)"],
+          "rows": [[0, 0], [30, 0.5], [60, 0.866], [180, 0], [270, -1]]
+        }
+      },
+      "answer": { "kind": "scene", "goal": [90] },
+      "misconceptions": [
+        {
+          "tag": "largest-angle-highest",
+          "repair": "The height depends on where the point is, not on how large the angle is: at 360 degrees the point is back where it started.",
+          "answers": [[360]]
+        }
+      ]
+    },
+    {
+      "id": "sine-30",
+      "requires": ["highest-point"],
+      "title": "Read the sine at 30 degrees",
+      "prompt": "The point sits at 30 degrees. What is its height, sin 30°?",
+      "hint": "In the right triangle under the point, the side opposite a 30 degree angle is half of the radius.",
+      "scene": {
+        "kind": "unit_circle",
+        "params": [30],
+        "table": {
+          "caption": "Height of the point at the quarter turns",
+          "columns": ["angle (degrees)", "height (sine)"],
+          "rows": [[0, 0], [90, 1], [180, 0], [270, -1]]
+        }
+      },
+      "answer": { "kind": "numeric", "value": 0.5, "abs_tol": 0.005 },
+      "misconceptions": [
+        {
+          "tag": "cosine-for-sine",
+          "repair": "The sine is the vertical height of the point. The horizontal distance from the centre is the cosine.",
+          "answers": [0.866]
+        }
+      ]
+    },
+    {
+      "id": "sign-210",
+      "requires": ["sine-30"],
+      "title": "Sign below the axis",
+      "prompt": "At 210 degrees the point lies below the horizontal axis, on the left. What is the sign of sin 210°?",
+      "hint": "The sine is a height. What is the sign of a height below the horizontal axis?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "pos", "text": "Positive" },
+          { "key": "neg", "text": "Negative" },
+          { "key": "zero", "text": "Zero" }
+        ],
+        "correct": "neg"
+      },
+      "misconceptions": [
+        {
+          "tag": "quadrant-sign",
+          "repair": "Below the horizontal axis every height is negative, whichever side of the circle the point is on.",
+          "answers": ["pos"]
+        }
+      ]
+    },
+    {
+      "id": "sine-210",
+      "requires": ["sign-210"],
+      "title": "Sine of 210 degrees",
+      "prompt": "What is sin 210°?",
+      "hint": "210 degrees is 30 degrees past the half turn: the height has the size of sin 30° and the sign of the lower half.",
+      "answer": { "kind": "numeric", "value": -0.5, "abs_tol": 0.005 },
+      "misconceptions": [
+        {
+          "tag": "quadrant-sign",
+          "repair": "The size is right, but the point is below the horizontal axis, so its height is negative.",
+          "answers": [0.5]
+        }
+      ]
+    },
+    {
+      "id": "same-sine",
+      "requires": ["sine-30"],
+      "title": "Angles with the same height",
+      "prompt": "Select every angle whose sine equals sin 30°.",
+      "hint": "Mirror the point at 30 degrees across the vertical axis, and add full turns.",
+      "answer": {
+        "kind": "multi_select",
+        "options": [
+          { "key": "a150", "text": "150°" },
+          { "key": "a210", "text": "210°" },
+          { "key": "a330", "text": "330°" },
+          { "key": "a390", "text": "390°" }
+        ],
+        "correct": ["a150", "a390"]
+      },
+      "misconceptions": [
+        {
+          "tag": "reflect-across-horizontal-axis",
+          "repair": "Mirroring across the horizontal axis flips the sign of the height. Mirroring across the vertical axis (180° minus the angle) keeps it.",
+          "answers": [["a330"], ["a150", "a330"]]
+        }
+      ]
+    },
+    {
+      "id": "full-turn",
+      "requires": ["highest-point"],
+      "title": "After a full turn",
+      "prompt": "True or false: sin 360° equals sin 0°.",
+      "hint": "Where is the point after one full turn?",
+      "answer": { "kind": "boolean", "value": true },
+      "misconceptions": [
+        {
+          "tag": "largest-angle-highest",
+          "repair": "After a full turn the point is back where it started, so its height is the same.",
+          "answers": [false]
+        }
+      ]
+    }
+  ]
+}

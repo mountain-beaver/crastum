@@ -1,0 +1,225 @@
+{
+  "schema": 2,
+  "id": "draft.photosynthesis",
+  "rev": 1,
+  "locale": "en",
+  "title": "Photosynthesis basics",
+  "goals": [
+    "step-9"
+  ],
+  "sources": [
+    {
+      "id": "textbook",
+      "title": "Biology textbook, chapter 8",
+      "excerpts": [
+        {
+          "id": "eq",
+          "text": "6 CO2 + 6 H2O -> C6H12O6 + 6 O2",
+          "location": {
+            "pages": [
+              112,
+              113
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "step-1",
+      "title": "Step 1",
+      "prompt": "How many CO2 molecules are used by 1 glucose molecules?",
+      "hint": "Multiply by the six carbon atoms in one glucose.",
+      "answer": {
+        "kind": "integer",
+        "value": 6
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "title": "Step 2",
+      "prompt": "How many CO2 molecules are used by 2 glucose molecules?",
+      "hint": "Multiply by the six carbon atoms in one glucose.",
+      "answer": {
+        "kind": "integer",
+        "value": 12
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            2
+          ]
+        }
+      ],
+      "requires": [
+        "step-1"
+      ]
+    },
+    {
+      "id": "step-3",
+      "title": "Step 3",
+      "prompt": "How many CO2 molecules are used by 3 glucose molecules?",
+      "hint": "Multiply by the six carbon atoms in one glucose.",
+      "answer": {
+        "kind": "integer",
+        "value": 18
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            3
+          ]
+        }
+      ],
+      "requires": [
+        "step-2"
+      ]
+    },
+    {
+      "id": "step-4",
+      "title": "Step 4",
+      "prompt": "How many CO2 molecules are used by 4 glucose molecules?",
+      "hint": "Multiply by the six carbon atoms in one glucose.",
+      "answer": {
+        "kind": "integer",
+        "value": 24
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            4
+          ]
+        }
+      ],
+      "requires": [
+        "step-3"
+      ]
+    },
+    {
+      "id": "step-5",
+      "title": "Step 5",
+      "prompt": "How many CO2 molecules are used by 5 glucose molecules?",
+      "hint": "Multiply by the six carbon atoms in one glucose.",
+      "answer": {
+        "kind": "integer",
+        "value": 30
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            5
+          ]
+        }
+      ],
+      "requires": [
+        "step-4"
+      ]
+    },
+    {
+      "id": "step-6",
+      "title": "Step 6",
+      "prompt": "How many CO2 molecules are used by 6 glucose molecules?",
+      "hint": "Multiply by the six carbon atoms in one glucose.",
+      "answer": {
+        "kind": "integer",
+        "value": 36
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            6
+          ]
+        }
+      ],
+      "requires": [
+        "step-5"
+      ]
+    },
+    {
+      "id": "step-7",
+      "title": "Step 7",
+      "prompt": "How many CO2 molecules are used by 7 glucose molecules?",
+      "hint": "Multiply by the six carbon atoms in one glucose.",
+      "answer": {
+        "kind": "integer",
+        "value": 42
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            7
+          ]
+        }
+      ],
+      "requires": [
+        "step-6"
+      ]
+    },
+    {
+      "id": "step-8",
+      "title": "Step 8",
+      "prompt": "How many CO2 molecules are used by 8 glucose molecules?",
+      "hint": "Multiply by the six carbon atoms in one glucose.",
+      "answer": {
+        "kind": "integer",
+        "value": 48
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            8
+          ]
+        }
+      ],
+      "requires": [
+        "step-7"
+      ]
+    },
+    {
+      "id": "step-9",
+      "title": "Step 9",
+      "prompt": "How many CO2 molecules are used by 9 glucose molecules?",
+      "hint": "Multiply by the six carbon atoms in one glucose.",
+      "answer": {
+        "kind": "integer",
+        "value": 54
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            9
+          ]
+        }
+      ],
+      "requires": [
+        "step-8"
+      ]
+    }
+  ]
+}

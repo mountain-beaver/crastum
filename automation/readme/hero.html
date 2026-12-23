@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Inter;src:url(inter-latin.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:740px;height:540px;overflow:hidden;font-family:Inter;background:transparent}
+#f{position:relative;width:740px;height:540px;overflow:hidden;border-radius:16px;background:var(--bg)}.dark{--bg:#121316}.light{--bg:#E9ECF2}
+#band{position:absolute;inset:0 0 auto;height:92px;overflow:hidden;z-index:3}
+.b{position:absolute;inset:0;padding:0 30px;display:flex;align-items:center;justify-content:space-between;color:#0D1626;font-size:39px;font-weight:680;letter-spacing:-.04em;white-space:nowrap}
+.b i{font:560 19px Inter;letter-spacing:-.01em;font-style:normal}
+#s{position:absolute;inset:92px 0 0;overflow:hidden}.p{position:absolute;inset:0;overflow:hidden}.p img{position:absolute}
+#wheel{width:740px;left:0;top:0}.box{position:absolute;left:28px;width:1001px;overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px #8885}.box img{position:static;display:block;width:1001px}
+</style><div id=f><div id=s><div class=p id=p0><img id=wheel></div><div class=p id=p1><div class=box id=c1><img id=i1></div></div><div class=p id=p2><div class=box id=c2><img id=i2></div></div></div>
+<div id=band><div class=b id=b0 style="background:#FFB296">The cabin’s height is the sine.</div><div class=b id=b1 style="background:#66F0D0">Today, it asks you.</div><div class=b id=b2 style="background:#FFDC8C">Tomorrow, it asks again.</div></div></div>
+<script>
+const $=i=>document.getElementById(i),T=new URLSearchParams(location.search).get('t');$('f').className=T;
+const N=[...Array(181).keys()].map(i=>T+'/test_wheel/wheel-'+String(i*2).padStart(3,'0')+'.png'),C=k=>T+'/test_cards/'+k+'.png',pre=[];
+window.ready=Promise.all(N.concat(['check-0','check-1','check-2','review-0'].map(C)).map(n=>{const i=new Image;i.src=n;pre.push(i);return i.decode()}));
+const cl=x=>Math.max(0,Math.min(1,x)),io=x=>{x=cl(x);return x*x*(3-2*x)};
+// 0.5 at 40 deg · to 140 · 0.6 there | 2.2 the question | 3.1 correct | 4.6 tomorrow, no answer | 7.3 the turn is finished | 10 loop
+const A=2.2,B=4.6,D=7.3,X=.24;window.DUR=10;
+const S=1.72,TOP=20,Q=[93,59.2]; // scale of the cards; the line of the question in each, CSS px of the app
+$('c1').style.top=TOP+'px';$('c2').style.top=TOP+(Q[0]-Q[1])*S+'px';
+window.draw=async t=>{
+ const a=t<A+X?40+100*io((t-.5)/1.1):t<D?140:(140+260*io((t-D)/2.6))%360;
+ $('wheel').src=N[Math.min(180,Math.round(a/2))];
+ // the wheel slides away and comes back; the two questions change in place
+ const w=t<D?-io((t-A)/X):-1+io((t-D)/X);$('p0').style.transform=`translateY(${w*100}%)`;$('p0').style.zIndex=2;$('p0').style.background='var(--bg)';
+ const m=io((t-B)/X);$('p1').style.opacity=t<A?0:1;$('p2').style.opacity=t<B?0:m;$('p2').style.background='var(--bg)';
+ const n=t<A+X/2?0:t<B+X/2?1:t<D+X/2?2:0;for(let i=0;i<3;i++)$('b'+i).style.visibility=i==n?'visible':'hidden';
+ $('i1').src=C(t<2.75?'check-0':t<3.1?'check-1':'check-2');$('i2').src=C('review-0');
+ await Promise.all([$('wheel').decode(),$('i1').decode(),$('i2').decode()]);
+}
+</script>

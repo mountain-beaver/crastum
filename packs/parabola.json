@@ -1,0 +1,117 @@
+{
+  "schema": 2,
+  "id": "atlas.parabola",
+  "rev": 1,
+  "locale": "en",
+  "title": "Shifting a parabola",
+  "goals": ["write-shifted", "turn-over"],
+  "tasks": [
+    {
+      "id": "shift-right-down",
+      "title": "Move the vertex",
+      "prompt": "Start from y = x². Move the vertex two units right and one unit down. Keep the opening unchanged.",
+      "hint": "In y = a(x − h)² + k the vertex sits at (h, k).",
+      "scene": {
+        "kind": "vertex_form",
+        "params": [2, 0, 0],
+        "table": {
+          "caption": "Points on y = x²",
+          "columns": ["x", "y"],
+          "rows": [[-2, 4], [-1, 1], [0, 0], [1, 1], [2, 4]]
+        }
+      },
+      "answer": { "kind": "scene", "goal": [2, 2, -1] },
+      "misconceptions": [
+        {
+          "tag": "sign-of-h",
+          "repair": "Inside the bracket the sign flips: (x − 2)² is zero at x = 2, so the curve moves to the right.",
+          "answers": [[2, -2, -1]]
+        }
+      ]
+    },
+    {
+      "id": "vertex-x",
+      "requires": ["shift-right-down"],
+      "title": "Read the vertex",
+      "prompt": "For y = (x − 3)² + 1, what is the x-coordinate of the vertex?",
+      "hint": "The square is smallest, zero, where the bracket is zero.",
+      "answer": { "kind": "integer", "value": 3 },
+      "misconceptions": [
+        {
+          "tag": "sign-of-h",
+          "repair": "The bracket (x − 3) is zero at x = 3, not at x = −3.",
+          "answers": [-3]
+        }
+      ]
+    },
+    {
+      "id": "value-at-4",
+      "requires": ["vertex-x"],
+      "title": "Evaluate the shifted curve",
+      "prompt": "For y = (x − 2)² − 1, what is y at x = 4?",
+      "hint": "Work inside out: first the bracket, then the square, then the shift.",
+      "answer": { "kind": "numeric", "value": 3 },
+      "misconceptions": [
+        {
+          "tag": "sign-of-h",
+          "repair": "Subtract inside the bracket: 4 − 2, not 4 + 2.",
+          "answers": [35]
+        },
+        {
+          "tag": "forgot-square",
+          "repair": "Square the bracket before subtracting the shift.",
+          "answers": [1]
+        }
+      ]
+    },
+    {
+      "id": "turn-over",
+      "requires": ["shift-right-down"],
+      "title": "Turn it over",
+      "prompt": "Which change turns y = x² upside down without moving its vertex?",
+      "hint": "Which number multiplies the whole square?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "neg-a", "text": "Make a negative" },
+          { "key": "neg-h", "text": "Make h negative" },
+          { "key": "neg-k", "text": "Make k negative" }
+        ],
+        "correct": "neg-a"
+      },
+      "misconceptions": [
+        {
+          "tag": "k-flips",
+          "repair": "k moves the curve up or down. Only the sign of a decides whether it opens up or down.",
+          "answers": ["neg-k"]
+        }
+      ]
+    },
+    {
+      "id": "write-shifted",
+      "requires": ["value-at-4"],
+      "title": "Write the shifted curve",
+      "prompt": "Write y for the curve y = x² moved two units right and one unit down, as an expression in x.",
+      "hint": "Replace x by (x − h) and add k.",
+      "scene": {
+        "kind": "function_plot",
+        "expr": "x^2",
+        "x": [-4, 4],
+        "y": [-2, 10],
+        "table": {
+          "caption": "The starting curve y = x²",
+          "columns": ["x", "y"],
+          "rows": [[-2, 4], [0, 0], [2, 4], [3, 9]]
+        }
+      },
+      "answer": { "kind": "expression", "expr": "(x-2)^2-1", "vars": { "x": [-5, 5] } },
+      "misconceptions": [
+        {
+          "tag": "sign-of-h",
+          "repair": "Moving right by 2 means (x − 2): the curve reaches the old vertex height when x − 2 = 0.",
+          "answers": ["(x+2)^2-1"]
+        }
+      ]
+    }
+  ]
+}

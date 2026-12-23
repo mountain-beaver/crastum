@@ -1,0 +1,168 @@
+{
+  "bad-choice.json": [
+    {
+      "code": "duplicate_key",
+      "path": "/tasks/0/answer/options/1/key"
+    },
+    {
+      "code": "unknown_key",
+      "path": "/tasks/0/answer/correct"
+    }
+  ],
+  "cycle.json": [
+    {
+      "code": "prerequisite_cycle",
+      "path": "/tasks/0/requires"
+    },
+    {
+      "code": "goal_unreachable",
+      "path": "/goals/0"
+    }
+  ],
+  "forbidden-expression.json": [
+    {
+      "code": "expr_forbidden_token",
+      "path": "/tasks/1/answer/expr"
+    }
+  ],
+  "free-text-answer.json": [
+    {
+      "code": "unknown_answer_kind",
+      "path": "/tasks/1/answer/kind"
+    }
+  ],
+  "misconception-correct.json": [
+    {
+      "code": "misconception_answer_correct",
+      "path": "/tasks/1/misconceptions/0/answers/0"
+    }
+  ],
+  "missing-contract.json": [
+    {
+      "code": "answer_missing",
+      "path": "/tasks/1/answer"
+    }
+  ],
+  "missing-table.json": [
+    {
+      "code": "table_missing",
+      "path": "/tasks/0/scene/table"
+    }
+  ],
+  "orphan-task.json": [
+    {
+      "code": "orphan_task",
+      "path": "/tasks/2"
+    }
+  ],
+  "param-out-of-range.json": [
+    {
+      "code": "param_out_of_range",
+      "path": "/tasks/0/scene/params"
+    }
+  ],
+  "plot-reveals-answer.json": [
+    {
+      "code": "scene_reveals_answer",
+      "path": "/tasks/1/scene/expr"
+    }
+  ],
+  "schema-as-string.json": [
+    {
+      "code": "unsupported_schema",
+      "path": "/schema"
+    }
+  ],
+  "sequence-not-permutation.json": [
+    {
+      "code": "not_a_permutation",
+      "path": "/tasks/0/answer/order"
+    }
+  ],
+  "several-defects.json": [
+    {
+      "code": "zero_revision",
+      "path": "/rev"
+    },
+    {
+      "code": "invalid_locale",
+      "path": "/locale"
+    },
+    {
+      "code": "number_out_of_range",
+      "path": "/tasks/1/answer/abs_tol"
+    },
+    {
+      "code": "invalid_unit",
+      "path": "/tasks/1/answer/unit"
+    },
+    {
+      "code": "duplicate_goal",
+      "path": "/goals/1"
+    }
+  ],
+  "table-mismatch.json": [
+    {
+      "code": "table_mismatch",
+      "path": "/tasks/0/scene/table/rows/1/1"
+    }
+  ],
+  "too-deep.json": [
+    {
+      "code": "too_deep",
+      "path": ""
+    }
+  ],
+  "trailing-comma.json": [
+    {
+      "code": "json_syntax",
+      "path": ""
+    }
+  ],
+  "unknown-excerpt.json": [
+    {
+      "code": "unknown_excerpt",
+      "path": "/tasks/0/sources/0/excerpt"
+    },
+    {
+      "code": "location_outside_excerpt",
+      "path": "/tasks/0/sources/1/location"
+    }
+  ],
+  "unknown-fields.json": [
+    {
+      "code": "unknown_field",
+      "path": "/difficulty"
+    },
+    {
+      "code": "unknown_field",
+      "path": "/tasks/0/explanation_html"
+    },
+    {
+      "code": "unknown_field",
+      "path": "/tasks/1/answer/tolerance"
+    }
+  ],
+  "unknown-function.json": [
+    {
+      "code": "expr_unknown_name",
+      "path": "/tasks/1/answer/expr"
+    }
+  ],
+  "unknown-scene.json": [
+    {
+      "code": "unknown_scene",
+      "path": "/tasks/0/scene/kind"
+    }
+  ],
+  "unreachable-goal.json": [
+    {
+      "code": "unknown_prerequisite",
+      "path": "/tasks/1/requires/1"
+    },
+    {
+      "code": "goal_unreachable",
+      "path": "/goals/0"
+    }
+  ]
+}

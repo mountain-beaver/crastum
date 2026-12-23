@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-chat-approve-and-send"
+description = "Enables the chat_approve_and_send command without any pre-configured scope."
+commands.allow = ["chat_approve_and_send"]
+
+[[permission]]
+identifier = "deny-chat-approve-and-send"
+description = "Denies the chat_approve_and_send command without any pre-configured scope."
+commands.deny = ["chat_approve_and_send"]

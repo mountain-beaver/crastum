@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tutor-key-set"
+description = "Enables the tutor_key_set command without any pre-configured scope."
+commands.allow = ["tutor_key_set"]
+
+[[permission]]
+identifier = "deny-tutor-key-set"
+description = "Denies the tutor_key_set command without any pre-configured scope."
+commands.deny = ["tutor_key_set"]

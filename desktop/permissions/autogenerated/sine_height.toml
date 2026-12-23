@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sine-height"
+description = "Enables the sine_height command without any pre-configured scope."
+commands.allow = ["sine_height"]
+
+[[permission]]
+identifier = "deny-sine-height"
+description = "Denies the sine_height command without any pre-configured scope."
+commands.deny = ["sine_height"]

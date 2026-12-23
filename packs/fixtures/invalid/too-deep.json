@@ -1,0 +1,1 @@
+{"schema": 2, "id": "draft.deep", "rev": 1, "locale": "en", "title": "Deep", "goals": ["a"], "tasks": [{"id": "a", "title": "A", "prompt": "P", "hint": "H", "answer": {"kind": "integer", "value": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}}]}

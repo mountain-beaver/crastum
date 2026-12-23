@@ -1,0 +1,58 @@
+{
+  "schema": 2,
+  "id": "{{pack_id}}",
+  "rev": 1,
+  "locale": "en",
+  "title": "Percentages in four steps",
+  "goals": ["percent-expr"],
+  "tasks": [
+    {
+      "id": "percent-of",
+      "title": "Take a percentage",
+      "prompt": "What is 20% of 50?",
+      "hint": "20% is one fifth.",
+      "answer": { "kind": "numeric", "value": 10, "abs_tol": 0.001 },
+      "misconceptions": [
+        { "tag": "percent-as-number", "repair": "20% of 50 is 20 hundredths of 50, not 20.", "answers": [20] }
+      ]
+    },
+    {
+      "id": "percent-change",
+      "requires": ["percent-of"],
+      "title": "Percent change",
+      "prompt": "A price rises from 40 to 50. By what percent did it rise?",
+      "hint": "Divide the rise by the old price.",
+      "answer": { "kind": "numeric", "value": 25, "abs_tol": 0.001, "unit": "%" },
+      "misconceptions": [
+        { "tag": "divide-by-new", "repair": "Divide the rise by the old price, 40, not the new one.", "answers": [20] }
+      ]
+    },
+    {
+      "id": "percent-compare",
+      "requires": ["percent-of"],
+      "title": "Compare two percentages",
+      "prompt": "Which is larger: 30% of 60 or 60% of 30?",
+      "hint": "Both are 30 times 60 divided by 100.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "first", "text": "30% of 60" },
+          { "key": "second", "text": "60% of 30" },
+          { "key": "equal", "text": "They are equal" }
+        ],
+        "correct": "equal"
+      }
+    },
+    {
+      "id": "percent-expr",
+      "requires": ["percent-change", "percent-compare"],
+      "title": "Write a percentage",
+      "prompt": "Write 15% of x as an expression in x.",
+      "hint": "15% is 15 hundredths.",
+      "answer": { "kind": "expression", "expr": "0.15*x", "vars": { "x": [0, 100] } },
+      "misconceptions": [
+        { "tag": "percent-as-number", "repair": "15% means 15 hundredths, so multiply by 0.15.", "answers": ["15*x"] }
+      ]
+    }
+  ]
+}

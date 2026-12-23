@@ -1,0 +1,126 @@
+{
+  "schema": 2,
+  "id": "atlas.harmonic",
+  "rev": 1,
+  "locale": "en",
+  "title": "Harmonic motion",
+  "goals": ["write-motion", "fastest-point", "amplitude-period"],
+  "tasks": [
+    {
+      "id": "centre-moving-down",
+      "title": "Through the centre, downward",
+      "prompt": "The displacement of the mass is its amplitude times the sine of the phase. Set the phase at which the mass passes the centre moving downward.",
+      "hint": "At the centre the displacement is zero. Is it about to grow or to shrink?",
+      "scene": {
+        "kind": "harmonic",
+        "params": [90],
+        "table": {
+          "caption": "Displacement as a fraction of the amplitude over one cycle",
+          "columns": ["phase (degrees)", "displacement / amplitude"],
+          "rows": [[0, 0], [90, 1], [180, 0], [270, -1], [360, 0]]
+        }
+      },
+      "answer": { "kind": "scene", "goal": [180] },
+      "misconceptions": [
+        {
+          "tag": "direction-at-centre",
+          "repair": "The mass passes the centre twice per cycle. Check whether the displacement is about to become positive or negative.",
+          "answers": [[0]]
+        }
+      ]
+    },
+    {
+      "id": "period",
+      "title": "Period from a count",
+      "prompt": "A mass on a spring completes 5 full oscillations in 10 seconds. What is its period?",
+      "hint": "The period is the time one full oscillation takes.",
+      "answer": { "kind": "numeric", "value": 2, "abs_tol": 0.001, "unit": "s" },
+      "misconceptions": [
+        {
+          "tag": "period-frequency-swap",
+          "repair": "Divide the total time by the number of oscillations, not the other way round.",
+          "answers": [0.5]
+        }
+      ]
+    },
+    {
+      "id": "frequency",
+      "requires": ["period"],
+      "title": "Frequency from the period",
+      "prompt": "An oscillation has a period of 0.25 seconds. What is its frequency?",
+      "hint": "Frequency counts oscillations per second.",
+      "answer": { "kind": "numeric", "value": 4, "abs_tol": 0.001, "unit": "Hz" },
+      "misconceptions": [
+        {
+          "tag": "period-frequency-swap",
+          "repair": "Frequency is one divided by the period: how many periods fit into one second.",
+          "answers": [0.25]
+        }
+      ]
+    },
+    {
+      "id": "fastest-point",
+      "requires": ["centre-moving-down"],
+      "title": "Where it moves fastest",
+      "prompt": "Where does the mass move fastest?",
+      "hint": "Look at where the displacement curve is steepest.",
+      "scene": {
+        "kind": "function_plot",
+        "expr": "sin(x)",
+        "x": [0, 6.2832],
+        "y": [-1.2, 1.2],
+        "table": {
+          "caption": "Displacement over one cycle (phase in radians)",
+          "columns": ["phase (radians)", "displacement / amplitude"],
+          "rows": [[0, 0], [1.5708, 1], [3.1416, 0], [4.7124, -1], [6.2832, 0]]
+        }
+      },
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "centre", "text": "At the centre" },
+          { "key": "ends", "text": "At the turning points" },
+          { "key": "between", "text": "Halfway between the centre and a turning point" }
+        ],
+        "correct": "centre"
+      },
+      "misconceptions": [
+        {
+          "tag": "speed-at-extremes",
+          "repair": "At a turning point the mass stops for an instant; it speeds up all the way to the centre.",
+          "answers": ["ends"]
+        }
+      ]
+    },
+    {
+      "id": "amplitude-period",
+      "requires": ["period"],
+      "title": "Bigger swing, same rhythm",
+      "prompt": "True or false: doubling the amplitude of an ideal mass on a spring doubles its period.",
+      "hint": "What does the period of an ideal spring depend on?",
+      "answer": { "kind": "boolean", "value": false },
+      "misconceptions": [
+        {
+          "tag": "amplitude-changes-period",
+          "repair": "For an ideal spring the period depends only on the mass and the stiffness, not on how far it swings.",
+          "answers": [true]
+        }
+      ]
+    },
+    {
+      "id": "write-motion",
+      "requires": ["frequency", "centre-moving-down"],
+      "title": "Write the motion",
+      "prompt": "A mass starts at the centre moving upward, with amplitude 3 cm and period 2 s. Write its displacement in centimetres as an expression in t (seconds).",
+      "hint": "Use amplitude times sin(ω t), with ω equal to 2π divided by the period.",
+      "answer": { "kind": "expression", "expr": "3*sin(pi*t)", "vars": { "t": [0, 4] } },
+      "misconceptions": [
+        {
+          "tag": "omega-from-period",
+          "repair": "Inside the sine use 2π divided by the period: 2π / 2 s gives π per second, not 2.",
+          "answers": ["3*sin(2*t)"]
+        }
+      ]
+    }
+  ]
+}

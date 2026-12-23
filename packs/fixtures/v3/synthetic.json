@@ -1,0 +1,259 @@
+{
+  "schema": 3,
+  "id": "fixture.synthetic",
+  "rev": 1,
+  "locale": "en",
+  "title": "Synthetic pack for schema 3 tests",
+  "goals": ["compare-two"],
+  "skills": [
+    { "id": "number-line", "title": "Numbers on a line" },
+    { "id": "signed-order", "title": "Order signed numbers", "requires": ["number-line"] },
+    { "id": "angle-sign", "title": "Sign of a height from an angle", "requires": ["number-line"] }
+  ],
+  "hypotheses": [
+    {
+      "tag": "ignores-sign",
+      "skill": "signed-order",
+      "contrast_prompt": "Compare the two numbers. What differs between them?",
+      "rule": { "name": "abs" }
+    },
+    {
+      "tag": "counts-from-bottom",
+      "skill": "signed-order",
+      "contrast_prompt": "Where is zero on this line?",
+      "rule": { "name": "offset", "by": 100 }
+    },
+    {
+      "tag": "left-means-negative",
+      "skill": "angle-sign",
+      "contrast_prompt": "Compare the two points. What differs between them?",
+      "rule": { "name": "measure", "of": "sine_left_negative" }
+    },
+    {
+      "tag": "by-eye",
+      "skill": "number-line",
+      "contrast_prompt": "Which of the two is further to the right?",
+      "probe": ["compare-two", "compare-far"]
+    }
+  ],
+  "families": [
+    {
+      "id": "signed-order.order",
+      "skill": "signed-order",
+      "primary": true,
+      "title": "Order four numbers and zero",
+      "params": {
+        "xs": {
+          "values": [
+            [-7, -2, 3, 9],
+            [-8, -1, 4, 6],
+            [-9, 2, 5, 7],
+            [-6, -4, -1, 8],
+            [-5, 1, 3, 10],
+            [-10, -3, 2, 4],
+            [-4, -3, -2, 6],
+            [-12, 5, 8, 11]
+          ]
+        }
+      },
+      "variant_key": { "name": "sign_rank", "args": ["xs"] },
+      "prompt": "Arrange the numbers {xs} and zero from lowest to highest.",
+      "hint": "A negative number is below zero, however large it looks.",
+      "answer": {
+        "kind": "sequence",
+        "oracle": { "name": "order_by", "of": "identity", "args": ["xs"] },
+        "item": "{}",
+        "separator": { "key": "zero", "text": "0", "value": 0 }
+      },
+      "open": [],
+      "ladder": {
+        "focus": "First decide which of the numbers are below zero.",
+        "examples": [
+          {
+            "text": "Take 4, −6 and 1. Only −6 is below zero, so it comes first, then 0, then 1 and 4.",
+            "params": {}
+          },
+          {
+            "text": "Take −7, −2, 3 and 9. Below zero: −7 and −2, and −7 is lower. Then 0, then 3 and 9.",
+            "params": { "xs": [-7, -2, 3, 9] }
+          }
+        ],
+        "solution_steps": [
+          "Below zero: {below}. Above zero: {above}.",
+          "From lowest to highest: {answer}."
+        ]
+      }
+    },
+    {
+      "id": "signed-order.sign",
+      "skill": "signed-order",
+      "title": "Sign of a number",
+      "params": { "x": { "values": [-9, -4, -1, 0, 2, 5, 8] } },
+      "variant_key": ["x"],
+      "prompt": "Is {x} positive, negative or zero?",
+      "hint": "Compare the number with zero.",
+      "answer": {
+        "kind": "choice",
+        "oracle": { "name": "sign_of", "of": "identity", "args": ["x"] },
+        "options": [
+          { "key": "pos", "text": "Positive" },
+          { "key": "neg", "text": "Negative" },
+          { "key": "zero", "text": "Zero" }
+        ],
+        "signs": { "negative": "neg", "zero": "zero", "positive": "pos" }
+      },
+      "role": "practice"
+    },
+    {
+      "id": "angle-sign.order",
+      "skill": "angle-sign",
+      "primary": true,
+      "title": "Order four heights and the centre line",
+      "params": {
+        "angles": {
+          "values": [
+            [65, 155, 220, 350],
+            [66, 154, 221, 349],
+            [20, 110, 215, 320],
+            [50, 100, 160, 285]
+          ]
+        }
+      },
+      "variant_key": { "name": "quadrant_rank", "args": ["angles"] },
+      "prompt": "Arrange the four heights and the centre line from lowest to highest: {angles|sin {}°}, and 0 (the centre line).",
+      "hint": "A point below the centre line has a negative height.",
+      "answer": {
+        "kind": "sequence",
+        "oracle": { "name": "order_by", "of": "sine_height", "args": ["angles"] },
+        "item": "sin {}°",
+        "separator": { "key": "zero", "text": "0 (centre line)", "value": 0 }
+      },
+      "legacy_ids": ["old-order"]
+    },
+    {
+      "id": "angle-sign.reduce",
+      "skill": "angle-sign",
+      "title": "Reduce to the first quadrant",
+      "params": {
+        "ref": { "values": [20, 40, 70] },
+        "quadrant": { "values": [2, 3, 4] }
+      },
+      "derive": { "angle": { "name": "quadrant_angle", "args": ["ref", "quadrant"] } },
+      "variant_key": ["ref", "quadrant"],
+      "prompt": "Write sin {angle}° using a first-quadrant angle.",
+      "hint": "Find how far the angle is from the horizontal, then decide the side of the centre line.",
+      "answer": {
+        "kind": "composite",
+        "parts": [
+          {
+            "name": "sign",
+            "label": "Sign",
+            "answer": {
+              "kind": "choice",
+              "oracle": { "name": "sign_of", "of": "sine_height", "args": ["angle"] },
+              "options": [
+                { "key": "plus", "text": "+" },
+                { "key": "minus", "text": "−" }
+              ],
+              "signs": { "negative": "minus", "positive": "plus" }
+            }
+          },
+          {
+            "name": "reference",
+            "label": "First-quadrant angle",
+            "given": true,
+            "answer": { "kind": "integer", "param": "ref" }
+          }
+        ]
+      },
+      "ladder": {
+        "examples": [
+          { "text": "sin 200°: 200° is 20° past 180°, below the centre line, so sin 200° = −sin 20°.", "params": { "ref": 20, "quadrant": 3 } },
+          { "text": "sin 110°: 110° is 70° before 180°, above the centre line, so sin 110° = +sin 70°.", "params": { "ref": 70, "quadrant": 2 } }
+        ],
+        "solution_steps": ["The angle {angle}° is {ref}° from the horizontal.", "So the answer is {answer}."]
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "compare-two",
+      "skill": "number-line",
+      "title": "Compare two numbers",
+      "prompt": "Which is greater?",
+      "hint": "The number further to the right is greater.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "a", "text": "−3" },
+          { "key": "b", "text": "2" }
+        ],
+        "correct": "b"
+      },
+      "ladder": {
+        "focus": "Look at which side of zero each number is on.",
+        "examples": [{ "text": "Take −1 and −5. Both are left of zero; −1 is nearer to zero, so it is greater." }],
+        "solution_steps": ["−3 is left of zero and 2 is right of it.", "So 2 is greater."]
+      }
+    },
+    {
+      "id": "compare-far",
+      "skill": "number-line",
+      "role": "practice",
+      "evidence": "formative",
+      "interaction": "predict",
+      "objective": "measure",
+      "title": "Compare two distant numbers",
+      "prompt": "Which is greater, −40 or −4?",
+      "hint": "Nearer to zero on the left side means greater.",
+      "answer": { "kind": "integer", "value": -4 }
+    },
+    {
+      "id": "see-the-line",
+      "skill": "number-line",
+      "role": "practice",
+      "open": ["geometry", "readout"],
+      "title": "Read the line",
+      "prompt": "Type the number three steps left of zero.",
+      "hint": "Left of zero the numbers are negative.",
+      "answer": { "kind": "integer", "value": -3 }
+    },
+    {
+      "id": "reserve-thermometer",
+      "skill": "signed-order",
+      "role": "reserve",
+      "context": "thermometer",
+      "title": "Four mornings",
+      "prompt": "Four mornings were 7 degrees below freezing, 2 below, 3 above and 9 above. Arrange the mornings and the freezing point from coldest to warmest.",
+      "hint": "Decide for each morning which side of freezing it is on.",
+      "answer": {
+        "kind": "sequence",
+        "items": [
+          { "key": "m1", "text": "7 below" },
+          { "key": "m2", "text": "2 below" },
+          { "key": "m3", "text": "3 above" },
+          { "key": "m4", "text": "9 above" },
+          { "key": "freeze", "text": "freezing point" }
+        ],
+        "order": ["m1", "m2", "freeze", "m3", "m4"]
+      }
+    },
+    {
+      "id": "reserve-crane",
+      "skill": "angle-sign",
+      "role": "reserve",
+      "context": "crane",
+      "title": "A crane arm",
+      "prompt": "A crane arm turns about its pivot. Its angle is counted counterclockwise from the horizontal pointing right. Is the hook above or below the pivot at 200 degrees?",
+      "hint": "Picture where the arm points.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "above", "text": "Above" },
+          { "key": "below", "text": "Below" }
+        ],
+        "correct": "below"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ui-state-put"
+description = "Enables the ui_state_put command without any pre-configured scope."
+commands.allow = ["ui_state_put"]
+
+[[permission]]
+identifier = "deny-ui-state-put"
+description = "Denies the ui_state_put command without any pre-configured scope."
+commands.deny = ["ui_state_put"]

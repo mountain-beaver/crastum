@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.test.tsbuildinfo",
+    "types": [
+      "node",
+      "vite/client"
+    ]
+  },
+  "include": [
+    "src/**/*.test.ts",
+    "src/**/*.fixture.ts",
+    "src/lint/**/*.ts",
+    "src/vite-env.d.ts"
+  ],
+  "exclude": [
+    "src/lib/wasm/pkg/**/*.js"
+  ]
+}

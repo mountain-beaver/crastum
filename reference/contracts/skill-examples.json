@@ -1,0 +1,6 @@
+{
+  "accepted": {"type":"scene_3d","payload":{"kind":"cone","radius_cm":2,"height_cm":3,"slice_fraction":0.5,"camera":{"yaw":0.4,"pitch":0.36},"fallback":"table"},"references":[]},
+  "expected": {"volume_in_pi_cm3":4,"slice_radius_cm":1,"slice_area_in_pi_cm2":1},
+  "rejected": {"type":"scene_3d","payload":{"kind":"cone","radius_cm":-2,"height_cm":3,"slice_fraction":1.2,"camera":{"yaw":0.4,"pitch":0.36},"fallback":"table"},"references":[]},
+  "reject_fields":["radius_cm","slice_fraction"]
+}

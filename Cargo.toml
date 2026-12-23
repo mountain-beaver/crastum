@@ -1,0 +1,58 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/store", "crates/sync", "crates/tutor", "crates/web", "desktop"]
+default-members = ["crates/core", "crates/store", "crates/sync", "crates/tutor", "crates/web", "desktop"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+authors = ["Crastum contributors"]
+publish = false
+repository = "https://github.com/mountain-beaver/crastum"
+homepage = "https://mountain-beaver.github.io/crastum/"
+keywords = ["education", "tutor", "fsrs", "spaced-repetition", "local-first"]
+categories = ["education", "science"]
+
+[workspace.dependencies]
+atlas-core = { path = "crates/core" }
+atlas-store = { path = "crates/store" }
+atlas-sync = { path = "crates/sync" }
+# Pure by default (wasm32); the desktop host turns the `adapters` feature on.
+atlas-tutor = { path = "crates/tutor", default-features = false }
+# Exact pin: the wasm-bindgen CLI in flake.nix (wasm-bindgen-cli_0_2_130) must match.
+wasm-bindgen = "=0.2.130"
+tauri = "2.13.1"
+tauri-build = "2.8.1"
+serde = { version = "1.0.230", features = ["derive"] }
+
+[workspace.lints.rust]
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+# Line tables keep file:line in backtraces; full debug info made a rebuild after a core
+# change about three times slower. Set CARGO_PROFILE_DEV_DEBUG=full for a debugger session.
+[profile.dev]
+debug = "line-tables-only"
+
+# Key derivation is slow by design; without optimization every sync test waits seconds for it.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
+
+# Size-oriented release builds (desktop binary and the web demo WASM).
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+# wasm-bindgen reads the `target_features` custom section; symbol stripping removes it.
+# wasm-bindgen already drops debug sections from its output.
+[profile.release.package.atlas-web]
+strip = false

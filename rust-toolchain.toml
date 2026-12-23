@@ -1,0 +1,7 @@
+# Pinned Rust toolchain. The Nix dev shell reads this file through rust-overlay
+# (rust-bin.fromRustupToolchainFile), so rustup is never needed.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy", "rust-analyzer", "rust-src"]
+targets = ["wasm32-unknown-unknown"]
+profile = "minimal"

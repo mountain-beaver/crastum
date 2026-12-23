@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-thread-open"
+description = "Enables the thread_open command without any pre-configured scope."
+commands.allow = ["thread_open"]
+
+[[permission]]
+identifier = "deny-thread-open"
+description = "Denies the thread_open command without any pre-configured scope."
+commands.deny = ["thread_open"]

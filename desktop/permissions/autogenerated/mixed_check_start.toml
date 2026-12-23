@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-mixed-check-start"
+description = "Enables the mixed_check_start command without any pre-configured scope."
+commands.allow = ["mixed_check_start"]
+
+[[permission]]
+identifier = "deny-mixed-check-start"
+description = "Denies the mixed_check_start command without any pre-configured scope."
+commands.deny = ["mixed_check_start"]

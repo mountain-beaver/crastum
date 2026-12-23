@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-converse-ask"
+description = "Enables the converse_ask command without any pre-configured scope."
+commands.allow = ["converse_ask"]
+
+[[permission]]
+identifier = "deny-converse-ask"
+description = "Denies the converse_ask command without any pre-configured scope."
+commands.deny = ["converse_ask"]
