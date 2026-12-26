@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tutor-test"
+description = "Enables the tutor_test command without any pre-configured scope."
+commands.allow = ["tutor_test"]
+
+[[permission]]
+identifier = "deny-tutor-test"
+description = "Denies the tutor_test command without any pre-configured scope."
+commands.deny = ["tutor_test"]

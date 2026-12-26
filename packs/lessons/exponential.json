@@ -1,0 +1,1095 @@
+{
+  "schema": 2,
+  "id": "atlas.exponential",
+  "rev": 1,
+  "locale": "en",
+  "title": "Exponential and logarithm",
+  "goals": [
+    "outrun",
+    "town",
+    "scale",
+    "a-moment-later"
+  ],
+  "tasks": [
+    {
+      "id": "before-full",
+      "title": "Before it is full",
+      "prompt": "Bacteria double in number every 20 minutes and fill a dish 240 minutes after the start. After how many minutes is the dish 1/4 full?",
+      "hint": "Go back from full: one doubling earlier there was half as much.",
+      "answer": {
+        "kind": "numeric",
+        "value": 200,
+        "abs_tol": 0.0001,
+        "unit": "min"
+      },
+      "misconceptions": [
+        {
+          "tag": "share-of-time",
+          "repair": "This takes the same share of the time as of the area. But the area does not grow evenly: it doubles.",
+          "answers": [
+            60
+          ]
+        },
+        {
+          "tag": "one-doubling",
+          "repair": "Count how many doublings separate that share from a full one, and go back by exactly that many.",
+          "answers": [
+            220
+          ]
+        },
+        {
+          "tag": "one-too-far",
+          "repair": "Halve the full amount once for every step back and see how much is left at your moment.",
+          "answers": [
+            180
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A patch of moss doubles every 3 days and covers a whole stone on day 30. On which day does it cover 1/8 of the stone?",
+          "hint": "Go back from full: one doubling earlier there was half as much.",
+          "answer": {
+            "kind": "numeric",
+            "value": 21,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "share-of-time",
+              "repair": "This takes the same share of the time as of the area. But the area does not grow evenly: it doubles.",
+              "answers": [
+                3.75
+              ]
+            },
+            {
+              "tag": "one-doubling",
+              "repair": "Count how many doublings separate that share from a full one, and go back by exactly that many.",
+              "answers": [
+                27
+              ]
+            },
+            {
+              "tag": "one-too-far",
+              "repair": "Halve the full amount once for every step back and see how much is left at your moment.",
+              "answers": [
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Duckweed doubles every 2 days and covers a whole tank on day 24. On which day does it cover 1/16 of the tank?",
+          "hint": "Go back from full: one doubling earlier there was half as much.",
+          "answer": {
+            "kind": "numeric",
+            "value": 16,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "share-of-time",
+              "repair": "This takes the same share of the time as of the area. But the area does not grow evenly: it doubles.",
+              "answers": [
+                1.5
+              ]
+            },
+            {
+              "tag": "one-doubling",
+              "repair": "Count how many doublings separate that share from a full one, and go back by exactly that many.",
+              "answers": [
+                22
+              ]
+            },
+            {
+              "tag": "one-too-far",
+              "repair": "Halve the full amount once for every step back and see how much is left at your moment.",
+              "answers": [
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A mould doubles its area every 15 hours and covers a whole slice of bread after 90 hours. After how many hours does it cover 1/8 of the slice?",
+          "hint": "Go back from full: one doubling earlier there was half as much.",
+          "answer": {
+            "kind": "numeric",
+            "value": 45,
+            "abs_tol": 0.0001,
+            "unit": "h"
+          },
+          "misconceptions": [
+            {
+              "tag": "share-of-time",
+              "repair": "This takes the same share of the time as of the area. But the area does not grow evenly: it doubles.",
+              "answers": [
+                11.25
+              ]
+            },
+            {
+              "tag": "one-doubling",
+              "repair": "Count how many doublings separate that share from a full one, and go back by exactly that many.",
+              "answers": [
+                75
+              ]
+            },
+            {
+              "tag": "one-too-far",
+              "repair": "Halve the full amount once for every step back and see how much is left at your moment.",
+              "answers": [
+                30
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outrun",
+      "title": "A sum against a per cent",
+      "requires": [
+        "before-full"
+      ],
+      "prompt": "One sum grows by 500 euros every day. Another starts at 1 euro and grows by 5% every day. What happens if this goes on for a very long time?",
+      "hint": "Adding gains the same each day. A per cent gains more the larger the sum already is.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "ahead",
+            "text": "The first stays ahead for ever: its daily gain is far larger"
+          },
+          {
+            "key": "over",
+            "text": "Some day the second overtakes the first and then stays ahead"
+          },
+          {
+            "key": "equal",
+            "text": "In time both begin to gain the same amount each day"
+          },
+          {
+            "key": "size",
+            "text": "Either may win: everything depends on the size of the numbers"
+          }
+        ],
+        "correct": "over"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-stays-ahead",
+          "repair": "Compare what the two gain in one day when the second sum is already huge. A per cent of a large number is large.",
+          "answers": [
+            "ahead"
+          ]
+        },
+        {
+          "tag": "gains-level-off",
+          "repair": "For that the daily gain of the second sum would have to stop growing. It is a share of the sum itself.",
+          "answers": [
+            "equal"
+          ]
+        },
+        {
+          "tag": "depends-on-numbers",
+          "repair": "Larger or smaller numbers only move the day of the overtaking. Ask whether it comes at all.",
+          "answers": [
+            "size"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "One sum grows by 10 000 euros every day. Another starts at 1 euro and grows by 1% every day. What happens if this goes on for a very long time?",
+          "hint": "Adding gains the same each day. A per cent gains more the larger the sum already is.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "over",
+                "text": "Some day the second overtakes the first and then stays ahead"
+              },
+              {
+                "key": "size",
+                "text": "Either may win: everything depends on the size of the numbers"
+              },
+              {
+                "key": "ahead",
+                "text": "The first stays ahead for ever: its daily gain is far larger"
+              },
+              {
+                "key": "equal",
+                "text": "In time both begin to gain the same amount each day"
+              }
+            ],
+            "correct": "over"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-stays-ahead",
+              "repair": "Compare what the two gain in one day when the second sum is already huge. A per cent of a large number is large.",
+              "answers": [
+                "ahead"
+              ]
+            },
+            {
+              "tag": "gains-level-off",
+              "repair": "For that the daily gain of the second sum would have to stop growing. It is a share of the sum itself.",
+              "answers": [
+                "equal"
+              ]
+            },
+            {
+              "tag": "depends-on-numbers",
+              "repair": "Larger or smaller numbers only move the day of the overtaking. Ask whether it comes at all.",
+              "answers": [
+                "size"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "One sum grows by 2000 euros every day. Another starts at 1 euro and grows by 3% every day. What happens if this goes on for a very long time?",
+          "hint": "Adding gains the same each day. A per cent gains more the larger the sum already is.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "equal",
+                "text": "In time both begin to gain the same amount each day"
+              },
+              {
+                "key": "ahead",
+                "text": "The first stays ahead for ever: its daily gain is far larger"
+              },
+              {
+                "key": "size",
+                "text": "Either may win: everything depends on the size of the numbers"
+              },
+              {
+                "key": "over",
+                "text": "Some day the second overtakes the first and then stays ahead"
+              }
+            ],
+            "correct": "over"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-stays-ahead",
+              "repair": "Compare what the two gain in one day when the second sum is already huge. A per cent of a large number is large.",
+              "answers": [
+                "ahead"
+              ]
+            },
+            {
+              "tag": "gains-level-off",
+              "repair": "For that the daily gain of the second sum would have to stop growing. It is a share of the sum itself.",
+              "answers": [
+                "equal"
+              ]
+            },
+            {
+              "tag": "depends-on-numbers",
+              "repair": "Larger or smaller numbers only move the day of the overtaking. Ask whether it comes at all.",
+              "answers": [
+                "size"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "One sum grows by 900 euros every day. Another starts at 1 euro and grows by 2% every day. What happens if this goes on for a very long time?",
+          "hint": "Adding gains the same each day. A per cent gains more the larger the sum already is.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "size",
+                "text": "Either may win: everything depends on the size of the numbers"
+              },
+              {
+                "key": "equal",
+                "text": "In time both begin to gain the same amount each day"
+              },
+              {
+                "key": "over",
+                "text": "Some day the second overtakes the first and then stays ahead"
+              },
+              {
+                "key": "ahead",
+                "text": "The first stays ahead for ever: its daily gain is far larger"
+              }
+            ],
+            "correct": "over"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-stays-ahead",
+              "repair": "Compare what the two gain in one day when the second sum is already huge. A per cent of a large number is large.",
+              "answers": [
+                "ahead"
+              ]
+            },
+            {
+              "tag": "gains-level-off",
+              "repair": "For that the daily gain of the second sum would have to stop growing. It is a share of the sum itself.",
+              "answers": [
+                "equal"
+              ]
+            },
+            {
+              "tag": "depends-on-numbers",
+              "repair": "Larger or smaller numbers only move the day of the overtaking. Ask whether it comes at all.",
+              "answers": [
+                "size"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "town",
+      "title": "Where the count goes wrong",
+      "requires": [
+        "before-full"
+      ],
+      "prompt": "Lina calculates. Which line is the first wrong one?\n1. A town has 10 000 people and grows by 10% every year.\n2. In the first year the gain is 1000.\n3. So in 10 years the gain is 10 times 1000.\n4. So after 10 years there are 20 000.",
+      "hint": "A per cent is taken of what there is now, so every year it is taken of a new number.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "l1",
+            "text": "Line 1"
+          },
+          {
+            "key": "l2",
+            "text": "Line 2"
+          },
+          {
+            "key": "l3",
+            "text": "Line 3"
+          },
+          {
+            "key": "l4",
+            "text": "Line 4"
+          }
+        ],
+        "correct": "l3"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-1",
+          "repair": "This line only states the task. Check what is calculated from it.",
+          "answers": [
+            "l1"
+          ]
+        },
+        {
+          "tag": "line-2",
+          "repair": "Take that share of the starting number: the first year is right.",
+          "answers": [
+            "l2"
+          ]
+        },
+        {
+          "tag": "line-4",
+          "repair": "This adds up honestly from the line above. The slip is earlier: is every year the same as the first?",
+          "answers": [
+            "l4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Lina calculates. Which line is the first wrong one?\n1. A channel has 2000 subscribers and grows by 20% every year.\n2. So it gains 20 subscribers a year.\n3. So in 5 years it gains 100 subscribers.\n4. So after 5 years it has 2100.",
+          "hint": "A per cent is taken of what there is now, so every year it is taken of a new number.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l2"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "This line only states the task. Check what is calculated from it.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "It follows from the line above. But is that line true?",
+              "answers": [
+                "l3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "The addition is honest. The mistake came much earlier.",
+              "answers": [
+                "l4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Lina calculates. Which line is the first wrong one?\n1. A forest has 50 000 trees and grows by 4% every year.\n2. After one year there are 52 000 trees.\n3. In the second year the 4% is taken of 52 000.\n4. So in the second year the gain is 2000 again.",
+          "hint": "A per cent is taken of what there is now, so every year it is taken of a new number.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l4"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "This line only states the task. Check what is calculated from it.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Take 4% of the start and add it: this is right.",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "A yearly per cent is taken of what there is at that moment, so this is right.",
+              "answers": [
+                "l3"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Lina calculates. Which line is the first wrong one?\n1. A hive has 8000 bees and grows by 25% every month.\n2. After one month there are 10 000 bees.\n3. So after two months the growth over both is 50%.\n4. So after two months there are 12 000 bees.",
+          "hint": "A per cent is taken of what there is now, so every year it is taken of a new number.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l3"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "This line only states the task. Check what is calculated from it.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "A quarter of 8000 is 2000: this is right.",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "This is just the line above applied to the start. Look there.",
+              "answers": [
+                "l4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-many",
+      "title": "How many steps",
+      "requires": [
+        "before-full"
+      ],
+      "prompt": "A sheet of card is 1 mm thick. Every fold doubles the thickness. Suppose you could fold without limit: after how many folds is the stack at least 1000 mm high?",
+      "hint": "Multiply step by step and count the steps until you are there.",
+      "answer": {
+        "kind": "integer",
+        "value": 10
+      },
+      "misconceptions": [
+        {
+          "tag": "adding",
+          "repair": "This adds the starting amount again and again. Each step multiplies what there is by then.",
+          "answers": [
+            999
+          ]
+        },
+        {
+          "tag": "one-short",
+          "repair": "Work out the amount after this many steps and compare it with the goal.",
+          "answers": [
+            9
+          ]
+        },
+        {
+          "tag": "ratio",
+          "repair": "This says how many times the amount has to grow, not how many steps that takes.",
+          "answers": [
+            1000
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "At noon 100 cells live in a dish, and their number doubles every hour. After how many whole hours are there at least 5000 cells?",
+          "hint": "Multiply step by step and count the steps until you are there.",
+          "answer": {
+            "kind": "integer",
+            "value": 6
+          },
+          "misconceptions": [
+            {
+              "tag": "adding",
+              "repair": "This adds the starting amount again and again. Each step multiplies what there is by then.",
+              "answers": [
+                49
+              ]
+            },
+            {
+              "tag": "one-short",
+              "repair": "Work out the amount after this many steps and compare it with the goal.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "ratio",
+              "repair": "This says how many times the amount has to grow, not how many steps that takes.",
+              "answers": [
+                50
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A rumour is known to 5 people. Every day the number who know it triples. After how many days do at least 1000 people know it?",
+          "hint": "Multiply step by step and count the steps until you are there.",
+          "answer": {
+            "kind": "integer",
+            "value": 5
+          },
+          "misconceptions": [
+            {
+              "tag": "adding",
+              "repair": "This adds the starting amount again and again. Each step multiplies what there is by then.",
+              "answers": [
+                199
+              ]
+            },
+            {
+              "tag": "one-short",
+              "repair": "Work out the amount after this many steps and compare it with the goal.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "ratio",
+              "repair": "This says how many times the amount has to grow, not how many steps that takes.",
+              "answers": [
+                200
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A video has 4 views. Every day the number of views becomes 10 times as large. After how many days are there at least 1 000 000 views?",
+          "hint": "Multiply step by step and count the steps until you are there.",
+          "answer": {
+            "kind": "integer",
+            "value": 6
+          },
+          "misconceptions": [
+            {
+              "tag": "adding",
+              "repair": "This adds the starting amount again and again. Each step multiplies what there is by then.",
+              "answers": [
+                249999
+              ]
+            },
+            {
+              "tag": "one-short",
+              "repair": "Work out the amount after this many steps and compare it with the goal.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "ratio",
+              "repair": "This says how many times the amount has to grow, not how many steps that takes.",
+              "answers": [
+                250000
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more-times",
+      "title": "A number several times larger",
+      "requires": [
+        "how-many"
+      ],
+      "prompt": "It is known that log₂ a = 6. What is log₂ of 32a?",
+      "hint": "A logarithm counts multiplications. Work out how many of them the new factor adds.",
+      "answer": {
+        "kind": "integer",
+        "value": 11
+      },
+      "misconceptions": [
+        {
+          "tag": "multiplied",
+          "repair": "The number inside was multiplied, but the logarithm counts multiplications. It does not grow by the same factor.",
+          "answers": [
+            192
+          ]
+        },
+        {
+          "tag": "added-factor",
+          "repair": "Do not add the factor itself. Ask how many times 2 has to be multiplied to make it.",
+          "answers": [
+            38
+          ]
+        },
+        {
+          "tag": "times-count",
+          "repair": "Extra multiplications come on top of the ones already there. They are counted together, not as a factor.",
+          "answers": [
+            30
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "It is known that log₂ a = 7. What is log₂ of 4a?",
+          "hint": "A logarithm counts multiplications. Work out how many of them the new factor adds.",
+          "answer": {
+            "kind": "integer",
+            "value": 9
+          },
+          "misconceptions": [
+            {
+              "tag": "multiplied",
+              "repair": "The number inside was multiplied, but the logarithm counts multiplications. It does not grow by the same factor.",
+              "answers": [
+                28
+              ]
+            },
+            {
+              "tag": "added-factor",
+              "repair": "Do not add the factor itself. Ask how many times 2 has to be multiplied to make it.",
+              "answers": [
+                11
+              ]
+            },
+            {
+              "tag": "times-count",
+              "repair": "Extra multiplications come on top of the ones already there. They are counted together, not as a factor.",
+              "answers": [
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "It is known that log₁₀ a = 3. What is log₁₀ of 1000a?",
+          "hint": "A logarithm counts multiplications. Work out how many of them the new factor adds.",
+          "answer": {
+            "kind": "integer",
+            "value": 6
+          },
+          "misconceptions": [
+            {
+              "tag": "multiplied",
+              "repair": "The number inside was multiplied, but the logarithm counts multiplications. It does not grow by the same factor.",
+              "answers": [
+                3000
+              ]
+            },
+            {
+              "tag": "added-factor",
+              "repair": "Do not add the factor itself. Ask how many times 10 has to be multiplied to make it.",
+              "answers": [
+                1003
+              ]
+            },
+            {
+              "tag": "times-count",
+              "repair": "Extra multiplications come on top of the ones already there. They are counted together, not as a factor.",
+              "answers": [
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "It is known that log₃ a = 4. What is log₃ of 9a?",
+          "hint": "A logarithm counts multiplications. Work out how many of them the new factor adds.",
+          "answer": {
+            "kind": "integer",
+            "value": 6
+          },
+          "misconceptions": [
+            {
+              "tag": "multiplied",
+              "repair": "The number inside was multiplied, but the logarithm counts multiplications. It does not grow by the same factor.",
+              "answers": [
+                36
+              ]
+            },
+            {
+              "tag": "added-factor",
+              "repair": "Do not add the factor itself. Ask how many times 3 has to be multiplied to make it.",
+              "answers": [
+                13
+              ]
+            },
+            {
+              "tag": "times-count",
+              "repair": "Extra multiplications come on top of the ones already there. They are counted together, not as a factor.",
+              "answers": [
+                8
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "A mark on a chart",
+      "requires": [
+        "more-times"
+      ],
+      "prompt": "On a chart with a logarithmic axis the mark 1 stands at 0 cm and the mark 10 at 4 cm. At how many centimetres does the mark 1000 stand?",
+      "hint": "On a logarithmic axis every multiplication by the same number takes the same length.",
+      "answer": {
+        "kind": "numeric",
+        "value": 12,
+        "abs_tol": 0.0001,
+        "unit": "cm"
+      },
+      "misconceptions": [
+        {
+          "tag": "even-scale",
+          "repair": "This would be an ordinary axis, where equal lengths add equal amounts. Here equal lengths multiply by the same number.",
+          "answers": [
+            400
+          ]
+        },
+        {
+          "tag": "one-step-short",
+          "repair": "Count the multiplications from 1, not from the second mark.",
+          "answers": [
+            8
+          ]
+        },
+        {
+          "tag": "one-step-over",
+          "repair": "Multiply step by step from 1 and check which number this length reaches.",
+          "answers": [
+            16
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "On a chart with a logarithmic axis the mark 1 stands at 0 cm and the mark 2 at 3 cm. At how many centimetres does the mark 16 stand?",
+          "hint": "On a logarithmic axis every multiplication by the same number takes the same length.",
+          "answer": {
+            "kind": "numeric",
+            "value": 12,
+            "abs_tol": 0.0001,
+            "unit": "cm"
+          },
+          "misconceptions": [
+            {
+              "tag": "even-scale",
+              "repair": "This would be an ordinary axis, where equal lengths add equal amounts. Here equal lengths multiply by the same number.",
+              "answers": [
+                24
+              ]
+            },
+            {
+              "tag": "one-step-short",
+              "repair": "Count the multiplications from 1, not from the second mark.",
+              "answers": [
+                9
+              ]
+            },
+            {
+              "tag": "one-step-over",
+              "repair": "Multiply step by step from 1 and check which number this length reaches.",
+              "answers": [
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "On a chart with a logarithmic axis the mark 1 stands at 0 cm and the mark 10 at 5 cm. At how many centimetres does the mark 10 000 stand?",
+          "hint": "On a logarithmic axis every multiplication by the same number takes the same length.",
+          "answer": {
+            "kind": "numeric",
+            "value": 20,
+            "abs_tol": 0.0001,
+            "unit": "cm"
+          },
+          "misconceptions": [
+            {
+              "tag": "even-scale",
+              "repair": "This would be an ordinary axis, where equal lengths add equal amounts. Here equal lengths multiply by the same number.",
+              "answers": [
+                5000
+              ]
+            },
+            {
+              "tag": "one-step-short",
+              "repair": "Count the multiplications from 1, not from the second mark.",
+              "answers": [
+                15
+              ]
+            },
+            {
+              "tag": "one-step-over",
+              "repair": "Multiply step by step from 1 and check which number this length reaches.",
+              "answers": [
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "On a chart with a logarithmic axis the mark 1 stands at 0 cm and the mark 3 at 2 cm. At how many centimetres does the mark 81 stand?",
+          "hint": "On a logarithmic axis every multiplication by the same number takes the same length.",
+          "answer": {
+            "kind": "numeric",
+            "value": 8,
+            "abs_tol": 0.0001,
+            "unit": "cm"
+          },
+          "misconceptions": [
+            {
+              "tag": "even-scale",
+              "repair": "This would be an ordinary axis, where equal lengths add equal amounts. Here equal lengths multiply by the same number.",
+              "answers": [
+                54
+              ]
+            },
+            {
+              "tag": "one-step-short",
+              "repair": "Count the multiplications from 1, not from the second mark.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "one-step-over",
+              "repair": "Multiply step by step from 1 and check which number this length reaches.",
+              "answers": [
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-moment-later",
+      "title": "A moment later",
+      "requires": [
+        "how-many"
+      ],
+      "prompt": "A mass grows so that its speed of growth in grams per second always equals the number of grams. Now it is 50 g. About how many grams will there be 0.1 s later?",
+      "hint": "Over a short time the speed hardly changes: the gain is the speed times that time.",
+      "answer": {
+        "kind": "numeric",
+        "value": 55,
+        "abs_tol": 0.5,
+        "unit": "g"
+      },
+      "misconceptions": [
+        {
+          "tag": "whole-second",
+          "repair": "This is what the present speed would add in a whole second. Far less time passes here.",
+          "answers": [
+            100
+          ]
+        },
+        {
+          "tag": "whole-growth",
+          "repair": "This is the mass after a whole second of such growth. The question is about a short moment.",
+          "answers": [
+            135.9
+          ]
+        },
+        {
+          "tag": "gain-only",
+          "repair": "This is only what gets added. The mass that was there has not gone anywhere.",
+          "answers": [
+            5
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A mass grows so that its speed of growth in grams per second always equals the number of grams. Now it is 200 g. About how many grams will there be 0.02 s later?",
+          "hint": "Over a short time the speed hardly changes: the gain is the speed times that time.",
+          "answer": {
+            "kind": "numeric",
+            "value": 204,
+            "abs_tol": 0.5,
+            "unit": "g"
+          },
+          "misconceptions": [
+            {
+              "tag": "whole-second",
+              "repair": "This is what the present speed would add in a whole second. Far less time passes here.",
+              "answers": [
+                400
+              ]
+            },
+            {
+              "tag": "whole-growth",
+              "repair": "This is the mass after a whole second of such growth. The question is about a short moment.",
+              "answers": [
+                543.7
+              ]
+            },
+            {
+              "tag": "gain-only",
+              "repair": "This is only what gets added. The mass that was there has not gone anywhere.",
+              "answers": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A mass grows so that its speed of growth in grams per second always equals the number of grams. Now it is 30 g. About how many grams will there be 0.1 s later?",
+          "hint": "Over a short time the speed hardly changes: the gain is the speed times that time.",
+          "answer": {
+            "kind": "numeric",
+            "value": 33,
+            "abs_tol": 0.5,
+            "unit": "g"
+          },
+          "misconceptions": [
+            {
+              "tag": "whole-second",
+              "repair": "This is what the present speed would add in a whole second. Far less time passes here.",
+              "answers": [
+                60
+              ]
+            },
+            {
+              "tag": "whole-growth",
+              "repair": "This is the mass after a whole second of such growth. The question is about a short moment.",
+              "answers": [
+                81.5
+              ]
+            },
+            {
+              "tag": "gain-only",
+              "repair": "This is only what gets added. The mass that was there has not gone anywhere.",
+              "answers": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A mass grows so that its speed of growth in grams per second always equals the number of grams. Now it is 80 g. About how many grams will there be 0.05 s later?",
+          "hint": "Over a short time the speed hardly changes: the gain is the speed times that time.",
+          "answer": {
+            "kind": "numeric",
+            "value": 84,
+            "abs_tol": 0.5,
+            "unit": "g"
+          },
+          "misconceptions": [
+            {
+              "tag": "whole-second",
+              "repair": "This is what the present speed would add in a whole second. Far less time passes here.",
+              "answers": [
+                160
+              ]
+            },
+            {
+              "tag": "whole-growth",
+              "repair": "This is the mass after a whole second of such growth. The question is about a short moment.",
+              "answers": [
+                217.5
+              ]
+            },
+            {
+              "tag": "gain-only",
+              "repair": "This is only what gets added. The mass that was there has not gone anywhere.",
+              "answers": [
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

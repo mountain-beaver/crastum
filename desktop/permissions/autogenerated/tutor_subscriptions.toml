@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tutor-subscriptions"
+description = "Enables the tutor_subscriptions command without any pre-configured scope."
+commands.allow = ["tutor_subscriptions"]
+
+[[permission]]
+identifier = "deny-tutor-subscriptions"
+description = "Denies the tutor_subscriptions command without any pre-configured scope."
+commands.deny = ["tutor_subscriptions"]

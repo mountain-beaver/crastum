@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-generated-discard"
+description = "Enables the generated_discard command without any pre-configured scope."
+commands.allow = ["generated_discard"]
+
+[[permission]]
+identifier = "deny-generated-discard"
+description = "Denies the generated_discard command without any pre-configured scope."
+commands.deny = ["generated_discard"]

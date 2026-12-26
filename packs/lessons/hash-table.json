@@ -1,0 +1,1057 @@
+{
+  "schema": 2,
+  "id": "atlas.hash-table",
+  "rev": 1,
+  "locale": "en",
+  "title": "Hash table",
+  "goals": [
+    "wrong-move",
+    "same-number"
+  ],
+  "tasks": [
+    {
+      "id": "which-cell",
+      "title": "Where does it go",
+      "prompt": "A library keeps request slips in a rack of 7 slots, numbered 0 to 6. A slip goes into the slot given by the remainder of its number divided by 7. Which slot does slip 347 go to?",
+      "hint": "The number of the cell is what is left over after dividing the key by the number of cells.",
+      "answer": {
+        "kind": "integer",
+        "value": 4
+      },
+      "misconceptions": [
+        {
+          "tag": "quotient",
+          "repair": "That is how many times the size fits into the number. The place is given by what is left over after that.",
+          "answers": [
+            49
+          ]
+        },
+        {
+          "tag": "from-one",
+          "repair": "The places are numbered from 0, so nothing has to be added to the remainder.",
+          "answers": [
+            5
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A post room has 9 shelves, numbered 0 to 8. A parcel goes to the shelf given by the remainder of its number divided by 9. Which shelf does parcel 512 go to?",
+          "hint": "The number of the cell is what is left over after dividing the key by the number of cells.",
+          "answer": {
+            "kind": "integer",
+            "value": 8
+          },
+          "misconceptions": [
+            {
+              "tag": "quotient",
+              "repair": "That is how many times the size fits into the number. The place is given by what is left over after that.",
+              "answers": [
+                56
+              ]
+            },
+            {
+              "tag": "from-one",
+              "repair": "The places are numbered from 0, so nothing has to be added to the remainder.",
+              "answers": [
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A cloakroom has 13 rails, numbered 0 to 12. A coat goes to the rail given by the remainder of its ticket number divided by 13. Which rail does ticket 1000 go to?",
+          "hint": "The number of the cell is what is left over after dividing the key by the number of cells.",
+          "answer": {
+            "kind": "integer",
+            "value": 12
+          },
+          "misconceptions": [
+            {
+              "tag": "quotient",
+              "repair": "That is how many times the size fits into the number. The place is given by what is left over after that.",
+              "answers": [
+                76
+              ]
+            },
+            {
+              "tag": "from-one",
+              "repair": "The places are numbered from 0, so nothing has to be added to the remainder.",
+              "answers": [
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A clinic files cards in 11 drawers, numbered 0 to 10. A card goes into the drawer given by the remainder of its number divided by 11. Which drawer does card 829 go to?",
+          "hint": "The number of the cell is what is left over after dividing the key by the number of cells.",
+          "answer": {
+            "kind": "integer",
+            "value": 4
+          },
+          "misconceptions": [
+            {
+              "tag": "quotient",
+              "repair": "That is how many times the size fits into the number. The place is given by what is left over after that.",
+              "answers": [
+                75
+              ]
+            },
+            {
+              "tag": "from-one",
+              "repair": "The places are numbered from 0, so nothing has to be added to the remainder.",
+              "answers": [
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "join-chain",
+      "title": "A neighbour in the cell",
+      "requires": [
+        "which-cell"
+      ],
+      "prompt": "A table has 13 cells. A key goes into the cell given by the remainder of the key divided by 13. Key 45 is already there. Which of these keys will join it in the same cell?",
+      "hint": "Keys share a cell when they leave the same remainder. Work out the cell of the key that is already there.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "55"
+          },
+          {
+            "key": "b",
+            "text": "84"
+          },
+          {
+            "key": "c",
+            "text": "65"
+          },
+          {
+            "key": "d",
+            "text": "90"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "same-ending",
+          "repair": "The two numbers end in the same digit, and the rule does not look at digits. Divide both by the number of cells.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "multiple",
+          "repair": "This number divides by the size of the table without a remainder. Compare it with the remainder of the first key.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "double",
+          "repair": "Doubling the key changes its remainder too. What is needed is the same remainder.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A table has 7 cells. A key goes into the cell given by the remainder of the key divided by 7. Key 30 is already there. Which of these keys will join it in the same cell?",
+          "hint": "Keys share a cell when they leave the same remainder. Work out the cell of the key that is already there.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "40"
+              },
+              {
+                "key": "b",
+                "text": "35"
+              },
+              {
+                "key": "c",
+                "text": "60"
+              },
+              {
+                "key": "d",
+                "text": "51"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "same-ending",
+              "repair": "The two numbers end in the same digit, and the rule does not look at digits. Divide both by the number of cells.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "multiple",
+              "repair": "This number divides by the size of the table without a remainder. Compare it with the remainder of the first key.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "double",
+              "repair": "Doubling the key changes its remainder too. What is needed is the same remainder.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A table has 11 cells. A key goes into the cell given by the remainder of the key divided by 11. Key 27 is already there. Which of these keys will join it in the same cell?",
+          "hint": "Keys share a cell when they leave the same remainder. Work out the cell of the key that is already there.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "82"
+              },
+              {
+                "key": "b",
+                "text": "37"
+              },
+              {
+                "key": "c",
+                "text": "55"
+              },
+              {
+                "key": "d",
+                "text": "54"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "same-ending",
+              "repair": "The two numbers end in the same digit, and the rule does not look at digits. Divide both by the number of cells.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "multiple",
+              "repair": "This number divides by the size of the table without a remainder. Compare it with the remainder of the first key.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "double",
+              "repair": "Doubling the key changes its remainder too. What is needed is the same remainder.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A table has 9 cells. A key goes into the cell given by the remainder of the key divided by 9. Key 23 is already there. Which of these keys will join it in the same cell?",
+          "hint": "Keys share a cell when they leave the same remainder. Work out the cell of the key that is already there.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "43"
+              },
+              {
+                "key": "b",
+                "text": "45"
+              },
+              {
+                "key": "c",
+                "text": "59"
+              },
+              {
+                "key": "d",
+                "text": "46"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "same-ending",
+              "repair": "The two numbers end in the same digit, and the rule does not look at digits. Divide both by the number of cells.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "multiple",
+              "repair": "This number divides by the size of the table without a remainder. Compare it with the remainder of the first key.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "double",
+              "repair": "Doubling the key changes its remainder too. What is needed is the same remainder.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meet-early",
+      "title": "The first collision",
+      "requires": [
+        "join-chain"
+      ],
+      "prompt": "A program sends every user to one of 365 cells, each cell equally likely. Users are added one by one. At about how many users does it become more likely than not that two of them share a cell?",
+      "hint": "Every pair of keys is a chance to meet. How many pairs do 10 keys make, and 100 keys? Compare that with the number of cells.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "182"
+          },
+          {
+            "key": "b",
+            "text": "366"
+          },
+          {
+            "key": "c",
+            "text": "23"
+          },
+          {
+            "key": "d",
+            "text": "91"
+          }
+        ],
+        "correct": "c"
+      },
+      "misconceptions": [
+        {
+          "tag": "half",
+          "repair": "Half the table is what one new key needs to hit a taken cell every second time. But every key can meet every other, long before that.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "full",
+          "repair": "That is when a shared cell becomes certain. The question is when it becomes more likely than not.",
+          "answers": [
+            "b"
+          ]
+        },
+        {
+          "tag": "quarter",
+          "repair": "Still far too late. Count how many pairs that many keys make and compare it with the number of cells.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A server gives every file one of 1000 labels, each label equally likely. At about how many files does it become more likely than not that two of them get the same label?",
+          "hint": "Every pair of keys is a chance to meet. How many pairs do 10 keys make, and 100 keys? Compare that with the number of cells.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "38"
+              },
+              {
+                "key": "b",
+                "text": "500"
+              },
+              {
+                "key": "c",
+                "text": "1 001"
+              },
+              {
+                "key": "d",
+                "text": "250"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "half",
+              "repair": "Half the table is what one new key needs to hit a taken cell every second time. But every key can meet every other, long before that.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "full",
+              "repair": "That is when a shared cell becomes certain. The question is when it becomes more likely than not.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "quarter",
+              "repair": "Still far too late. Count how many pairs that many keys make and compare it with the number of cells.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A shop gives every order a random code out of 10 000 codes, each code equally likely. At about how many orders does it become more likely than not that two orders have the same code?",
+          "hint": "Every pair of keys is a chance to meet. How many pairs do 10 keys make, and 100 keys? Compare that with the number of cells.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "5 000"
+              },
+              {
+                "key": "b",
+                "text": "10 001"
+              },
+              {
+                "key": "c",
+                "text": "2 500"
+              },
+              {
+                "key": "d",
+                "text": "119"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "half",
+              "repair": "Half the table is what one new key needs to hit a taken cell every second time. But every key can meet every other, long before that.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "full",
+              "repair": "That is when a shared cell becomes certain. The question is when it becomes more likely than not.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "quarter",
+              "repair": "Still far too late. Count how many pairs that many keys make and compare it with the number of cells.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A game puts every player into one of 1 000 000 rooms, each room equally likely. At about how many players does it become more likely than not that two of them are in the same room?",
+          "hint": "Every pair of keys is a chance to meet. How many pairs do 10 keys make, and 100 keys? Compare that with the number of cells.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "500 000"
+              },
+              {
+                "key": "b",
+                "text": "1 178"
+              },
+              {
+                "key": "c",
+                "text": "1 000 001"
+              },
+              {
+                "key": "d",
+                "text": "250 000"
+              }
+            ],
+            "correct": "b"
+          },
+          "misconceptions": [
+            {
+              "tag": "half",
+              "repair": "Half the table is what one new key needs to hit a taken cell every second time. But every key can meet every other, long before that.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "full",
+              "repair": "That is when a shared cell becomes certain. The question is when it becomes more likely than not.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "quarter",
+              "repair": "Still far too late. Count how many pairs that many keys make and compare it with the number of cells.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "average-looks",
+      "title": "The price of crowding",
+      "requires": [
+        "join-chain"
+      ],
+      "prompt": "A table has 500 cells and 1500 keys, the same number in every cell. A program searches for a key that is in the table. How many looks does it need on average?",
+      "hint": "Find how long one chain is. A key may be first in it, last, or anywhere between: take the middle.",
+      "answer": {
+        "kind": "numeric",
+        "value": 2
+      },
+      "misconceptions": [
+        {
+          "tag": "last",
+          "repair": "That is the price of the last key in a chain. Some keys stand earlier and are found sooner.",
+          "answers": [
+            3
+          ]
+        },
+        {
+          "tag": "half",
+          "repair": "Half the length is not the middle place. Write down the looks for every place of the chain and take their mean.",
+          "answers": [
+            1.5
+          ]
+        },
+        {
+          "tag": "whole",
+          "repair": "The program does not go through the whole table. The rule takes it straight to one cell.",
+          "answers": [
+            1500
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A phone book is kept in 200 cells with 1000 numbers, the same number in every cell. A number that is there is looked up. How many looks does that take on average?",
+          "hint": "Find how long one chain is. A key may be first in it, last, or anywhere between: take the middle.",
+          "answer": {
+            "kind": "numeric",
+            "value": 3
+          },
+          "misconceptions": [
+            {
+              "tag": "last",
+              "repair": "That is the price of the last key in a chain. Some keys stand earlier and are found sooner.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "half",
+              "repair": "Half the length is not the middle place. Write down the looks for every place of the chain and take their mean.",
+              "answers": [
+                2.5
+              ]
+            },
+            {
+              "tag": "whole",
+              "repair": "The program does not go through the whole table. The rule takes it straight to one cell.",
+              "answers": [
+                1000
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A warehouse spreads 900 boxes over 100 shelves, the same number on every shelf, by a rule of their codes. A box that is there is searched for one by one on its shelf. How many boxes are looked at on average?",
+          "hint": "Find how long one chain is. A key may be first in it, last, or anywhere between: take the middle.",
+          "answer": {
+            "kind": "numeric",
+            "value": 5
+          },
+          "misconceptions": [
+            {
+              "tag": "last",
+              "repair": "That is the price of the last key in a chain. Some keys stand earlier and are found sooner.",
+              "answers": [
+                9
+              ]
+            },
+            {
+              "tag": "half",
+              "repair": "Half the length is not the middle place. Write down the looks for every place of the chain and take their mean.",
+              "answers": [
+                4.5
+              ]
+            },
+            {
+              "tag": "whole",
+              "repair": "The program does not go through the whole table. The rule takes it straight to one cell.",
+              "answers": [
+                900
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A dictionary keeps 7000 words in 1000 cells, the same number in every cell. A word that is in it is searched for. How many words are compared on average?",
+          "hint": "Find how long one chain is. A key may be first in it, last, or anywhere between: take the middle.",
+          "answer": {
+            "kind": "numeric",
+            "value": 4
+          },
+          "misconceptions": [
+            {
+              "tag": "last",
+              "repair": "That is the price of the last key in a chain. Some keys stand earlier and are found sooner.",
+              "answers": [
+                7
+              ]
+            },
+            {
+              "tag": "half",
+              "repair": "Half the length is not the middle place. Write down the looks for every place of the chain and take their mean.",
+              "answers": [
+                3.5
+              ]
+            },
+            {
+              "tag": "whole",
+              "repair": "The program does not go through the whole table. The rule takes it straight to one cell.",
+              "answers": [
+                7000
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-move",
+      "title": "The log of a doubling",
+      "requires": [
+        "which-cell"
+      ],
+      "prompt": "A table doubles. One line of this log is wrong. Which one?\n1. The table has 10 cells, and key 57 is in cell 7.\n2. The new table has 20 cells, numbered 0 to 19.\n3. Key 57 goes to cell 7 of the new table, because it was there before.\n4. A later search for 57 works out the remainder by 20.",
+      "hint": "The cell of a key is the remainder by the size the table has at that moment.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "1",
+            "text": "Line 1"
+          },
+          {
+            "key": "2",
+            "text": "Line 2"
+          },
+          {
+            "key": "3",
+            "text": "Line 3"
+          },
+          {
+            "key": "4",
+            "text": "Line 4"
+          }
+        ],
+        "correct": "3"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-1",
+          "repair": "Check the sum: 57 divided by 10 leaves 7, so this line holds.",
+          "answers": [
+            "1"
+          ]
+        },
+        {
+          "tag": "line-2",
+          "repair": "Doubling 10 cells gives 20, and numbering starts from 0. This line holds.",
+          "answers": [
+            "2"
+          ]
+        },
+        {
+          "tag": "line-4",
+          "repair": "A search has to use the size of the table as it is now, and that is 20.",
+          "answers": [
+            "4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A table doubles. One line of this log is wrong. Which one?\n1. The table has 8 cells, and key 45 is in cell 5.\n2. The new table has 16 cells.\n3. Key 45 is placed by the remainder by 16, in cell 13.\n4. A later search for 45 works out the remainder by 8 and opens cell 5.",
+          "hint": "The cell of a key is the remainder by the size the table has at that moment.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "4"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Check the sum: 45 divided by 8 leaves 5, so this line holds.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Doubling 8 cells gives 16, so this line holds.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "The table now has 16 cells, and 45 divided by 16 leaves 13. This line holds.",
+              "answers": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A table doubles. One line of this log is wrong. Which one?\n1. The table has 5 cells, and key 23 is in cell 3.\n2. The new table has 10 cells, so the cell of every key is doubled: 23 goes to cell 6.\n3. The work is done once for every key in the table.\n4. A later search for 23 uses the new size, 10.",
+          "hint": "The cell of a key is the remainder by the size the table has at that moment.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "2"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Check the sum: 23 divided by 5 leaves 3, so this line holds.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Every key has to be placed anew, so the work grows with their number. This line holds.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "The table has 10 cells now, so a search divides by 10. This line holds.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A table doubles. One line of this log is wrong. Which one?\n1. The table has 6 cells, and key 40 is in cell 6.\n2. The new table has 12 cells.\n3. Key 40 divided by 12 leaves 4.\n4. Key 40 is put into cell 4 of the new table.",
+          "hint": "The cell of a key is the remainder by the size the table has at that moment.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "1"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-2",
+              "repair": "Doubling 6 cells gives 12, so this line holds.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Check the sum: 12 fits into 40 three times and 4 is left. This line holds.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "The remainder by the new size names the cell, so this line holds.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same-number",
+      "title": "Names made to collide",
+      "requires": [
+        "meet-early",
+        "average-looks"
+      ],
+      "prompt": "A site keeps user names in a hash table, and a search takes 1 or 2 looks. Someone registers thousands of names for which the hash function gives exactly the same number. What happens to searches for these names, even after the table has grown?",
+      "hint": "Think what the rule gives for equal values, whatever the number of cells is.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "They soon take 1 or 2 looks, since doubling parts the keys"
+          },
+          {
+            "key": "b",
+            "text": "They still take 1 or 2 looks, since a hash table is fast"
+          },
+          {
+            "key": "c",
+            "text": "They walk one long chain, at every size of the table"
+          },
+          {
+            "key": "d",
+            "text": "They find one key only, since a cell holds a single one"
+          }
+        ],
+        "correct": "c"
+      },
+      "misconceptions": [
+        {
+          "tag": "doubling",
+          "repair": "Doubling parts keys whose values differ. Here the values are equal, and equal values leave equal remainders.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "promise",
+          "repair": "One or two looks is what comes out on average for keys that spread well. Nothing promises it for keys chosen to collide.",
+          "answers": [
+            "b"
+          ]
+        },
+        {
+          "tag": "refused",
+          "repair": "A cell keeps every key that comes to it, in a chain. None is lost, but think what a search then has to do.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A game server keeps player nicknames in a hash table. A cheat sends thousands of nicknames for which the hash function gives one and the same number. What happens to searches for them, also after the table is doubled?",
+          "hint": "Think what the rule gives for equal values, whatever the number of cells is.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "They walk one long chain, at every size of the table"
+              },
+              {
+                "key": "b",
+                "text": "They still take 1 or 2 looks, since a hash table is fast"
+              },
+              {
+                "key": "c",
+                "text": "They find one key only, since a cell holds a single one"
+              },
+              {
+                "key": "d",
+                "text": "They soon take 1 or 2 looks, since doubling parts the keys"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "doubling",
+              "repair": "Doubling parts keys whose values differ. Here the values are equal, and equal values leave equal remainders.",
+              "answers": [
+                "d"
+              ]
+            },
+            {
+              "tag": "promise",
+              "repair": "One or two looks is what comes out on average for keys that spread well. Nothing promises it for keys chosen to collide.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "refused",
+              "repair": "A cell keeps every key that comes to it, in a chain. None is lost, but think what a search then has to do.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A program remembers web addresses in a hash table. A page hands it thousands of addresses for which the hash function gives an identical number. What happens to its searches for them, even in a much larger table?",
+          "hint": "Think what the rule gives for equal values, whatever the number of cells is.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "They find one key only, since a cell holds a single one"
+              },
+              {
+                "key": "b",
+                "text": "They soon take 1 or 2 looks, since doubling parts the keys"
+              },
+              {
+                "key": "c",
+                "text": "They still take 1 or 2 looks, since a hash table is fast"
+              },
+              {
+                "key": "d",
+                "text": "They walk one long chain, at every size of the table"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "doubling",
+              "repair": "Doubling parts keys whose values differ. Here the values are equal, and equal values leave equal remainders.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "promise",
+              "repair": "One or two looks is what comes out on average for keys that spread well. Nothing promises it for keys chosen to collide.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "refused",
+              "repair": "A cell keeps every key that comes to it, in a chain. None is lost, but think what a search then has to do.",
+              "answers": [
+                "a"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A compiler, which turns a program into machine commands, keeps variable names in a hash table. A file holds thousands of names for which the hash function gives the very same number. What happens to searches for them, even after the table has been doubled twice?",
+          "hint": "Think what the rule gives for equal values, whatever the number of cells is.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "They still take 1 or 2 looks, since a hash table is fast"
+              },
+              {
+                "key": "b",
+                "text": "They walk one long chain, at every size of the table"
+              },
+              {
+                "key": "c",
+                "text": "They soon take 1 or 2 looks, since doubling parts the keys"
+              },
+              {
+                "key": "d",
+                "text": "They find one key only, since a cell holds a single one"
+              }
+            ],
+            "correct": "b"
+          },
+          "misconceptions": [
+            {
+              "tag": "doubling",
+              "repair": "Doubling parts keys whose values differ. Here the values are equal, and equal values leave equal remainders.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "promise",
+              "repair": "One or two looks is what comes out on average for keys that spread well. Nothing promises it for keys chosen to collide.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "refused",
+              "repair": "A cell keeps every key that comes to it, in a chain. None is lost, but think what a search then has to do.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

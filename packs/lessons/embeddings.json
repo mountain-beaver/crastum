@@ -1,0 +1,1267 @@
+{
+  "schema": 2,
+  "id": "atlas.embeddings",
+  "rev": 1,
+  "locale": "en",
+  "title": "Embeddings",
+  "goals": [
+    "wrong-line",
+    "new-word",
+    "which-texts"
+  ],
+  "tasks": [
+    {
+      "id": "why-near",
+      "title": "Never together",
+      "prompt": "A map built from texts puts “doctor” and “physician” side by side, although the two almost never occur in one sentence. How can that be?",
+      "hint": "A place is given by the words around a word, not by its meaning as you know it.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "The program compares how they are spelled"
+          },
+          {
+            "key": "b",
+            "text": "Both stand among the same neighbours"
+          },
+          {
+            "key": "c",
+            "text": "Someone told the program what they mean"
+          },
+          {
+            "key": "d",
+            "text": "It is a mistake: such words belong far apart"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "letters",
+          "repair": "Spelling is not counted at all. Words with no letter in common can stand close.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "told",
+          "repair": "Nobody writes meanings in. The places come from the texts alone.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "must-meet",
+          "repair": "Words do not have to meet to be alike. Think what each of them meets.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A map built from texts puts “sofa” and “couch” side by side, although the two almost never occur in one sentence. How can that be?",
+          "hint": "A place is given by the words around a word, not by its meaning as you know it.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Someone told the program what they mean"
+              },
+              {
+                "key": "b",
+                "text": "It is a mistake: such words belong far apart"
+              },
+              {
+                "key": "c",
+                "text": "Both stand among the same neighbours"
+              },
+              {
+                "key": "d",
+                "text": "The program compares how they are spelled"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "told",
+              "repair": "Nobody writes meanings in. The places come from the texts alone.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "must-meet",
+              "repair": "Words do not have to meet to be alike. Think what each of them meets.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "letters",
+              "repair": "Spelling is not counted at all. Words with no letter in common can stand close.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A map built from texts puts “autumn” and “fall” side by side, although the two almost never occur in one sentence. How can that be?",
+          "hint": "A place is given by the words around a word, not by its meaning as you know it.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Both stand among the same neighbours"
+              },
+              {
+                "key": "b",
+                "text": "The program compares how they are spelled"
+              },
+              {
+                "key": "c",
+                "text": "It is a mistake: such words belong far apart"
+              },
+              {
+                "key": "d",
+                "text": "Someone told the program what they mean"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "letters",
+              "repair": "Spelling is not counted at all. Words with no letter in common can stand close.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "must-meet",
+              "repair": "Words do not have to meet to be alike. Think what each of them meets.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "told",
+              "repair": "Nobody writes meanings in. The places come from the texts alone.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-word",
+      "title": "A word from nowhere",
+      "requires": [
+        "why-near"
+      ],
+      "prompt": "A program meets the unknown word “dax” only next to the words “bake”, “slice” and “crust”. Near which word will its place most likely be?",
+      "hint": "Which known word would stand among the same neighbours?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "duck"
+          },
+          {
+            "key": "b",
+            "text": "oven"
+          },
+          {
+            "key": "c",
+            "text": "bread"
+          },
+          {
+            "key": "d",
+            "text": "river"
+          }
+        ],
+        "correct": "c"
+      },
+      "misconceptions": [
+        {
+          "tag": "letters",
+          "repair": "The two share a first letter or a sound, and that is never counted. Look at what stands around the new word.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "one-neighbour",
+          "repair": "This fits only one of the neighbours. Find the word that would stand among all of them.",
+          "answers": [
+            "b"
+          ]
+        },
+        {
+          "tag": "unrelated",
+          "repair": "Which of the three neighbours would you expect to see beside this word?",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A program meets the unknown word “wug” only next to the words “saddle”, “gallop” and “stable”. Near which word will its place most likely be?",
+          "hint": "Which known word would stand among the same neighbours?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "horse"
+              },
+              {
+                "key": "b",
+                "text": "saddle"
+              },
+              {
+                "key": "c",
+                "text": "window"
+              },
+              {
+                "key": "d",
+                "text": "soup"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "itself-neighbour",
+              "repair": "This is one of the neighbours. A word’s neighbours and the words like it are different things.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "letters",
+              "repair": "The two share a first letter or a sound, and that is never counted. Look at what stands around the new word.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "unrelated",
+              "repair": "Which of the three neighbours would you expect to see beside this word?",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A program meets the unknown word “blap” only next to the words “string”, “tune” and “concert”. Near which word will its place most likely be?",
+          "hint": "Which known word would stand among the same neighbours?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "rope"
+              },
+              {
+                "key": "b",
+                "text": "guitar"
+              },
+              {
+                "key": "c",
+                "text": "blanket"
+              },
+              {
+                "key": "d",
+                "text": "potato"
+              }
+            ],
+            "correct": "b"
+          },
+          "misconceptions": [
+            {
+              "tag": "one-neighbour",
+              "repair": "This fits only one of the neighbours. Find the word that would stand among all of them.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "letters",
+              "repair": "The two share a first letter or a sound, and that is never counted. Look at what stands around the new word.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "unrelated",
+              "repair": "Which of the three neighbours would you expect to see beside this word?",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A program meets the unknown word “zint” only next to the words “sail”, “anchor” and “harbour”. Near which word will its place most likely be?",
+          "hint": "Which known word would stand among the same neighbours?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "zebra"
+              },
+              {
+                "key": "b",
+                "text": "kite"
+              },
+              {
+                "key": "c",
+                "text": "anchor"
+              },
+              {
+                "key": "d",
+                "text": "ship"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "letters",
+              "repair": "The two share a first letter or a sound, and that is never counted. Look at what stands around the new word.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "unrelated",
+              "repair": "Which of the three neighbours would you expect to see beside this word?",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "itself-neighbour",
+              "repair": "This is one of the neighbours. A word’s neighbours and the words like it are different things.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cosine",
+      "title": "Compare two arrows",
+      "requires": [
+        "why-near"
+      ],
+      "prompt": "Two words were counted near the same two neighbours. One has the counts 3 and 4, the other 4 and 3. What is the cosine of the angle between their arrows? Give two decimals.",
+      "hint": "The cosine is the sum a₁b₁ + a₂b₂ divided by both lengths. A length is the root of the sum of squares.",
+      "answer": {
+        "kind": "numeric",
+        "value": 0.96,
+        "abs_tol": 0.006
+      },
+      "misconceptions": [
+        {
+          "tag": "dot-only",
+          "repair": "This is the top of the fraction only. Divide it by the two lengths.",
+          "answers": [
+            24
+          ]
+        },
+        {
+          "tag": "distance",
+          "repair": "This is the distance between the tips of the arrows. The question is about the angle.",
+          "answers": [
+            1.41
+          ]
+        },
+        {
+          "tag": "lengths-added",
+          "repair": "A length is not the sum of the two counts. Take the square root of the sum of their squares.",
+          "answers": [
+            0.49
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Two words were counted near the same two neighbours. One has the counts 1 and 2, the other 2 and 1. What is the cosine of the angle between their arrows? Give two decimals.",
+          "hint": "The cosine is the sum a₁b₁ + a₂b₂ divided by both lengths. A length is the root of the sum of squares.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.8,
+            "abs_tol": 0.006
+          },
+          "misconceptions": [
+            {
+              "tag": "dot-only",
+              "repair": "This is the top of the fraction only. Divide it by the two lengths.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "distance",
+              "repair": "This is the distance between the tips of the arrows. The question is about the angle.",
+              "answers": [
+                1.41
+              ]
+            },
+            {
+              "tag": "lengths-added",
+              "repair": "A length is not the sum of the two counts. Take the square root of the sum of their squares.",
+              "answers": [
+                0.44
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Two words were counted near the same two neighbours. One has the counts 4 and 3, the other 8 and 6. What is the cosine of the angle between their arrows? Give two decimals.",
+          "hint": "The cosine is the sum a₁b₁ + a₂b₂ divided by both lengths. A length is the root of the sum of squares.",
+          "answer": {
+            "kind": "numeric",
+            "value": 1,
+            "abs_tol": 0.006
+          },
+          "misconceptions": [
+            {
+              "tag": "dot-only",
+              "repair": "This is the top of the fraction only. Divide it by the two lengths.",
+              "answers": [
+                50
+              ]
+            },
+            {
+              "tag": "distance",
+              "repair": "This is the distance between the tips of the arrows. The question is about the angle.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "lengths-compared",
+              "repair": "This compares the two lengths. Lengths play no part: find how far the directions differ.",
+              "answers": [
+                0.5,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Two words were counted near the same two neighbours. One has the counts 5 and 0, the other 3 and 4. What is the cosine of the angle between their arrows? Give two decimals.",
+          "hint": "The cosine is the sum a₁b₁ + a₂b₂ divided by both lengths. A length is the root of the sum of squares.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.6,
+            "abs_tol": 0.006
+          },
+          "misconceptions": [
+            {
+              "tag": "dot-only",
+              "repair": "This is the top of the fraction only. Divide it by the two lengths.",
+              "answers": [
+                15
+              ]
+            },
+            {
+              "tag": "one-length",
+              "repair": "Both arrows have a length, and the fraction is divided by both.",
+              "answers": [
+                3
+              ]
+            },
+            {
+              "tag": "distance",
+              "repair": "This is the distance between the tips of the arrows. The question is about the angle.",
+              "answers": [
+                4.47
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-line",
+      "title": "Find the mistake",
+      "requires": [
+        "cosine"
+      ],
+      "prompt": "A student compares the words with counts 3, 4 and 8, 6 by cosine. Which line is the first wrong one?\n1. Product: 3 · 8 + 4 · 6 = 48\n2. Length of the first: 3 + 4 = 7\n3. Length of the second: 10\n4. Cosine: 48 / (7 · 10) ≈ 0.69",
+      "hint": "Check every line: the product of the counts in pairs, each length as a root of squares, then the division.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "1",
+            "text": "Line 1"
+          },
+          {
+            "key": "2",
+            "text": "Line 2"
+          },
+          {
+            "key": "3",
+            "text": "Line 3"
+          },
+          {
+            "key": "4",
+            "text": "Line 4"
+          }
+        ],
+        "correct": "2"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-1",
+          "repair": "Line 1 is right: the counts are multiplied in pairs and added.",
+          "answers": [
+            "1"
+          ]
+        },
+        {
+          "tag": "line-3",
+          "repair": "Line 3 is right: the root of 64 + 36 is 10.",
+          "answers": [
+            "3"
+          ]
+        },
+        {
+          "tag": "line-4",
+          "repair": "Line 4 divides what it was given. One of the lengths it got is off.",
+          "answers": [
+            "4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A student compares the words with counts 6, 8 and 4, 3 by cosine. Which line is the first wrong one?\n1. Product: 6 · 4 + 8 · 3 = 48\n2. Length of the first: 10\n3. Length of the second: 5\n4. Cosine: 48 / (10 + 5) = 3.2",
+          "hint": "Check every line: the product of the counts in pairs, each length as a root of squares, then the division.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "4"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: the counts are multiplied in pairs and added.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Line 2 is right: the root of 36 + 64 is 10.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 is right: the root of 16 + 9 is 5.",
+              "answers": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A student compares the words with counts 1, 0 and 3, 4 by cosine. Which line is the first wrong one?\n1. Product: (1 + 3) + (0 + 4) = 8\n2. Length of the first: 1\n3. Length of the second: 5\n4. Cosine: 8 / (1 · 5) = 1.6",
+          "hint": "Check every line: the product of the counts in pairs, each length as a root of squares, then the division.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "1"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-2",
+              "repair": "Line 2 is right: the arrow 1, 0 has length 1.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 is right: the root of 9 + 16 is 5.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "A cosine above 1 is a sign of trouble, but this line only divides. Look higher up.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A student compares the words with counts 5, 12 and 3, 4 by cosine. Which line is the first wrong one?\n1. Product: 5 · 3 + 12 · 4 = 63\n2. Length of the first: 13\n3. Length of the second: 3 + 4 = 7\n4. Cosine: 63 / (13 · 7) ≈ 0.69",
+          "hint": "Check every line: the product of the counts in pairs, each length as a root of squares, then the division.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "3"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: the counts are multiplied in pairs and added.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Line 2 is right: the root of 25 + 144 is 13.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "Line 4 divides what it was given. One of the lengths it got is off.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ten-times",
+      "title": "Ten times more text",
+      "requires": [
+        "cosine"
+      ],
+      "prompt": "A program reads many more texts of the same kind, and every count of the word “rain” grows 10 times. The other words stay as they were. What changes for this word?",
+      "hint": "Draw the arrow with all its counts multiplied: what happens to its direction and to its tip?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "Distances and cosines both change"
+          },
+          {
+            "key": "b",
+            "text": "Distances change, cosines stay"
+          },
+          {
+            "key": "c",
+            "text": "Cosines grow 10 times, distances stay"
+          },
+          {
+            "key": "d",
+            "text": "Neither distances nor cosines change"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "both-change",
+          "repair": "The arrow got longer. Did it turn? The cosine looks only at where it points.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "cosine-scales",
+          "repair": "A cosine is never above 1. The longer arrow appears above and below the line alike.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "nothing-changes",
+          "repair": "The tip of the arrow moved ten times as far from the corner. What does that do to its distances?",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A program reads many more texts of the same kind, and every count of the word “bridge” grows 10 times. The other words stay as they were. What changes for this word?",
+          "hint": "Draw the arrow with all its counts multiplied: what happens to its direction and to its tip?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Distances change, cosines stay"
+              },
+              {
+                "key": "b",
+                "text": "Neither distances nor cosines change"
+              },
+              {
+                "key": "c",
+                "text": "Distances and cosines both change"
+              },
+              {
+                "key": "d",
+                "text": "Cosines grow 10 times, distances stay"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "nothing-changes",
+              "repair": "The tip of the arrow moved ten times as far from the corner. What does that do to its distances?",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "both-change",
+              "repair": "The arrow got longer. Did it turn? The cosine looks only at where it points.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "cosine-scales",
+              "repair": "A cosine is never above 1. The longer arrow appears above and below the line alike.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A program reads many more texts of the same kind, and every count of the word “lemon” grows 10 times. The other words stay as they were. What changes for this word?",
+          "hint": "Draw the arrow with all its counts multiplied: what happens to its direction and to its tip?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Cosines grow 10 times, distances stay"
+              },
+              {
+                "key": "b",
+                "text": "Distances and cosines both change"
+              },
+              {
+                "key": "c",
+                "text": "Neither distances nor cosines change"
+              },
+              {
+                "key": "d",
+                "text": "Distances change, cosines stay"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "cosine-scales",
+              "repair": "A cosine is never above 1. The longer arrow appears above and below the line alike.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "both-change",
+              "repair": "The arrow got longer. Did it turn? The cosine looks only at where it points.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "nothing-changes",
+              "repair": "The tip of the arrow moved ten times as far from the corner. What does that do to its distances?",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same-step",
+      "title": "The same step",
+      "requires": [
+        "ten-times"
+      ],
+      "prompt": "On a map “France” is at (2; 1), “Paris” at (3; 4) and “Japan” at (6; 2). The same step as from the first word to the second is now made from the third. Where should the word “Tokyo” be looked for?",
+      "hint": "Find the step: the second place minus the first. Then add it to the third place.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "(5; −1)"
+          },
+          {
+            "key": "b",
+            "text": "(7; 5)"
+          },
+          {
+            "key": "c",
+            "text": "(9; 6)"
+          },
+          {
+            "key": "d",
+            "text": "(8; 4)"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "step-backwards",
+          "repair": "The step was taken the wrong way round. It goes from the first word to the second: subtract the first from the second.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "word-added",
+          "repair": "Here the whole place of the second word was added. Only the step between the first two is added.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "one-coordinate",
+          "repair": "One of the two coordinates of the step was lost or changed. Work out both separately.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "On a map “lion” is at (1; 5), “lion cub” at (4; 6) and “bear” at (2; 1). The same step as from the first word to the second is now made from the third. Where should the word “bear cub” be looked for?",
+          "hint": "Find the step: the second place minus the first. Then add it to the third place.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "(5; 2)"
+              },
+              {
+                "key": "b",
+                "text": "(−1; 0)"
+              },
+              {
+                "key": "c",
+                "text": "(6; 7)"
+              },
+              {
+                "key": "d",
+                "text": "(3; 4)"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "step-backwards",
+              "repair": "The step was taken the wrong way round. It goes from the first word to the second: subtract the first from the second.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "word-added",
+              "repair": "Here the whole place of the second word was added. Only the step between the first two is added.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "one-coordinate",
+              "repair": "One of the two coordinates of the step was lost or changed. Work out both separately.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "On a map “Italy” is at (7; 2), “Rome” at (6; 5) and “Egypt” at (3; 3). The same step as from the first word to the second is now made from the third. Where should the word “Cairo” be looked for?",
+          "hint": "Find the step: the second place minus the first. Then add it to the third place.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "(4; 0)"
+              },
+              {
+                "key": "b",
+                "text": "(9; 8)"
+              },
+              {
+                "key": "c",
+                "text": "(2; 6)"
+              },
+              {
+                "key": "d",
+                "text": "(4; 6)"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "step-backwards",
+              "repair": "The step was taken the wrong way round. It goes from the first word to the second: subtract the first from the second.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "word-added",
+              "repair": "Here the whole place of the second word was added. Only the step between the first two is added.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "one-coordinate",
+              "repair": "One of the two coordinates of the step was lost or changed. Work out both separately.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "On a map “big” is at (5; 5), “bigger” at (8; 3) and “small” at (1; 6). The same step as from the first word to the second is now made from the third. Where should the word “smaller” be looked for?",
+          "hint": "Find the step: the second place minus the first. Then add it to the third place.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "(−2; 8)"
+              },
+              {
+                "key": "b",
+                "text": "(4; 8)"
+              },
+              {
+                "key": "c",
+                "text": "(9; 9)"
+              },
+              {
+                "key": "d",
+                "text": "(4; 4)"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "step-backwards",
+              "repair": "The step was taken the wrong way round. It goes from the first word to the second: subtract the first from the second.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "one-coordinate",
+              "repair": "One of the two coordinates of the step was lost or changed. Work out both separately.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "word-added",
+              "repair": "Here the whole place of the second word was added. Only the step between the first two is added.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "which-texts",
+      "title": "Other texts",
+      "requires": [
+        "same-step"
+      ],
+      "prompt": "A map was built only from the letters of a computer help desk. Which word will “virus” most likely stand near?",
+      "hint": "The map knows only the sense its texts use.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "fever"
+          },
+          {
+            "key": "b",
+            "text": "antivirus"
+          },
+          {
+            "key": "c",
+            "text": "virtue"
+          },
+          {
+            "key": "d",
+            "text": "garden"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "other-sense",
+          "repair": "That sense lives in other texts. This map saw only the ones named in the question.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "spelling",
+          "repair": "A likeness of letters is not counted. Ask what the texts say around the word.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "unrelated",
+          "repair": "Would the texts named in the question put these two words in the same surroundings?",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A map was built only from manuals about storing files on distant computers. Which word will “cloud” most likely stand near?",
+          "hint": "The map knows only the sense its texts use.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "server"
+              },
+              {
+                "key": "b",
+                "text": "rain"
+              },
+              {
+                "key": "c",
+                "text": "clown"
+              },
+              {
+                "key": "d",
+                "text": "bakery"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "other-sense",
+              "repair": "That sense lives in other texts. This map saw only the ones named in the question.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "spelling",
+              "repair": "A likeness of letters is not counted. Ask what the texts say around the word.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "unrelated",
+              "repair": "Would the texts named in the question put these two words in the same surroundings?",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A map was built only from reviews in car magazines. Which word will “jaguar” most likely stand near?",
+          "hint": "The map knows only the sense its texts use.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "leopard"
+              },
+              {
+                "key": "b",
+                "text": "jam"
+              },
+              {
+                "key": "c",
+                "text": "sedan"
+              },
+              {
+                "key": "d",
+                "text": "library"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "other-sense",
+              "repair": "That sense lives in other texts. This map saw only the ones named in the question.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "spelling",
+              "repair": "A likeness of letters is not counted. Ask what the texts say around the word.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "unrelated",
+              "repair": "Would the texts named in the question put these two words in the same surroundings?",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A map was built only from instructions for filling in forms. Which word will “field” most likely stand near?",
+          "hint": "The map knows only the sense its texts use.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "meadow"
+              },
+              {
+                "key": "b",
+                "text": "yield"
+              },
+              {
+                "key": "c",
+                "text": "orchestra"
+              },
+              {
+                "key": "d",
+                "text": "signature"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "other-sense",
+              "repair": "That sense lives in other texts. This map saw only the ones named in the question.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "spelling",
+              "repair": "A likeness of letters is not counted. Ask what the texts say around the word.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "unrelated",
+              "repair": "Would the texts named in the question put these two words in the same surroundings?",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

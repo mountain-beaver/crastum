@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-plan-graph"
+description = "Enables the plan_graph command without any pre-configured scope."
+commands.allow = ["plan_graph"]
+
+[[permission]]
+identifier = "deny-plan-graph"
+description = "Denies the plan_graph command without any pre-configured scope."
+commands.deny = ["plan_graph"]

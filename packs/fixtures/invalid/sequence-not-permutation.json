@@ -1,0 +1,111 @@
+{
+  "schema": 2,
+  "id": "draft.photosynthesis",
+  "rev": 1,
+  "locale": "en",
+  "title": "Photosynthesis basics",
+  "goals": [
+    "count-glucose",
+    "oxygen-count"
+  ],
+  "sources": [
+    {
+      "id": "textbook",
+      "title": "Biology textbook, chapter 8",
+      "excerpts": [
+        {
+          "id": "eq",
+          "text": "6 CO2 + 6 H2O -> C6H12O6 + 6 O2",
+          "location": {
+            "pages": [
+              112,
+              113
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "inputs",
+      "title": "What goes in",
+      "prompt": "Which of these does a leaf take in for photosynthesis?",
+      "hint": "Think of what the plant absorbs from air and soil.",
+      "answer": {
+        "kind": "sequence",
+        "items": [
+          {
+            "key": "absorb",
+            "text": "Absorb light"
+          },
+          {
+            "key": "split",
+            "text": "Split water"
+          },
+          {
+            "key": "fix",
+            "text": "Fix carbon"
+          }
+        ],
+        "order": [
+          "absorb",
+          "fix"
+        ]
+      },
+      "misconceptions": [
+        {
+          "tag": "oxygen-in",
+          "repair": "Oxygen is released, not taken in, during photosynthesis.",
+          "answers": []
+        }
+      ],
+      "sources": [
+        {
+          "excerpt": "eq"
+        }
+      ]
+    },
+    {
+      "id": "count-glucose",
+      "title": "Molecules of CO2",
+      "prompt": "How many CO2 molecules are used to make one glucose molecule?",
+      "hint": "Count the carbon atoms in C6H12O6.",
+      "requires": [
+        "inputs"
+      ],
+      "answer": {
+        "kind": "integer",
+        "value": 6
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oxygen-count",
+      "title": "Molecules of O2",
+      "prompt": "How many O2 molecules are released when one glucose molecule is made?",
+      "hint": "The equation shows as many O2 as CO2.",
+      "answer": {
+        "kind": "integer",
+        "value": 6
+      },
+      "misconceptions": [
+        {
+          "tag": "one-oxygen",
+          "repair": "Six O2 molecules are released, one for each CO2 used.",
+          "answers": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

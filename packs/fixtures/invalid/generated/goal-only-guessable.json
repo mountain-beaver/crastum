@@ -1,0 +1,108 @@
+{
+  "schema": 2,
+  "id": "draft.photosynthesis",
+  "rev": 1,
+  "locale": "en",
+  "title": "Photosynthesis basics",
+  "goals": [
+    "count-glucose",
+    "light-needed"
+  ],
+  "sources": [
+    {
+      "id": "textbook",
+      "title": "Biology textbook, chapter 8",
+      "excerpts": [
+        {
+          "id": "eq",
+          "text": "6 CO2 + 6 H2O -> C6H12O6 + 6 O2",
+          "location": {
+            "pages": [
+              112,
+              113
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "which-gas",
+      "title": "Which gas",
+      "prompt": "Which gas does a leaf release during photosynthesis?",
+      "hint": "It is the gas animals need to breathe.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "o2",
+            "text": "Oxygen"
+          },
+          {
+            "key": "co2",
+            "text": "Carbon dioxide"
+          },
+          {
+            "key": "n2",
+            "text": "Nitrogen"
+          }
+        ],
+        "correct": "o2"
+      },
+      "misconceptions": [
+        {
+          "tag": "co2-out",
+          "repair": "Carbon dioxide is taken in, not released.",
+          "answers": [
+            "co2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-glucose",
+      "title": "Molecules of CO2",
+      "prompt": "How many CO2 molecules are used to make one glucose molecule?",
+      "hint": "Count the carbon atoms in C6H12O6.",
+      "requires": [
+        "which-gas"
+      ],
+      "answer": {
+        "kind": "integer",
+        "value": 6
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light-needed",
+      "title": "Is light needed",
+      "prompt": "True or false: photosynthesis needs light.",
+      "hint": "Think of a plant kept in a dark cupboard.",
+      "requires": [
+        "which-gas"
+      ],
+      "answer": {
+        "kind": "boolean",
+        "value": true
+      },
+      "misconceptions": [
+        {
+          "tag": "light-optional",
+          "repair": "Without light the leaf cannot make glucose.",
+          "answers": [
+            false
+          ]
+        }
+      ]
+    }
+  ]
+}

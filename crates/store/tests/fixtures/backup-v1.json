@@ -1,0 +1,545 @@
+{
+  "format": "atlas-export",
+  "version": 1,
+  "schema": 3,
+  "exported_utc": 1797415200000,
+  "digest": "f85f13efff3741deeae4cb6e6b11aa7a24e85c8b25cf155c75e9226187508676",
+  "data": {
+    "threads": [
+      {
+        "id": "t-sine",
+        "subject": "math",
+        "title": "Sine as height",
+        "kind": "lesson",
+        "topic": "sine",
+        "created_utc": 1797411660000,
+        "updated_utc": 1797412260000,
+        "archived": false
+      },
+      {
+        "id": "t-own",
+        "subject": "mine",
+        "title": "Bird migration",
+        "kind": "own",
+        "topic": null,
+        "created_utc": 1797411720000,
+        "updated_utc": 1797411900000,
+        "archived": false
+      }
+    ],
+    "thread_states": [
+      {
+        "thread_id": "t-sine",
+        "session_id": "s-1",
+        "note": "sin is the height",
+        "draft": "why 0.5?",
+        "scene": {
+          "angle": 58
+        },
+        "view": {
+          "table_open": true
+        },
+        "seq": 1,
+        "updated_utc": 1797411840000
+      },
+      {
+        "thread_id": "t-own",
+        "session_id": null,
+        "note": "",
+        "draft": "where do they go",
+        "scene": {
+          "angle": 0
+        },
+        "view": {
+          "table_open": true
+        },
+        "seq": 1,
+        "updated_utc": 1797411900000
+      }
+    ],
+    "messages": [
+      {
+        "id": "m-1",
+        "thread_id": "t-sine",
+        "ordinal": 1,
+        "kind": "learner",
+        "body": "What is sin 30?",
+        "attachment": {
+          "angle": 30
+        },
+        "status": "complete",
+        "attempt_id": null,
+        "created_utc": 1797411900000
+      },
+      {
+        "id": "m-2",
+        "thread_id": "t-sine",
+        "ordinal": 2,
+        "kind": "tutor",
+        "body": "Look at the **height**.",
+        "attachment": null,
+        "status": "interrupted",
+        "attempt_id": null,
+        "created_utc": 1797411960000
+      },
+      {
+        "id": "m-a-87471c382751764093d6d408ddd2481b32bee106",
+        "thread_id": "t-sine",
+        "ordinal": 3,
+        "kind": "system",
+        "body": "",
+        "attachment": {
+          "attempt_id": "a-87471c382751764093d6d408ddd2481b32bee106",
+          "client_event": "e-1",
+          "correct": false,
+          "feedback": {
+            "kind": "wrong_value"
+          },
+          "hints_at_submission": 0,
+          "misconception": null,
+          "session_id": "s-1",
+          "solved": false
+        },
+        "status": "complete",
+        "attempt_id": "a-87471c382751764093d6d408ddd2481b32bee106",
+        "created_utc": 1797412020000
+      },
+      {
+        "id": "m-a-f3ccaa44e9f6e0a87eecac4e77c9459ea764a544",
+        "thread_id": "t-sine",
+        "ordinal": 4,
+        "kind": "system",
+        "body": "",
+        "attachment": {
+          "attempt_id": "a-f3ccaa44e9f6e0a87eecac4e77c9459ea764a544",
+          "client_event": "e-2",
+          "correct": true,
+          "feedback": {
+            "kind": "correct"
+          },
+          "hints_at_submission": 1,
+          "misconception": null,
+          "session_id": "s-1",
+          "solved": true
+        },
+        "status": "complete",
+        "attempt_id": "a-f3ccaa44e9f6e0a87eecac4e77c9459ea764a544",
+        "created_utc": 1797412140000
+      }
+    ],
+    "notes": [
+      {
+        "id": "n-1",
+        "topic": "sine",
+        "thread_id": null,
+        "body": "Unit circle: x = cos, y = sin",
+        "updated_utc": 1797412200000
+      }
+    ],
+    "packs": [
+      {
+        "id": "atlas.sine",
+        "rev": 1,
+        "digest": "848f978df05b8dcbf178e2b5c0cb0e18b792dbf4618c9dde66550361ec3e34e3",
+        "body": "{\"goals\":[\"sine-210\",\"same-sine\",\"full-turn\"],\"id\":\"atlas.sine\",\"locale\":\"en\",\"rev\":1,\"schema\":2,\"tasks\":[{\"answer\":{\"goal\":[90],\"kind\":\"scene\"},\"hint\":\"The height of the point is its sine. Where on the circle is the point highest?\",\"id\":\"highest-point\",\"misconceptions\":[{\"answers\":[[360]],\"repair\":\"The height depends on where the point is, not on how large the angle is: at 360 degrees the point is back where it started.\",\"tag\":\"largest-angle-highest\"}],\"prompt\":\"Drag the point around the unit circle to where its height above the horizontal axis is greatest.\",\"scene\":{\"kind\":\"unit_circle\",\"params\":[0],\"table\":{\"caption\":\"Height of the point on the unit circle at selected angles\",\"columns\":[\"angle (degrees)\",\"height (sine)\"],\"rows\":[[0.0,0.0],[30.0,0.5],[60.0,0.866],[180.0,0.0],[270.0,-1.0]]}},\"title\":\"Find the highest point\"},{\"answer\":{\"abs_tol\":0.005,\"kind\":\"numeric\",\"rel_tol\":0.0,\"value\":0.5},\"hint\":\"In the right triangle under the point, the side opposite a 30 degree angle is half of the radius.\",\"id\":\"sine-30\",\"misconceptions\":[{\"answers\":[0.866],\"repair\":\"The sine is the vertical height of the point. The horizontal distance from the centre is the cosine.\",\"tag\":\"cosine-for-sine\"}],\"prompt\":\"The point sits at 30 degrees. What is its height, sin 30°?\",\"requires\":[\"highest-point\"],\"scene\":{\"kind\":\"unit_circle\",\"params\":[30],\"table\":{\"caption\":\"Height of the point at the quarter turns\",\"columns\":[\"angle (degrees)\",\"height (sine)\"],\"rows\":[[0.0,0.0],[90.0,1.0],[180.0,0.0],[270.0,-1.0]]}},\"title\":\"Read the sine at 30 degrees\"},{\"answer\":{\"correct\":\"neg\",\"kind\":\"choice\",\"options\":[{\"key\":\"pos\",\"text\":\"Positive\"},{\"key\":\"neg\",\"text\":\"Negative\"},{\"key\":\"zero\",\"text\":\"Zero\"}]},\"hint\":\"The sine is a height. What is the sign of a height below the horizontal axis?\",\"id\":\"sign-210\",\"misconceptions\":[{\"answers\":[\"pos\"],\"repair\":\"Below the horizontal axis every height is negative, whichever side of the circle the point is on.\",\"tag\":\"quadrant-sign\"}],\"prompt\":\"At 210 degrees the point lies below the horizontal axis, on the left. What is the sign of sin 210°?\",\"requires\":[\"sine-30\"],\"title\":\"Sign below the axis\"},{\"answer\":{\"abs_tol\":0.005,\"kind\":\"numeric\",\"rel_tol\":0.0,\"value\":-0.5},\"hint\":\"210 degrees is 30 degrees past the half turn: the height has the size of sin 30° and the sign of the lower half.\",\"id\":\"sine-210\",\"misconceptions\":[{\"answers\":[0.5],\"repair\":\"The size is right, but the point is below the horizontal axis, so its height is negative.\",\"tag\":\"quadrant-sign\"}],\"prompt\":\"What is sin 210°?\",\"requires\":[\"sign-210\"],\"title\":\"Sine of 210 degrees\"},{\"answer\":{\"correct\":[\"a150\",\"a390\"],\"kind\":\"multi_select\",\"options\":[{\"key\":\"a150\",\"text\":\"150°\"},{\"key\":\"a210\",\"text\":\"210°\"},{\"key\":\"a330\",\"text\":\"330°\"},{\"key\":\"a390\",\"text\":\"390°\"}]},\"hint\":\"Mirror the point at 30 degrees across the vertical axis, and add full turns.\",\"id\":\"same-sine\",\"misconceptions\":[{\"answers\":[[\"a330\"],[\"a150\",\"a330\"]],\"repair\":\"Mirroring across the horizontal axis flips the sign of the height. Mirroring across the vertical axis (180° minus the angle) keeps it.\",\"tag\":\"reflect-across-horizontal-axis\"}],\"prompt\":\"Select every angle whose sine equals sin 30°.\",\"requires\":[\"sine-30\"],\"title\":\"Angles with the same height\"},{\"answer\":{\"kind\":\"boolean\",\"value\":true},\"hint\":\"Where is the point after one full turn?\",\"id\":\"full-turn\",\"misconceptions\":[{\"answers\":[false],\"repair\":\"After a full turn the point is back where it started, so its height is the same.\",\"tag\":\"largest-angle-highest\"}],\"prompt\":\"True or false: sin 360° equals sin 0°.\",\"requires\":[\"highest-point\"],\"title\":\"After a full turn\"}],\"title\":\"Sine and the unit circle\"}"
+      }
+    ],
+    "sessions": [
+      {
+        "thread_id": "t-sine",
+        "started_utc": 1797411780000,
+        "snapshot": {
+          "attempts": [
+            {
+              "answer": {
+                "kind": "numeric",
+                "value": 0.8
+              },
+              "answer_digest": "c50b629b3b0341efa2f34cdb0c42adce1eea0745901aa54d3a1436b81d44953b",
+              "client_event": "e-1",
+              "correct": false,
+              "feedback": {
+                "kind": "wrong_value"
+              },
+              "hints": 0,
+              "id": "a-87471c382751764093d6d408ddd2481b32bee106",
+              "misconception": null,
+              "mode": "practice",
+              "ordinal": 1,
+              "solution_seen": false,
+              "submitted_utc": 1797412020000
+            },
+            {
+              "answer": {
+                "kind": "numeric",
+                "value": 0.5
+              },
+              "answer_digest": "aaf7ccea63075e6523f72b84f7cf259423b6585cc1b6ca00885306eac99d67a9",
+              "client_event": "e-2",
+              "correct": true,
+              "feedback": {
+                "kind": "correct"
+              },
+              "hints": 1,
+              "id": "a-f3ccaa44e9f6e0a87eecac4e77c9459ea764a544",
+              "misconception": null,
+              "mode": "practice",
+              "ordinal": 2,
+              "solution_seen": false,
+              "submitted_utc": 1797412140000
+            }
+          ],
+          "draft": {
+            "kind": "unit_circle",
+            "values": [
+              30
+            ]
+          },
+          "draft_seq": 0,
+          "hints": [
+            {
+              "after_attempts": 1,
+              "at": 1797412080000,
+              "level": "principle"
+            }
+          ],
+          "id": "s-1",
+          "mode": "guided",
+          "pack": {
+            "digest": "848f978df05b8dcbf178e2b5c0cb0e18b792dbf4618c9dde66550361ec3e34e3",
+            "id": "atlas.sine",
+            "rev": 1
+          },
+          "seed": 7,
+          "task": {
+            "answer": {
+              "kind": "numeric",
+              "rel_tolerance": 0.0,
+              "tolerance": 0.005,
+              "value": 0.5
+            },
+            "hint": "In the right triangle under the point, the side opposite a 30 degree angle is half of the radius.",
+            "id": "sine-30",
+            "misconceptions": [
+              {
+                "answers": [
+                  {
+                    "kind": "numeric",
+                    "value": 0.866
+                  }
+                ],
+                "repair": "The sine is the vertical height of the point. The horizontal distance from the centre is the cosine.",
+                "tag": "cosine-for-sine"
+              }
+            ],
+            "prompt": "The point sits at 30 degrees. What is its height, sin 30°?",
+            "requires": [
+              "highest-point"
+            ],
+            "scene": {
+              "start": {
+                "kind": "unit_circle",
+                "values": [
+                  30
+                ]
+              },
+              "table": {
+                "caption": "Height of the point at the quarter turns",
+                "columns": [
+                  "angle (degrees)",
+                  "height (sine)"
+                ],
+                "rows": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    90.0,
+                    1.0
+                  ],
+                  [
+                    180.0,
+                    0.0
+                  ],
+                  [
+                    270.0,
+                    -1.0
+                  ]
+                ]
+              },
+              "type": "model"
+            },
+            "sources": [],
+            "title": "Read the sine at 30 degrees"
+          }
+        }
+      }
+    ],
+    "assessment_runs": [
+      {
+        "thread_id": "t-sine",
+        "pack": [
+          "atlas.sine",
+          1
+        ],
+        "session_id": null,
+        "updated_utc": 1797412380000,
+        "snapshot": {
+          "answers": [
+            {
+              "kind": "boolean",
+              "value": true
+            }
+          ],
+          "finished_utc": null,
+          "id": "r-exam",
+          "items": [
+            {
+              "expected": {
+                "kind": "boolean",
+                "value": true
+              },
+              "explanation": "Where is the point after one full turn?",
+              "id": "full-turn",
+              "prompt": "True or false: sin 360° equals sin 0°."
+            },
+            {
+              "expected": {
+                "correct": [
+                  "a150",
+                  "a390"
+                ],
+                "kind": "multi_select",
+                "options": [
+                  {
+                    "key": "a150",
+                    "text": "150°"
+                  },
+                  {
+                    "key": "a210",
+                    "text": "210°"
+                  },
+                  {
+                    "key": "a330",
+                    "text": "330°"
+                  },
+                  {
+                    "key": "a390",
+                    "text": "390°"
+                  }
+                ]
+              },
+              "explanation": "Mirror the point at 30 degrees across the vertical axis, and add full turns.",
+              "id": "same-sine",
+              "prompt": "Select every angle whose sine equals sin 30°."
+            },
+            {
+              "expected": {
+                "correct": "neg",
+                "kind": "keyed_choice",
+                "options": [
+                  {
+                    "key": "pos",
+                    "text": "Positive"
+                  },
+                  {
+                    "key": "neg",
+                    "text": "Negative"
+                  },
+                  {
+                    "key": "zero",
+                    "text": "Zero"
+                  }
+                ]
+              },
+              "explanation": "The sine is a height. What is the sign of a height below the horizontal axis?",
+              "id": "sign-210",
+              "prompt": "At 210 degrees the point lies below the horizontal axis, on the left. What is the sign of sin 210°?"
+            },
+            {
+              "expected": {
+                "kind": "numeric",
+                "rel_tolerance": 0.0,
+                "tolerance": 0.005,
+                "value": 0.5
+              },
+              "explanation": "In the right triangle under the point, the side opposite a 30 degree angle is half of the radius.",
+              "id": "sine-30",
+              "prompt": "The point sits at 30 degrees. What is its height, sin 30°?",
+              "scene": {
+                "start": {
+                  "kind": "unit_circle",
+                  "values": [
+                    30
+                  ]
+                },
+                "table": {
+                  "caption": "Height of the point at the quarter turns",
+                  "columns": [
+                    "angle (degrees)",
+                    "height (sine)"
+                  ],
+                  "rows": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      90.0,
+                      1.0
+                    ],
+                    [
+                      180.0,
+                      0.0
+                    ],
+                    [
+                      270.0,
+                      -1.0
+                    ]
+                  ]
+                },
+                "type": "model"
+              }
+            },
+            {
+              "expected": {
+                "goal": {
+                  "kind": "unit_circle",
+                  "values": [
+                    90
+                  ]
+                },
+                "kind": "scene"
+              },
+              "explanation": "The height of the point is its sine. Where on the circle is the point highest?",
+              "id": "highest-point",
+              "prompt": "Drag the point around the unit circle to where its height above the horizontal axis is greatest.",
+              "scene": {
+                "start": {
+                  "kind": "unit_circle",
+                  "values": [
+                    0
+                  ]
+                },
+                "table": {
+                  "caption": "Height of the point on the unit circle at selected angles",
+                  "columns": [
+                    "angle (degrees)",
+                    "height (sine)"
+                  ],
+                  "rows": [
+                    [
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      30.0,
+                      0.5
+                    ],
+                    [
+                      60.0,
+                      0.866
+                    ],
+                    [
+                      180.0,
+                      0.0
+                    ],
+                    [
+                      270.0,
+                      -1.0
+                    ]
+                  ]
+                },
+                "type": "model"
+              }
+            },
+            {
+              "expected": {
+                "kind": "numeric",
+                "rel_tolerance": 0.0,
+                "tolerance": 0.005,
+                "value": -0.5
+              },
+              "explanation": "210 degrees is 30 degrees past the half turn: the height has the size of sin 30° and the sign of the lower half.",
+              "id": "sine-210",
+              "prompt": "What is sin 210°?"
+            }
+          ],
+          "kind": "exam",
+          "pending": "0.4",
+          "seed": 11,
+          "started_utc": 1797412260000
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "skill": "atlas.sine/sine-30",
+        "due_utc": 1797498540000,
+        "memory": {
+          "due_utc": 1797498540000,
+          "lapses": 1,
+          "last_utc": 1797412140000,
+          "reps": 1,
+          "scheduler": {
+            "name": "fixed_delay",
+            "params": "delay_ms=86400000",
+            "version": 1
+          }
+        },
+        "last_attempt": "a-f3ccaa44e9f6e0a87eecac4e77c9459ea764a544"
+      }
+    ],
+    "plan": {
+      "active": 1,
+      "revisions": [
+        {
+          "content": {
+            "constraints": {
+              "days_per_week": 4,
+              "minutes_per_session": 30,
+              "weeks": 4
+            },
+            "goal": "Trigonometry basics",
+            "nodes": [
+              {
+                "id": "unit-circle",
+                "minutes": 60,
+                "requires": [],
+                "title": "Unit circle"
+              },
+              {
+                "id": "sine",
+                "minutes": 90,
+                "requires": [
+                  "unit-circle"
+                ],
+                "title": "Sine"
+              },
+              {
+                "id": "waves",
+                "minutes": 120,
+                "requires": [
+                  "sine"
+                ],
+                "title": "Waves"
+              }
+            ],
+            "placed": []
+          },
+          "parent": null,
+          "rev": 1
+        }
+      ]
+    },
+    "preferences": {
+      "theme": "light",
+      "grid": null,
+      "mode": null,
+      "skills_off": [
+        "socratic"
+      ]
+    }
+  }
+}

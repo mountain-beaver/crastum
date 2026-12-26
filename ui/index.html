@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Crastum</title>
+    <!-- Applies the saved theme before first paint. External file: the CSP allows no inline script. -->
+    <script src="./theme-init.js"></script>
+    <script src="./frame-init.js"></script>
+  </head>
+  <body>
+    <!-- The frame of the window, drawn before the script runs; App.svelte styles and removes it. -->
+    <div id="boot" aria-hidden="true">
+      <div class="boot-side">
+        <div class="boot-brand">
+          <svg width="22" height="22" viewBox="0 0 32 32"><path d="M5.900 16.000A12.5 12.5 0 0 1 27.392 7.317L23.435 11.137A7 7 0 0 0 11.400 16.000ZM24.592 24.683A12.5 12.5 0 0 1 3.100 16.000L8.600 16.000A7 7 0 0 0 20.635 20.863Z" /></svg>
+          <span>Crastum</span>
+        </div>
+      </div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

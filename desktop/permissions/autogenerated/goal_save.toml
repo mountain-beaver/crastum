@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-goal-save"
+description = "Enables the goal_save command without any pre-configured scope."
+commands.allow = ["goal_save"]
+
+[[permission]]
+identifier = "deny-goal-save"
+description = "Denies the goal_save command without any pre-configured scope."
+commands.deny = ["goal_save"]

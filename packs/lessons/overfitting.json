@@ -1,0 +1,869 @@
+{
+  "schema": 2,
+  "id": "atlas.overfitting",
+  "rev": 1,
+  "locale": "en",
+  "title": "Overfitting",
+  "goals": [
+    "degree",
+    "memoriser",
+    "diagnose",
+    "cure",
+    "leak"
+  ],
+  "tasks": [
+    {
+      "id": "degree",
+      "title": "Enough to hit every point",
+      "prompt": "There are 6 points, all with different x. What is the smallest degree of a polynomial that can surely pass through every one of them, wherever they lie?",
+      "hint": "Start small: how high a degree does it take to pass through 2 points, and through 3?",
+      "answer": {
+        "kind": "numeric",
+        "value": 5,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "points",
+          "repair": "That many coefficients are needed, one per point. The degree counts the powers of x, and there is also the constant.",
+          "answers": [
+            6
+          ]
+        },
+        {
+          "tag": "spare",
+          "repair": "It would pass, but a smaller one already can. Count the coefficients against the points.",
+          "answers": [
+            7
+          ]
+        },
+        {
+          "tag": "one-short",
+          "repair": "This has too few coefficients for so many points in general. A line, degree 1, holds only 2 points.",
+          "answers": [
+            4
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "There are 8 points, all with different x. What is the smallest degree of a polynomial that can surely pass through every one of them, wherever they lie?",
+          "hint": "Start small: how high a degree does it take to pass through 2 points, and through 3?",
+          "answer": {
+            "kind": "numeric",
+            "value": 7,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "points",
+              "repair": "That many coefficients are needed, one per point. The degree counts the powers of x, and there is also the constant.",
+              "answers": [
+                8
+              ]
+            },
+            {
+              "tag": "spare",
+              "repair": "It would pass, but a smaller one already can. Count the coefficients against the points.",
+              "answers": [
+                9
+              ]
+            },
+            {
+              "tag": "one-short",
+              "repair": "This has too few coefficients for so many points in general. A line, degree 1, holds only 2 points.",
+              "answers": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "There are 12 points, all with different x. What is the smallest degree of a polynomial that can surely pass through every one of them, wherever they lie?",
+          "hint": "Start small: how high a degree does it take to pass through 2 points, and through 3?",
+          "answer": {
+            "kind": "numeric",
+            "value": 11,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "points",
+              "repair": "That many coefficients are needed, one per point. The degree counts the powers of x, and there is also the constant.",
+              "answers": [
+                12
+              ]
+            },
+            {
+              "tag": "spare",
+              "repair": "It would pass, but a smaller one already can. Count the coefficients against the points.",
+              "answers": [
+                13
+              ]
+            },
+            {
+              "tag": "one-short",
+              "repair": "This has too few coefficients for so many points in general. A line, degree 1, holds only 2 points.",
+              "answers": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "There are 4 points, all with different x. What is the smallest degree of a polynomial that can surely pass through every one of them, wherever they lie?",
+          "hint": "Start small: how high a degree does it take to pass through 2 points, and through 3?",
+          "answer": {
+            "kind": "numeric",
+            "value": 3,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "points",
+              "repair": "That many coefficients are needed, one per point. The degree counts the powers of x, and there is also the constant.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "spare",
+              "repair": "It would pass, but a smaller one already can. Count the coefficients against the points.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "one-short",
+              "repair": "This has too few coefficients for so many points in general. A line, degree 1, holds only 2 points.",
+              "answers": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memoriser",
+      "title": "A perfect memory",
+      "prompt": "A program stores 1000 photos with their labels and repeats the label for a stored photo. For any other photo it picks one of the 10 possible labels at random, all equally likely. On average, what share of new photos does it label correctly?",
+      "hint": "On a new photo the stored answers are of no use. What is left is a random pick.",
+      "answer": {
+        "kind": "numeric",
+        "value": 10,
+        "abs_tol": 0.0001,
+        "unit": "%"
+      },
+      "misconceptions": [
+        {
+          "tag": "perfect",
+          "repair": "That is the score on the stored photos. A new photo is not among them.",
+          "answers": [
+            100
+          ]
+        },
+        {
+          "tag": "never",
+          "repair": "A random pick is right sometimes. How often, with this many labels?",
+          "answers": [
+            0
+          ]
+        },
+        {
+          "tag": "fraction",
+          "repair": "The share is right, but written as a part of one. The answer is asked in per cent.",
+          "answers": [
+            0.1
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A program stores 3000 photos with their labels and repeats the label for a stored photo. For any other photo it picks one of the 5 possible labels at random, all equally likely. On average, what share of new photos does it label correctly?",
+          "hint": "On a new photo the stored answers are of no use. What is left is a random pick.",
+          "answer": {
+            "kind": "numeric",
+            "value": 20,
+            "abs_tol": 0.0001,
+            "unit": "%"
+          },
+          "misconceptions": [
+            {
+              "tag": "perfect",
+              "repair": "That is the score on the stored photos. A new photo is not among them.",
+              "answers": [
+                100
+              ]
+            },
+            {
+              "tag": "never",
+              "repair": "A random pick is right sometimes. How often, with this many labels?",
+              "answers": [
+                0
+              ]
+            },
+            {
+              "tag": "fraction",
+              "repair": "The share is right, but written as a part of one. The answer is asked in per cent.",
+              "answers": [
+                0.2
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A program stores 800 photos with their labels and repeats the label for a stored photo. For any other photo it picks one of the 4 possible labels at random, all equally likely. On average, what share of new photos does it label correctly?",
+          "hint": "On a new photo the stored answers are of no use. What is left is a random pick.",
+          "answer": {
+            "kind": "numeric",
+            "value": 25,
+            "abs_tol": 0.0001,
+            "unit": "%"
+          },
+          "misconceptions": [
+            {
+              "tag": "perfect",
+              "repair": "That is the score on the stored photos. A new photo is not among them.",
+              "answers": [
+                100
+              ]
+            },
+            {
+              "tag": "never",
+              "repair": "A random pick is right sometimes. How often, with this many labels?",
+              "answers": [
+                0
+              ]
+            },
+            {
+              "tag": "fraction",
+              "repair": "The share is right, but written as a part of one. The answer is asked in per cent.",
+              "answers": [
+                0.25
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A program stores 6000 photos with their labels and repeats the label for a stored photo. For any other photo it picks one of the 20 possible labels at random, all equally likely. On average, what share of new photos does it label correctly?",
+          "hint": "On a new photo the stored answers are of no use. What is left is a random pick.",
+          "answer": {
+            "kind": "numeric",
+            "value": 5,
+            "abs_tol": 0.0001,
+            "unit": "%"
+          },
+          "misconceptions": [
+            {
+              "tag": "perfect",
+              "repair": "That is the score on the stored photos. A new photo is not among them.",
+              "answers": [
+                100
+              ]
+            },
+            {
+              "tag": "never",
+              "repair": "A random pick is right sometimes. How often, with this many labels?",
+              "answers": [
+                0
+              ]
+            },
+            {
+              "tag": "fraction",
+              "repair": "The share is right, but written as a part of one. The answer is asked in per cent.",
+              "answers": [
+                0.05
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "title": "Which model to use",
+      "prompt": "Three models were tried; the number is the typical miss. Model A: 0.1 on known data, 4.0 on new. Model B: 1.0 on known data, 1.2 on new. Model C: 3.0 on known data, 3.1 on new. Which would you use?",
+      "hint": "The model will work on data it has not seen. Which of the two numbers is about that?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "Model A"
+          },
+          {
+            "key": "b",
+            "text": "Model B"
+          },
+          {
+            "key": "c",
+            "text": "Model C"
+          },
+          {
+            "key": "none",
+            "text": "The numbers do not decide"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "training",
+          "repair": "This one is best on data it has seen. What is it asked to do afterwards?",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "gap",
+          "repair": "Its two numbers are close, but both are higher than another model's number on new data.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "undecided",
+          "repair": "One of the two numbers of each model does say how it behaves on what it has not seen.",
+          "answers": [
+            "none"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Three models were tried; the number is the typical miss. Model A: 5.0 on known data, 5.2 on new. Model B: 0.2 on known data, 7.5 on new. Model C: 1.5 on known data, 1.9 on new. Which would you use?",
+          "hint": "The model will work on data it has not seen. Which of the two numbers is about that?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Model A"
+              },
+              {
+                "key": "b",
+                "text": "Model B"
+              },
+              {
+                "key": "c",
+                "text": "Model C"
+              },
+              {
+                "key": "none",
+                "text": "The numbers do not decide"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "gap",
+              "repair": "Its two numbers are close, but both are higher than another model's number on new data.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "training",
+              "repair": "This one is best on data it has seen. What is it asked to do afterwards?",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "undecided",
+              "repair": "One of the two numbers of each model does say how it behaves on what it has not seen.",
+              "answers": [
+                "none"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Three models were tried; the number is the typical miss. Model A: 2.1 on known data, 2.4 on new. Model B: 4.8 on known data, 4.9 on new. Model C: 0.3 on known data, 6.0 on new. Which would you use?",
+          "hint": "The model will work on data it has not seen. Which of the two numbers is about that?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Model A"
+              },
+              {
+                "key": "b",
+                "text": "Model B"
+              },
+              {
+                "key": "c",
+                "text": "Model C"
+              },
+              {
+                "key": "none",
+                "text": "The numbers do not decide"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "gap",
+              "repair": "Its two numbers are close, but both are higher than another model's number on new data.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "training",
+              "repair": "This one is best on data it has seen. What is it asked to do afterwards?",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "undecided",
+              "repair": "One of the two numbers of each model does say how it behaves on what it has not seen.",
+              "answers": [
+                "none"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnose",
+      "title": "What is wrong with it",
+      "requires": [
+        "pick"
+      ],
+      "prompt": "A model has a typical miss of 9.0 on known data and 9.5 on new data. A miss of 2 would be good enough. What is wrong and what helps?",
+      "hint": "First ask whether the miss on known data is already small. Then how far the miss on new data is from it.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "data",
+            "text": "The model is overfitted: collect more data"
+          },
+          {
+            "key": "simple",
+            "text": "The model is too simple: give it more flexibility"
+          },
+          {
+            "key": "smaller",
+            "text": "The model is overfitted: take a simpler one"
+          },
+          {
+            "key": "fine",
+            "text": "All is well: the two misses are nearly equal"
+          }
+        ],
+        "correct": "simple"
+      },
+      "misconceptions": [
+        {
+          "tag": "more-data",
+          "repair": "Overfitting shows as a small miss on known data and a large one on new. Look at the first number.",
+          "answers": [
+            "data"
+          ]
+        },
+        {
+          "tag": "simpler",
+          "repair": "Overfitting shows as a small miss on known data and a large one on new. Look at the first number.",
+          "answers": [
+            "smaller"
+          ]
+        },
+        {
+          "tag": "agree",
+          "repair": "That the misses are close does not make them small. Compare them with the one that would be good enough.",
+          "answers": [
+            "fine"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model has a typical miss of 0.3 on known data and 8.0 on new data. A miss of 2 would be good enough, and more examples are easy to get. What is wrong and what helps?",
+          "hint": "First ask whether the miss on known data is already small. Then how far the miss on new data is from it.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "simple",
+                "text": "The model is too simple: give it more flexibility"
+              },
+              {
+                "key": "data",
+                "text": "The model is overfitted: collect more data"
+              },
+              {
+                "key": "fine",
+                "text": "All is well: the two misses are nearly equal"
+              }
+            ],
+            "correct": "data"
+          },
+          "misconceptions": [
+            {
+              "tag": "too-simple",
+              "repair": "A model that is too simple misses on known data as well. Look how small the first number is.",
+              "answers": [
+                "simple"
+              ]
+            },
+            {
+              "tag": "agree",
+              "repair": "The two numbers are far apart. What does that gap tell you?",
+              "answers": [
+                "fine"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model has a typical miss of 0.5 on known data and 7.0 on new data. A miss of 2 would be good enough, and no more examples can be had. What is wrong and what helps?",
+          "hint": "First ask whether the miss on known data is already small. Then how far the miss on new data is from it.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "simple",
+                "text": "The model is too simple: give it more flexibility"
+              },
+              {
+                "key": "smaller",
+                "text": "The model is overfitted: take a simpler one"
+              },
+              {
+                "key": "fine",
+                "text": "All is well: the two misses are nearly equal"
+              }
+            ],
+            "correct": "smaller"
+          },
+          "misconceptions": [
+            {
+              "tag": "too-simple",
+              "repair": "A model that is too simple misses on known data as well. Look how small the first number is.",
+              "answers": [
+                "simple"
+              ]
+            },
+            {
+              "tag": "agree",
+              "repair": "The two numbers are far apart. What does that gap tell you?",
+              "answers": [
+                "fine"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cure",
+      "title": "Closing the gap",
+      "prompt": "A model misses the price by 1% on 50 known flats and by 20% on new ones. Which is most likely to help?",
+      "hint": "The model already follows what it has seen. It needs either less freedom or more to see.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "knobs",
+            "text": "Give the model more knobs"
+          },
+          {
+            "key": "data",
+            "text": "Collect 500 more flats"
+          },
+          {
+            "key": "longer",
+            "text": "Train on until the miss on the known examples is zero"
+          },
+          {
+            "key": "hide",
+            "text": "Measure the miss on the known examples only"
+          }
+        ],
+        "correct": "data"
+      },
+      "misconceptions": [
+        {
+          "tag": "more-knobs",
+          "repair": "More freedom lets the model follow chance wobbles even closer.",
+          "answers": [
+            "knobs"
+          ]
+        },
+        {
+          "tag": "longer",
+          "repair": "The known examples are already matched well. Which of the two numbers is the trouble?",
+          "answers": [
+            "longer"
+          ]
+        },
+        {
+          "tag": "hide",
+          "repair": "This changes what you see, not what the model does on new examples.",
+          "answers": [
+            "hide"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model that names birds by photo is wrong on 2 of 100 known photos and on 40 of 100 new ones. Which is most likely to help?",
+          "hint": "The model already follows what it has seen. It needs either less freedom or more to see.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "knobs",
+                "text": "Add more layers to the network"
+              },
+              {
+                "key": "longer",
+                "text": "Train on until the miss on the known examples is zero"
+              },
+              {
+                "key": "data",
+                "text": "Collect many more photos of birds"
+              },
+              {
+                "key": "hide",
+                "text": "Measure the miss on the known examples only"
+              }
+            ],
+            "correct": "data"
+          },
+          "misconceptions": [
+            {
+              "tag": "more-knobs",
+              "repair": "More freedom lets the model follow chance wobbles even closer.",
+              "answers": [
+                "knobs"
+              ]
+            },
+            {
+              "tag": "longer",
+              "repair": "The known examples are already matched well. Which of the two numbers is the trouble?",
+              "answers": [
+                "longer"
+              ]
+            },
+            {
+              "tag": "hide",
+              "repair": "This changes what you see, not what the model does on new examples.",
+              "answers": [
+                "hide"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Tomorrow's temperature is predicted by a polynomial of degree 12. It misses by 0.2 degrees on 30 known days and by 6 on new ones. Which is most likely to help?",
+          "hint": "The model already follows what it has seen. It needs either less freedom or more to see.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "smaller",
+                "text": "Take a polynomial of a lower degree"
+              },
+              {
+                "key": "knobs",
+                "text": "Raise the degree of the polynomial"
+              },
+              {
+                "key": "longer",
+                "text": "Train on until the miss on the known examples is zero"
+              },
+              {
+                "key": "hide",
+                "text": "Measure the miss on the known examples only"
+              }
+            ],
+            "correct": "smaller"
+          },
+          "misconceptions": [
+            {
+              "tag": "more-knobs",
+              "repair": "More freedom lets the model follow chance wobbles even closer.",
+              "answers": [
+                "knobs"
+              ]
+            },
+            {
+              "tag": "longer",
+              "repair": "The known examples are already matched well. Which of the two numbers is the trouble?",
+              "answers": [
+                "longer"
+              ]
+            },
+            {
+              "tag": "hide",
+              "repair": "This changes what you see, not what the model does on new examples.",
+              "answers": [
+                "hide"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leak",
+      "title": "Find the leak",
+      "prompt": "A plan for choosing a model:\n1) Split the data into a training, a validation and a test part.\n2) Train 20 models on the training part.\n3) Keep the model with the smallest miss on the test part.\n4) Report its miss on the test part.\nWhich line is the first to break the rule?",
+      "hint": "Each part has one job: learn, choose, judge. The judging part must play no role before the end.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "l1",
+            "text": "Line 1"
+          },
+          {
+            "key": "l2",
+            "text": "Line 2"
+          },
+          {
+            "key": "l3",
+            "text": "Line 3"
+          },
+          {
+            "key": "l4",
+            "text": "Line 4"
+          }
+        ],
+        "correct": "l3"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-l1",
+          "repair": "Line 1 only divides the data. Nothing has been measured or chosen there yet.",
+          "answers": [
+            "l1"
+          ]
+        },
+        {
+          "tag": "line-l2",
+          "repair": "Line 2 is where models learn. Check which part they are given here.",
+          "answers": [
+            "l2"
+          ]
+        },
+        {
+          "tag": "line-l4",
+          "repair": "Line 4 reports a number. Check on which part it was measured here.",
+          "answers": [
+            "l4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A plan for choosing a model:\n1) Split the data into a training, a validation and a test part.\n2) Train 20 models on all the data, the test part included.\n3) Keep the model with the smallest miss on the validation part.\n4) Report its miss on the test part, measured once.\nWhich line is the first to break the rule?",
+          "hint": "Each part has one job: learn, choose, judge. The judging part must play no role before the end.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l2"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-l1",
+              "repair": "Line 1 only divides the data. Nothing has been measured or chosen there yet.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "line-l3",
+              "repair": "Line 3 makes the choice. Check which part the choice is made on here.",
+              "answers": [
+                "l3"
+              ]
+            },
+            {
+              "tag": "line-l4",
+              "repair": "Line 4 reports a number. Check on which part it was measured here.",
+              "answers": [
+                "l4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A plan for choosing a model:\n1) Split the data into a training, a validation and a test part.\n2) Train 20 models on the training part.\n3) Keep the model with the smallest miss on the validation part.\n4) Announce that it will go on missing as little as on the validation part.\nWhich line is the first to break the rule?",
+          "hint": "Each part has one job: learn, choose, judge. The judging part must play no role before the end.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l4"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-l1",
+              "repair": "Line 1 only divides the data. Nothing has been measured or chosen there yet.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "line-l2",
+              "repair": "Line 2 is where models learn. Check which part they are given here.",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "line-l3",
+              "repair": "Line 3 makes the choice. Check which part the choice is made on here.",
+              "answers": [
+                "l3"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

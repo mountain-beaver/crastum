@@ -1,0 +1,985 @@
+{
+  "schema": 2,
+  "id": "atlas.recursion",
+  "rev": 2,
+  "locale": "en",
+  "title": "Recursion",
+  "goals": [
+    "team",
+    "return-value",
+    "remember"
+  ],
+  "tasks": [
+    {
+      "id": "tower-blocks",
+      "title": "A rule that uses itself",
+      "prompt": "A pattern of level 1 is 1 square. A pattern of level n is made of 2 patterns of level n − 1 and 3 more squares. How many squares are in level 4?",
+      "hint": "Start from the smallest one and go up, one level at a time. Each level uses the result of the level before.",
+      "answer": {
+        "kind": "integer",
+        "value": 29
+      },
+      "misconceptions": [
+        {
+          "tag": "stopped-early",
+          "repair": "This is only the second level. The rule has to be applied again for every level up to the one asked.",
+          "answers": [
+            5
+          ]
+        },
+        {
+          "tag": "own-step",
+          "repair": "The copies are counted, but every level also adds something of its own. It is added on each level, not only once.",
+          "answers": [
+            8
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A paper star of level 1 takes 2 folds. A star of level n takes 2 stars of level n − 1 and 1 more fold. How many folds does level 4 take?",
+          "hint": "Start from the smallest one and go up, one level at a time. Each level uses the result of the level before.",
+          "answer": {
+            "kind": "integer",
+            "value": 23
+          },
+          "misconceptions": [
+            {
+              "tag": "stopped-early",
+              "repair": "This is only the second level. The rule has to be applied again for every level up to the one asked.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "own-step",
+              "repair": "The copies are counted, but every level also adds something of its own. It is added on each level, not only once.",
+              "answers": [
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model bridge of level 1 is 1 rod. A bridge of level n is 3 bridges of level n − 1 joined with 2 more rods. How many rods are in level 3?",
+          "hint": "Start from the smallest one and go up, one level at a time. Each level uses the result of the level before.",
+          "answer": {
+            "kind": "integer",
+            "value": 17
+          },
+          "misconceptions": [
+            {
+              "tag": "stopped-early",
+              "repair": "This is only the second level. The rule has to be applied again for every level up to the one asked.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "own-step",
+              "repair": "The copies are counted, but every level also adds something of its own. It is added on each level, not only once.",
+              "answers": [
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A maze of level 1 has 3 bushes. A maze of level n has 2 mazes of level n − 1 and 1 more bush. How many bushes are in level 4?",
+          "hint": "Start from the smallest one and go up, one level at a time. Each level uses the result of the level before.",
+          "answer": {
+            "kind": "integer",
+            "value": 31
+          },
+          "misconceptions": [
+            {
+              "tag": "stopped-early",
+              "repair": "This is only the second level. The rule has to be applied again for every level up to the one asked.",
+              "answers": [
+                7
+              ]
+            },
+            {
+              "tag": "own-step",
+              "repair": "The copies are counted, but every level also adds something of its own. It is added on each level, not only once.",
+              "answers": [
+                24
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "title": "Count the team",
+      "requires": [
+        "tower-blocks"
+      ],
+      "prompt": "To count a team, its leader asks each person directly under them to count their own team the same way, adds up the answers and adds 1 for themselves.\nUnder Anna are Boris and Vera. Under Boris there are 3 people with no helpers. Under Vera are Gleb and 1 person with no helpers. Under Gleb there are 2 such people.\nWhat number does Anna get?",
+      "hint": "Begin with those who have nobody under them, then go up. Each one adds what came from below and counts themselves.",
+      "answer": {
+        "kind": "integer",
+        "value": 10
+      },
+      "misconceptions": [
+        {
+          "tag": "direct-only",
+          "repair": "This counts only the people right under the top. Each of them passes up a number for a whole team, not for one person.",
+          "answers": [
+            3
+          ]
+        },
+        {
+          "tag": "no-leaders",
+          "repair": "Those without helpers are counted, but the ones who lead a team are people too, and each counts themselves.",
+          "answers": [
+            6
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "To count a team, its leader asks each person directly under them to count their own team the same way, adds up the answers and adds 1 for themselves.\nUnder Anna are Boris, Vera and Gleb. Under Boris there are 2 people with no helpers, under Vera 4. Under Gleb there is nobody.\nWhat number does Anna get?",
+          "hint": "Begin with those who have nobody under them, then go up. Each one adds what came from below and counts themselves.",
+          "answer": {
+            "kind": "integer",
+            "value": 10
+          },
+          "misconceptions": [
+            {
+              "tag": "direct-only",
+              "repair": "This counts only the people right under the top. Each of them passes up a number for a whole team, not for one person.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "no-leaders",
+              "repair": "Those without helpers are counted, but the ones who lead a team are people too, and each counts themselves.",
+              "answers": [
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "To count a team, its leader asks each person directly under them to count their own team the same way, adds up the answers and adds 1 for themselves.\nUnder Anna is only Boris. Under Boris are Vera and Gleb. Under Vera there are 5 people with no helpers, under Gleb 3.\nWhat number does Anna get?",
+          "hint": "Begin with those who have nobody under them, then go up. Each one adds what came from below and counts themselves.",
+          "answer": {
+            "kind": "integer",
+            "value": 12
+          },
+          "misconceptions": [
+            {
+              "tag": "direct-only",
+              "repair": "This counts only the people right under the top. Each of them passes up a number for a whole team, not for one person.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "no-leaders",
+              "repair": "Those without helpers are counted, but the ones who lead a team are people too, and each counts themselves.",
+              "answers": [
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "To count a team, its leader asks each person directly under them to count their own team the same way, adds up the answers and adds 1 for themselves.\nUnder Anna are Boris and Vera. Under Boris is Gleb, and under Gleb 4 people with no helpers. Under Vera there are 6 such people.\nWhat number does Anna get?",
+          "hint": "Begin with those who have nobody under them, then go up. Each one adds what came from below and counts themselves.",
+          "answer": {
+            "kind": "integer",
+            "value": 14
+          },
+          "misconceptions": [
+            {
+              "tag": "direct-only",
+              "repair": "This counts only the people right under the top. Each of them passes up a number for a whole team, not for one person.",
+              "answers": [
+                3
+              ]
+            },
+            {
+              "tag": "no-leaders",
+              "repair": "Those without helpers are counted, but the ones who lead a team are people too, and each counts themselves.",
+              "answers": [
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "never-stops",
+      "title": "Does it get to the stop",
+      "prompt": "Which of these calls never gets to the stop?\nf(n):\n    if n == 0: stop\n    f(n − 3)",
+      "hint": "Write down the numbers of the calls one after another. Does the chain ever land exactly on the stop?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "f(6)"
+          },
+          {
+            "key": "b",
+            "text": "f(9)"
+          },
+          {
+            "key": "c",
+            "text": "f(10)"
+          },
+          {
+            "key": "d",
+            "text": "f(12)"
+          }
+        ],
+        "correct": "c"
+      },
+      "misconceptions": [
+        {
+          "tag": "lands-a",
+          "repair": "Follow it: 6, 3, 0. This chain reaches the stop and ends there.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "lands-b",
+          "repair": "Follow it: 9, 6, 3, 0. This chain reaches the stop and ends there.",
+          "answers": [
+            "b"
+          ]
+        },
+        {
+          "tag": "lands-d",
+          "repair": "Follow it: 12, 9, 6, 3, 0. This chain reaches the stop and ends there.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Which of these calls never gets to the stop?\nf(n):\n    if n == 0: stop\n    f(n − 4)",
+          "hint": "Write down the numbers of the calls one after another. Does the chain ever land exactly on the stop?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "f(14)"
+              },
+              {
+                "key": "b",
+                "text": "f(8)"
+              },
+              {
+                "key": "c",
+                "text": "f(12)"
+              },
+              {
+                "key": "d",
+                "text": "f(16)"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "lands-b",
+              "repair": "Follow it: 8, 4, 0. This chain reaches the stop and ends there.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "lands-c",
+              "repair": "Follow it: 12, 8, 4, 0. This chain reaches the stop and ends there.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "lands-d",
+              "repair": "Follow it: 16, 12, 8, 4, 0. This chain reaches the stop and ends there.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Which of these calls never gets to the stop?\nf(n):\n    if n == 10: stop\n    f(n + 2)",
+          "hint": "Write down the numbers of the calls one after another. Does the chain ever land exactly on the stop?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "f(2)"
+              },
+              {
+                "key": "b",
+                "text": "f(4)"
+              },
+              {
+                "key": "c",
+                "text": "f(6)"
+              },
+              {
+                "key": "d",
+                "text": "f(7)"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "lands-a",
+              "repair": "Follow it: 2, 4, 6, 8, 10. This chain reaches the stop and ends there.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "lands-b",
+              "repair": "Follow it: 4, 6, 8, 10. This chain reaches the stop and ends there.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "lands-c",
+              "repair": "Follow it: 6, 8, 10. This chain reaches the stop and ends there.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Which of these calls never gets to the stop?\nf(n):\n    if n == 0: stop\n    f(n − 5)",
+          "hint": "Write down the numbers of the calls one after another. Does the chain ever land exactly on the stop?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "f(10)"
+              },
+              {
+                "key": "b",
+                "text": "f(23)"
+              },
+              {
+                "key": "c",
+                "text": "f(15)"
+              },
+              {
+                "key": "d",
+                "text": "f(20)"
+              }
+            ],
+            "correct": "b"
+          },
+          "misconceptions": [
+            {
+              "tag": "lands-a",
+              "repair": "Follow it: 10, 5, 0. This chain reaches the stop and ends there.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "lands-c",
+              "repair": "Follow it: 15, 10, 5, 0. This chain reaches the stop and ends there.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "lands-d",
+              "repair": "Follow it: 20, 15, 10, 5, 0. This chain reaches the stop and ends there.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "output-order",
+      "title": "In what order",
+      "requires": [
+        "never-stops"
+      ],
+      "prompt": "What does p(6) write?\np(n):\n    if n == 0: stop\n    p(n − 2)\n    write n",
+      "hint": "A line before the inner call runs at once. A line after it waits until everything inside has finished.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "6 4 2"
+          },
+          {
+            "key": "b",
+            "text": "2 4 6"
+          },
+          {
+            "key": "c",
+            "text": "6 4 2 2 4 6"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "way-down",
+          "repair": "This is the order in which the calls begin. Look where the writing line stands: before the inner call or after it.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "both-ways",
+          "repair": "Each call would write twice for this. Count the writing lines in the function.",
+          "answers": [
+            "c"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "What does p(9) write?\np(n):\n    if n == 0: stop\n    write n\n    p(n − 3)",
+          "hint": "A line before the inner call runs at once. A line after it waits until everything inside has finished.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "9 6 3"
+              },
+              {
+                "key": "b",
+                "text": "3 6 9"
+              },
+              {
+                "key": "c",
+                "text": "9 6 3 3 6 9"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "way-back",
+              "repair": "This would be the order of the way back. Look where the writing line stands: before the inner call or after it.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "both-ways",
+              "repair": "Each call would write twice for this. Count the writing lines in the function.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "What does p(8) write?\np(n):\n    if n == 0: stop\n    write n\n    p(n − 4)\n    write n",
+          "hint": "A line before the inner call runs at once. A line after it waits until everything inside has finished.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "8 4"
+              },
+              {
+                "key": "b",
+                "text": "4 8 8 4"
+              },
+              {
+                "key": "c",
+                "text": "8 4 4 8"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "one-line",
+              "repair": "There are two writing lines here, one on each side of the inner call, and both run.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "swapped",
+              "repair": "Both ways are here, but in the wrong order. Which of the two writing lines runs first, the upper or the lower one?",
+              "answers": [
+                "b"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "What does p(3) write?\np(n):\n    if n == 0: stop\n    p(n − 1)\n    write n · n",
+          "hint": "A line before the inner call runs at once. A line after it waits until everything inside has finished.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "9 4 1"
+              },
+              {
+                "key": "b",
+                "text": "1 4 9"
+              },
+              {
+                "key": "c",
+                "text": "1 2 3"
+              }
+            ],
+            "correct": "b"
+          },
+          "misconceptions": [
+            {
+              "tag": "way-down",
+              "repair": "This is the order in which the calls begin. Look where the writing line stands: before the inner call or after it.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "not-squared",
+              "repair": "These are the values of n. Look at what the writing line actually writes.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return-value",
+      "title": "What comes back",
+      "requires": [
+        "output-order"
+      ],
+      "prompt": "What does s(5) return?\ns(n):\n    if n == 0: return 0\n    return n + s(n − 1)",
+      "hint": "Go down to the base case first, then come back up, putting each returned number into the line that waited for it.",
+      "answer": {
+        "kind": "integer",
+        "value": 15
+      },
+      "misconceptions": [
+        {
+          "tag": "top-only",
+          "repair": "This is only what the first call adds itself. It still has to wait for the inner call and use its answer.",
+          "answers": [
+            5
+          ]
+        },
+        {
+          "tag": "level-short",
+          "repair": "One level is missing. Count the calls down to the base case and check that each added its part.",
+          "answers": [
+            14
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "What does t(3) return?\nt(n):\n    if n == 0: return 0\n    return n · n + t(n − 1)",
+          "hint": "Go down to the base case first, then come back up, putting each returned number into the line that waited for it.",
+          "answer": {
+            "kind": "integer",
+            "value": 14
+          },
+          "misconceptions": [
+            {
+              "tag": "top-only",
+              "repair": "This is only what the first call adds itself. It still has to wait for the inner call and use its answer.",
+              "answers": [
+                9
+              ]
+            },
+            {
+              "tag": "other-part",
+              "repair": "This adds something else than the line says. Read what each level adds to the answer from below.",
+              "answers": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "What does u(6) return?\nu(n):\n    if n == 0: return 1\n    return 2 + u(n − 1)",
+          "hint": "Go down to the base case first, then come back up, putting each returned number into the line that waited for it.",
+          "answer": {
+            "kind": "integer",
+            "value": 13
+          },
+          "misconceptions": [
+            {
+              "tag": "level-short",
+              "repair": "One level is missing. Count the calls down to the base case and check that each added its part.",
+              "answers": [
+                11
+              ]
+            },
+            {
+              "tag": "other-part",
+              "repair": "This adds something else than the line says. Read what each level adds to the answer from below.",
+              "answers": [
+                22
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "What does m(4) return?\nm(n):\n    if n == 1: return 1\n    return n · m(n − 1)",
+          "hint": "Go down to the base case first, then come back up, putting each returned number into the line that waited for it.",
+          "answer": {
+            "kind": "integer",
+            "value": 24
+          },
+          "misconceptions": [
+            {
+              "tag": "top-only",
+              "repair": "This is only what the first call adds itself. It still has to wait for the inner call and use its answer.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "other-part",
+              "repair": "This adds something else than the line says. Read what each level adds to the answer from below.",
+              "answers": [
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-calls",
+      "title": "How many calls",
+      "requires": [
+        "tower-blocks"
+      ],
+      "prompt": "How many calls of g happen in all when you call g(4)?\ng(n):\n    if n < 2: return 1\n    return g(n − 1) + g(n − 1)",
+      "hint": "Count level by level: how many calls does one call make, and how many are there on each level?",
+      "answer": {
+        "kind": "integer",
+        "value": 15
+      },
+      "misconceptions": [
+        {
+          "tag": "deepest-only",
+          "repair": "These are only the calls of the deepest level. Every call above them was made too.",
+          "answers": [
+            8
+          ]
+        },
+        {
+          "tag": "one-path",
+          "repair": "This counts one path down. Each call here starts more than one inner call, so the path splits.",
+          "answers": [
+            4
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "How many calls of h happen in all when you call h(2)?\nh(n):\n    if n == 0: return 1\n    return h(n − 1) + h(n − 1) + h(n − 1)",
+          "hint": "Count level by level: how many calls does one call make, and how many are there on each level?",
+          "answer": {
+            "kind": "integer",
+            "value": 13
+          },
+          "misconceptions": [
+            {
+              "tag": "deepest-only",
+              "repair": "These are only the calls of the deepest level. Every call above them was made too.",
+              "answers": [
+                9
+              ]
+            },
+            {
+              "tag": "one-path",
+              "repair": "This counts one path down. Each call here starts more than one inner call, so the path splits.",
+              "answers": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "How many calls of k happen in all when you call k(6)?\nk(n):\n    if n < 3: return 1\n    return k(n − 1) + k(n − 3)",
+          "hint": "Count level by level: how many calls does one call make, and how many are there on each level?",
+          "answer": {
+            "kind": "integer",
+            "value": 11
+          },
+          "misconceptions": [
+            {
+              "tag": "deepest-only",
+              "repair": "These are only the calls that reach the stop. Every call above them was made too.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "one-path",
+              "repair": "This counts one path down. Each call here starts more than one inner call, so the path splits.",
+              "answers": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "How many calls of w happen in all when you call w(8)?\nw(n):\n    if n == 0: return 1\n    return w(n − 2) + w(n − 2)",
+          "hint": "Count level by level: how many calls does one call make, and how many are there on each level?",
+          "answer": {
+            "kind": "integer",
+            "value": 31
+          },
+          "misconceptions": [
+            {
+              "tag": "deepest-only",
+              "repair": "These are only the calls of the deepest level. Every call above them was made too.",
+              "answers": [
+                16
+              ]
+            },
+            {
+              "tag": "one-path",
+              "repair": "This counts one path down. Each call here starts more than one inner call, so the path splits.",
+              "answers": [
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remember",
+      "title": "When memory helps",
+      "requires": [
+        "count-calls"
+      ],
+      "prompt": "ways(n) counts the ways to climb n stairs taking 1 or 2 at a time: ways(n − 1) + ways(n − 2). For n = 40 it is very slow. What helps most without changing the answer?",
+      "hint": "Ask whether the same call, with the same numbers, is made more than once.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "Keep each answer and look it up next time"
+          },
+          {
+            "key": "b",
+            "text": "Call ways(n − 2) first and ways(n − 1) after"
+          },
+          {
+            "key": "c",
+            "text": "Buy a computer that works 2 times faster"
+          },
+          {
+            "key": "d",
+            "text": "Stop at n == 10 and return 1 from there"
+          }
+        ],
+        "correct": "a"
+      },
+      "misconceptions": [
+        {
+          "tag": "order",
+          "repair": "The same calls are still made, only in another order. Count them, not their order.",
+          "answers": [
+            "b"
+          ]
+        },
+        {
+          "tag": "speed",
+          "repair": "That only halves the time, and just two more stairs eat up the gain.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "earlier-stop",
+          "repair": "A different base case gives different sums. The answer must stay the same.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Which of these gains the most from remembering answers?",
+          "hint": "Ask whether the same call, with the same numbers, is made more than once.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "n + s(n − 1), one inner call each time"
+              },
+              {
+                "key": "b",
+                "text": "Listing folders that are all different"
+              },
+              {
+                "key": "c",
+                "text": "A tower of rings moved for real by hand"
+              },
+              {
+                "key": "d",
+                "text": "Paths in a grid, where routes meet again"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "chain",
+              "repair": "In a single chain no call happens twice, so there is nothing to look up.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "folders",
+              "repair": "Each folder is asked once. Memory helps only when a question comes again.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "rings",
+              "repair": "Knowing how to move the small tower does not move it: every move still has to be made.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A program finds the cheapest route across a city. It calls best(corner) from every road into the corner, so each corner is asked many times. What should it do?",
+          "hint": "Ask whether the same call, with the same numbers, is made more than once.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Ask each corner twice to be sure of it"
+              },
+              {
+                "key": "b",
+                "text": "Store the result for a corner once found"
+              },
+              {
+                "key": "c",
+                "text": "Drop the base case to save on checks"
+              },
+              {
+                "key": "d",
+                "text": "Write each route on the screen as it goes"
+              }
+            ],
+            "correct": "b"
+          },
+          "misconceptions": [
+            {
+              "tag": "twice",
+              "repair": "The second time gives the same result for twice the work.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "no-base",
+              "repair": "Without a base case the calls never end.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "output",
+              "repair": "Writing adds work and saves none. Which work is done over and over?",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "With remembered answers, fib(50) takes 99 calls. A colleague removes the memory to save space and expects about 198 calls. What happens?",
+          "hint": "Ask whether the same call, with the same numbers, is made more than once.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "About 198, as each call is now made twice"
+              },
+              {
+                "key": "b",
+                "text": "Still 99, since the answers stay the same"
+              },
+              {
+                "key": "c",
+                "text": "Billions: equal branches are grown again"
+              },
+              {
+                "key": "d",
+                "text": "It never ends, the base case stops working"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "doubled",
+              "repair": "A repeated call is not one call: it grows its whole branch again, with all repeats inside.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "same",
+              "repair": "The answer stays, the way to it does not. Without memory a repeated call starts from scratch.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "endless",
+              "repair": "The base case does not use the memory and works as before. Only the number of calls changes.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

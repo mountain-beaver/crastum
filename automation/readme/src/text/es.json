@@ -1,0 +1,15 @@
+{
+  "brand": "Crastum",
+  "b_line": ["Pregunta. Mueve. Responde.", "Mañana vuelve a preguntarte."],
+  "demo": "Abrir en el navegador",
+  "download": "Descargar",
+  "a_left": ["Hoy, 19:12", "Fallas."],
+  "a_right": ["Mañana, 08:05", "Vuelve con otros números."],
+  "strip": [["23 dic", "fallo"], ["24 dic", "al otro día"], ["26 dic", "2 días"], ["5 ene", "10 días"], ["5 feb", "31 días"], ["2 may", "86 días"]],
+  "folder": "Examen de cálculo",
+  "chat": {"question": "¿Por qué el doble de velocidad exige el cuádruple de frenada?", "before": "El doble de [[1:velocidad]] cuenta dos veces. Frenar dura el doble y todo ese tiempo vas, además, el doble de rápido. Dos por dos, cuatro:", "after": "Así, la [[2:distancia de frenado]] crece con el cuadrado de la [[1:velocidad]]: unos 12 m desde 50 km/h y unos 48 m desde 100 km/h con el asfalto seco.", "graph": "Metros de frenado según la velocidad en km/h", "model": "Mi modelo"},
+  "a_title": ["Tutor de IA que mañana", "{vuelve a preguntar.}"],
+  "a_title_phone": ["Tutor de IA", "que pregunta", "{otra vez mañana.}"],
+  "c_title": ["Tutor IA que {pregunta antes.}"],
+  "c_title_phone": ["Tutor IA que", "{pregunta antes.}"]
+}

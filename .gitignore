@@ -1,0 +1,25 @@
+/target/
+/dist/
+/out/
+/ui/dist/
+.env*
+*.sqlite*
+*.db
+.claude/settings.local.json
+node_modules/
+__pycache__/
+.venv/
+atlas-next.json
+/.delivery/
+/.direnv/
+result
+result-*
+!.envrc
+/ui/src/lib/wasm/pkg/
+/desktop/gen/
+/ui/src/lib/wasm/pkg-draft/
+/ui/dist-draft/
+/ui/dist-app/
+# Pictures and previews of the README before they are installed (automation/readme/src)
+/automation/readme/raw/
+/automation/readme/d/

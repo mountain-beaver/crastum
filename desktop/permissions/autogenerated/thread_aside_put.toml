@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-thread-aside-put"
+description = "Enables the thread_aside_put command without any pre-configured scope."
+commands.allow = ["thread_aside_put"]
+
+[[permission]]
+identifier = "deny-thread-aside-put"
+description = "Denies the thread_aside_put command without any pre-configured scope."
+commands.deny = ["thread_aside_put"]

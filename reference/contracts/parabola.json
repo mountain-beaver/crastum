@@ -1,0 +1,10 @@
+{
+ "schema":1,"id":"atlas.quadratic","rev":1,"scene":"vertex_form","locale":"en",
+ "title":"Moving a parabola",
+ "tasks":[
+ {"id":"shift","requires":[],"start":[2,-1,1],"goal":[2,2,-1],"title":"Shift the vertex","prompt":"From the origin, move two units right and one unit down. Keep the opening unchanged.","hint":"At x = h the square is zero. What remains?"},
+ {"id":"steep","requires":["shift"],"start":[2,2,-1],"goal":[4,2,-1],"title":"Make it steeper","prompt":"Keep the vertex fixed and double the rise one unit away.","hint":"At x = h + 1, the height is k + a."},
+ {"id":"flip","requires":["steep"],"start":[4,2,-1],"goal":[-2,-2,2],"title":"Turn it over","prompt":"Open down with the original width and move the peak to the left.","hint":"A negative a turns the curve upside down."},
+ {"id":"wide","requires":["flip"],"start":[-2,-2,2],"goal":[1,0,-2],"title":"Widen the curve","prompt":"Center on the vertical axis and halve the original rise.","hint":"Try a positive a smaller than one."}
+ ]
+}

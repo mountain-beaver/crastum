@@ -1,0 +1,33 @@
+/* Colours of meaning on a model: the same three that mark the words and the formula. */
+.tone-1 { --tone: var(--link-1); }
+.tone-2 { --tone: var(--link-2); }
+.tone-3 { --tone: var(--link-3); }
+.tone-ink { --tone: var(--text-strong); }
+
+/* The controls lie over the foot of the drawing, so it keeps its size between sections. */
+.model-controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  pointer-events: none;
+  padding: var(--space-3) var(--space-6) var(--space-5);
+}
+
+/* A slider over lines of the drawing: the ground of the stage comes up under it. */
+.model-controls.veiled {
+  background: linear-gradient(to top, var(--surface-sunken) 62%, transparent);
+}
+
+.model-controls > * {
+  pointer-events: auto;
+}
+
+@media (max-width: 1099px) {
+  .model-controls {
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-1) var(--page-gutter) var(--space-2);
+  }
+}

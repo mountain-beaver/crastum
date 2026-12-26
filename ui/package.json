@@ -1,0 +1,35 @@
+{
+  "name": "atlas-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "wasm": "bash ../automation/build-wasm.sh",
+    "dev": "pnpm run wasm && vite",
+    "build": "pnpm run wasm && vite build",
+    "preview": "vite preview",
+    "dev:app": "vite --mode app",
+    "build:app": "vite build --mode app",
+    "check": "pnpm run wasm && svelte-check --tsconfig ./tsconfig.app.json --fail-on-warnings && tsc -p tsconfig.test.json && tsc -p tsconfig.node.json",
+    "test": "pnpm run wasm && vitest run"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tsconfig/svelte": "5.0.9",
+    "@types/node": "26.6.12",
+    "axe-core": "4.14.1",
+    "jsdom": "31.3.0",
+    "svelte": "5.61.1",
+    "svelte-check": "4.8.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "license": "MIT OR Apache-2.0",
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0",
+    "dompurify": "3.5.2",
+    "katex": "0.19.1",
+    "marked": "18.4.2"
+  }
+}

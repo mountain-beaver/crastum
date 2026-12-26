@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tutor-detect-local"
+description = "Enables the tutor_detect_local command without any pre-configured scope."
+commands.allow = ["tutor_detect_local"]
+
+[[permission]]
+identifier = "deny-tutor-detect-local"
+description = "Denies the tutor_detect_local command without any pre-configured scope."
+commands.deny = ["tutor_detect_local"]

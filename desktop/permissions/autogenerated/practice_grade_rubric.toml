@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-practice-grade-rubric"
+description = "Enables the practice_grade_rubric command without any pre-configured scope."
+commands.allow = ["practice_grade_rubric"]
+
+[[permission]]
+identifier = "deny-practice-grade-rubric"
+description = "Denies the practice_grade_rubric command without any pre-configured scope."
+commands.deny = ["practice_grade_rubric"]

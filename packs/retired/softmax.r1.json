@@ -1,0 +1,1180 @@
+{
+  "schema": 2,
+  "id": "atlas.softmax",
+  "rev": 1,
+  "locale": "en",
+  "title": "Softmax and temperature",
+  "goals": [
+    "wrong-line",
+    "shift",
+    "sure"
+  ],
+  "tasks": [
+    {
+      "id": "two-words",
+      "title": "Two words",
+      "prompt": "A model chooses between two words only. Their scores are 6 and 5. What share does the first word get? Give it in percent, to the nearest whole.",
+      "hint": "A share is e to the score, divided by the sum of such powers. Take e ≈ 2.718.",
+      "answer": {
+        "kind": "numeric",
+        "value": 73,
+        "abs_tol": 0.6,
+        "unit": "%"
+      },
+      "misconceptions": [
+        {
+          "tag": "proportional",
+          "repair": "This splits the scores themselves. Softmax first turns each score into a power of e and only then splits.",
+          "answers": [
+            55,
+            54.5
+          ]
+        },
+        {
+          "tag": "other-word",
+          "repair": "This is the share of the second word. The first has the larger score.",
+          "answers": [
+            27
+          ]
+        },
+        {
+          "tag": "winner-takes-all",
+          "repair": "The word with the smaller score keeps a share too: a power of e is never zero.",
+          "answers": [
+            100
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model chooses between two words only. Their scores are 5 and 3. What share does the first word get? Give it in percent, to the nearest whole.",
+          "hint": "A share is e to the score, divided by the sum of such powers. Take e ≈ 2.718.",
+          "answer": {
+            "kind": "numeric",
+            "value": 88,
+            "abs_tol": 0.6,
+            "unit": "%"
+          },
+          "misconceptions": [
+            {
+              "tag": "proportional",
+              "repair": "This splits the scores themselves. Softmax first turns each score into a power of e and only then splits.",
+              "answers": [
+                63,
+                62.5
+              ]
+            },
+            {
+              "tag": "other-word",
+              "repair": "This is the share of the second word. The first has the larger score.",
+              "answers": [
+                12
+              ]
+            },
+            {
+              "tag": "winner-takes-all",
+              "repair": "The word with the smaller score keeps a share too: a power of e is never zero.",
+              "answers": [
+                100
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model chooses between two words only. Their scores are 2 and −1. What share does the first word get? Give it in percent, to the nearest whole.",
+          "hint": "A share is e to the score, divided by the sum of such powers. Take e ≈ 2.718.",
+          "answer": {
+            "kind": "numeric",
+            "value": 95,
+            "abs_tol": 0.6,
+            "unit": "%"
+          },
+          "misconceptions": [
+            {
+              "tag": "proportional",
+              "repair": "This splits the scores themselves. Softmax first turns each score into a power of e and only then splits.",
+              "answers": [
+                200
+              ]
+            },
+            {
+              "tag": "other-word",
+              "repair": "This is the share of the second word. The first has the larger score.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "winner-takes-all",
+              "repair": "The word with the smaller score keeps a share too: a power of e is never zero.",
+              "answers": [
+                100
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model chooses between two words only. Their scores are 8 and 4. What share does the first word get? Give it in percent, to the nearest whole.",
+          "hint": "A share is e to the score, divided by the sum of such powers. Take e ≈ 2.718.",
+          "answer": {
+            "kind": "numeric",
+            "value": 98,
+            "abs_tol": 0.6,
+            "unit": "%"
+          },
+          "misconceptions": [
+            {
+              "tag": "proportional",
+              "repair": "This splits the scores themselves. Softmax first turns each score into a power of e and only then splits.",
+              "answers": [
+                67,
+                66.7
+              ]
+            },
+            {
+              "tag": "other-word",
+              "repair": "This is the share of the second word. The first has the larger score.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "winner-takes-all",
+              "repair": "The word with the smaller score keeps a share too: a power of e is never zero.",
+              "answers": [
+                100
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-line",
+      "title": "Find the mistake",
+      "requires": [
+        "two-words"
+      ],
+      "prompt": "A student turns the scores 2 and 0 into shares. Which line is the first wrong one?\n1. e² ≈ 7.39\n2. e⁰ = 0\n3. Sum: 7.39 + 0 = 7.39\n4. Shares: 1 and 0",
+      "hint": "Check every line by the rule: first a power of e for each score, then their sum, then each power divided by the sum.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "1",
+            "text": "Line 1"
+          },
+          {
+            "key": "2",
+            "text": "Line 2"
+          },
+          {
+            "key": "3",
+            "text": "Line 3"
+          },
+          {
+            "key": "4",
+            "text": "Line 4"
+          }
+        ],
+        "correct": "2"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-1",
+          "repair": "Line 1 is right: e squared is about 7.39.",
+          "answers": [
+            "1"
+          ]
+        },
+        {
+          "tag": "line-3",
+          "repair": "Line 3 adds correctly what it was given. One of those two numbers was already wrong.",
+          "answers": [
+            "3"
+          ]
+        },
+        {
+          "tag": "line-4",
+          "repair": "Line 4 only carries an earlier mistake on. Look for the place where it began.",
+          "answers": [
+            "4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A student turns the scores 1 and −1 into shares. Which line is the first wrong one?\n1. e¹ ≈ 2.72\n2. e^(−1) ≈ −2.72\n3. Sum: 2.72 − 2.72 = 0\n4. Nothing can be divided by 0, so there are no shares",
+          "hint": "Check every line by the rule: first a power of e for each score, then their sum, then each power divided by the sum.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "2"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: e to the first power is e itself.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 adds correctly what it was given. Look at where those two numbers came from.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "Line 4 follows from a sum of zero. Look for where that sum came from.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A student turns the scores 3 and 1 into shares. Which line is the first wrong one?\n1. e³ ≈ 20.09\n2. e¹ ≈ 2.72\n3. Sum: 3 + 1 = 4\n4. Shares: 20.09 / 4 and 2.72 / 4",
+          "hint": "Check every line by the rule: first a power of e for each score, then their sum, then each power divided by the sum.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "3"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: e cubed is about 20.09.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Line 2 is right: e to the first power is e itself.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "Line 4 divides by the sum it was handed. Check what that sum is made of.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A student turns the scores 2 and 1 into shares. Which line is the first wrong one?\n1. e² ≈ 7.39\n2. e¹ ≈ 2.72\n3. Sum: 7.39 + 2.72 = 10.11\n4. Share of the first word: 2.72 / 10.11 ≈ 0.27",
+          "hint": "Check every line by the rule: first a power of e for each score, then their sum, then each power divided by the sum.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "4"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: e squared is about 7.39.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Line 2 is right: e to the first power is e itself.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 is right: these are the two powers, added.",
+              "answers": [
+                "3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ratio",
+      "title": "How many times",
+      "requires": [
+        "two-words"
+      ],
+      "prompt": "A model scores many words. One has the score 8, another 5. How many times as large is the share of the first as the share of the second? Give one decimal.",
+      "hint": "Divide one share by the other: the common sum cancels, and e raised to the gap remains.",
+      "answer": {
+        "kind": "numeric",
+        "value": 20.1,
+        "abs_tol": 0.15
+      },
+      "misconceptions": [
+        {
+          "tag": "gap",
+          "repair": "This is the gap between the scores. The gap is the power to which e is raised, not the ratio itself.",
+          "answers": [
+            3
+          ]
+        },
+        {
+          "tag": "scores-divided",
+          "repair": "Scores are not divided by one another. Divide the two shares as formulas and see what cancels.",
+          "answers": [
+            1.6
+          ]
+        },
+        {
+          "tag": "e-times-gap",
+          "repair": "Here e is multiplied by the gap. Each point of the gap multiplies by e once more.",
+          "answers": [
+            8.2
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model scores many words. One has the score 2, another 0. How many times as large is the share of the first as the share of the second? Give one decimal.",
+          "hint": "Divide one share by the other: the common sum cancels, and e raised to the gap remains.",
+          "answer": {
+            "kind": "numeric",
+            "value": 7.4,
+            "abs_tol": 0.15
+          },
+          "misconceptions": [
+            {
+              "tag": "gap",
+              "repair": "This is the gap between the scores. The gap is the power to which e is raised, not the ratio itself.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "e-times-gap",
+              "repair": "Here e is multiplied by the gap. Each point of the gap multiplies by e once more.",
+              "answers": [
+                5.4
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model scores many words. One has the score −1, another −5. How many times as large is the share of the first as the share of the second? Give one decimal.",
+          "hint": "Divide one share by the other: the common sum cancels, and e raised to the gap remains.",
+          "answer": {
+            "kind": "numeric",
+            "value": 54.6,
+            "abs_tol": 0.15
+          },
+          "misconceptions": [
+            {
+              "tag": "gap",
+              "repair": "This is the gap between the scores. The gap is the power to which e is raised, not the ratio itself.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "scores-divided",
+              "repair": "Scores are not divided by one another. Divide the two shares as formulas and see what cancels.",
+              "answers": [
+                0.2
+              ]
+            },
+            {
+              "tag": "e-times-gap",
+              "repair": "Here e is multiplied by the gap. Each point of the gap multiplies by e once more.",
+              "answers": [
+                10.9
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model scores many words. One has the score 12, another 7. How many times as large is the share of the first as the share of the second? Give one decimal.",
+          "hint": "Divide one share by the other: the common sum cancels, and e raised to the gap remains.",
+          "answer": {
+            "kind": "numeric",
+            "value": 148.4,
+            "abs_tol": 0.15
+          },
+          "misconceptions": [
+            {
+              "tag": "gap",
+              "repair": "This is the gap between the scores. The gap is the power to which e is raised, not the ratio itself.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "scores-divided",
+              "repair": "Scores are not divided by one another. Divide the two shares as formulas and see what cancels.",
+              "answers": [
+                1.7
+              ]
+            },
+            {
+              "tag": "e-times-gap",
+              "repair": "Here e is multiplied by the gap. Each point of the gap multiplies by e once more.",
+              "answers": [
+                13.6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "title": "What leaves shares alone",
+      "requires": [
+        "ratio"
+      ],
+      "prompt": "The scores of three words are 4, 1 and −2. Which change leaves all three shares exactly as they are?",
+      "hint": "Shares depend only on the gaps between scores. Which change keeps every gap?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "Add 7 to all three"
+          },
+          {
+            "key": "b",
+            "text": "Multiply all three by 7"
+          },
+          {
+            "key": "c",
+            "text": "Add 7 to the largest one only"
+          },
+          {
+            "key": "d",
+            "text": "Set the negative one to 0"
+          }
+        ],
+        "correct": "a"
+      },
+      "misconceptions": [
+        {
+          "tag": "multiplied",
+          "repair": "Multiplying stretches every gap, and the shares follow the gaps. Compare the gaps before and after.",
+          "answers": [
+            "b"
+          ]
+        },
+        {
+          "tag": "one-moved",
+          "repair": "One score moved and the others did not, so its gaps to them changed.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "negative-is-nothing",
+          "repair": "A negative score already gives a small positive share. Setting it to 0 raises it.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The scores of three words are 9, 6 and 5. Which change leaves all three shares exactly as they are?",
+          "hint": "Shares depend only on the gaps between scores. Which change keeps every gap?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Divide all three by 5"
+              },
+              {
+                "key": "b",
+                "text": "Subtract 5 from the smallest only"
+              },
+              {
+                "key": "c",
+                "text": "Subtract 5 from all three"
+              },
+              {
+                "key": "d",
+                "text": "Double all three"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "divided",
+              "repair": "Dividing all scores squeezes every gap, the same as raising the temperature.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "one-moved",
+              "repair": "One score moved and the others did not, so its gaps to them changed.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "multiplied",
+              "repair": "Multiplying stretches every gap, and the shares follow the gaps. Compare the gaps before and after.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The scores of three words are 0, −3 and −5. Which change leaves all three shares exactly as they are?",
+          "hint": "Shares depend only on the gaps between scores. Which change keeps every gap?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Flip the sign of all three"
+              },
+              {
+                "key": "b",
+                "text": "Add 5 to all three"
+              },
+              {
+                "key": "c",
+                "text": "Double all three"
+              },
+              {
+                "key": "d",
+                "text": "Make all three equal to 0"
+              }
+            ],
+            "correct": "b"
+          },
+          "misconceptions": [
+            {
+              "tag": "sign-flipped",
+              "repair": "A flipped sign turns the order over: the leader becomes the last.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "multiplied",
+              "repair": "Multiplying stretches every gap, and the shares follow the gaps. Compare the gaps before and after.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "all-equal",
+              "repair": "Equal scores give equal shares, and here the shares were different.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The scores of three words are 10, 20 and 30. Which change leaves all three shares exactly as they are?",
+          "hint": "Shares depend only on the gaps between scores. Which change keeps every gap?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Divide all three by 10"
+              },
+              {
+                "key": "b",
+                "text": "Subtract 20 from the largest only"
+              },
+              {
+                "key": "c",
+                "text": "Halve all three"
+              },
+              {
+                "key": "d",
+                "text": "Subtract 20 from all three"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "same-proportion",
+              "repair": "The scores keep their proportion, but softmax does not look at proportion. The gaps shrink from 10 to 1.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "one-moved",
+              "repair": "One score moved and the others did not, so its gaps to them changed.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "halved",
+              "repair": "Dividing all scores squeezes every gap, the same as raising the temperature.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find-t",
+      "title": "Find the temperature",
+      "requires": [
+        "ratio"
+      ],
+      "prompt": "The scores of two words differ by 6. At what temperature is the leading word e² times as likely as the other?",
+      "hint": "At temperature T the gap between two scores is divided by T before e is raised to it.",
+      "answer": {
+        "kind": "numeric",
+        "value": 3,
+        "abs_tol": 0.02
+      },
+      "misconceptions": [
+        {
+          "tag": "wanted-exponent",
+          "repair": "This is the power you want to end up with. Ask by what the gap has to be divided to become it.",
+          "answers": [
+            2
+          ]
+        },
+        {
+          "tag": "multiplied",
+          "repair": "Temperature divides the gap. There is nothing here to multiply.",
+          "answers": [
+            12
+          ]
+        },
+        {
+          "tag": "inverted",
+          "repair": "The division is turned over. The gap divided by T must give the power.",
+          "answers": [
+            0.33,
+            0.333
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The scores of two words differ by 4. At what temperature is the leading word e⁸ times as likely as the other?",
+          "hint": "At temperature T the gap between two scores is divided by T before e is raised to it.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.5,
+            "abs_tol": 0.02
+          },
+          "misconceptions": [
+            {
+              "tag": "wanted-exponent",
+              "repair": "This is the power you want to end up with. Ask by what the gap has to be divided to become it.",
+              "answers": [
+                8
+              ]
+            },
+            {
+              "tag": "multiplied",
+              "repair": "Temperature divides the gap. There is nothing here to multiply.",
+              "answers": [
+                32
+              ]
+            },
+            {
+              "tag": "inverted",
+              "repair": "The division is turned over. The gap divided by T must give the power.",
+              "answers": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The scores of two words differ by 10. At what temperature is the leading word e² times as likely as the other?",
+          "hint": "At temperature T the gap between two scores is divided by T before e is raised to it.",
+          "answer": {
+            "kind": "numeric",
+            "value": 5,
+            "abs_tol": 0.02
+          },
+          "misconceptions": [
+            {
+              "tag": "wanted-exponent",
+              "repair": "This is the power you want to end up with. Ask by what the gap has to be divided to become it.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "multiplied",
+              "repair": "Temperature divides the gap. There is nothing here to multiply.",
+              "answers": [
+                20
+              ]
+            },
+            {
+              "tag": "inverted",
+              "repair": "The division is turned over. The gap divided by T must give the power.",
+              "answers": [
+                0.2
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The scores of two words differ by 3. At what temperature is the leading word e¹² times as likely as the other?",
+          "hint": "At temperature T the gap between two scores is divided by T before e is raised to it.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.25,
+            "abs_tol": 0.02
+          },
+          "misconceptions": [
+            {
+              "tag": "wanted-exponent",
+              "repair": "This is the power you want to end up with. Ask by what the gap has to be divided to become it.",
+              "answers": [
+                12
+              ]
+            },
+            {
+              "tag": "multiplied",
+              "repair": "Temperature divides the gap. There is nothing here to multiply.",
+              "answers": [
+                36
+              ]
+            },
+            {
+              "tag": "inverted",
+              "repair": "The division is turned over. The gap divided by T must give the power.",
+              "answers": [
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game",
+      "title": "Another use",
+      "requires": [
+        "find-t"
+      ],
+      "prompt": "A game character picks its move by softmax from the scores of the moves. Players say it almost always does the same thing. It should try other good moves more often and still prefer the better ones. What to change?",
+      "hint": "Think of which change shrinks or stretches the gaps between scores without changing their order.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "Raise the temperature"
+          },
+          {
+            "key": "b",
+            "text": "Lower the temperature"
+          },
+          {
+            "key": "c",
+            "text": "Add the same bonus to every move"
+          },
+          {
+            "key": "d",
+            "text": "Always take the top move"
+          }
+        ],
+        "correct": "a"
+      },
+      "misconceptions": [
+        {
+          "tag": "colder",
+          "repair": "A lower temperature stretches the gaps, and the leader gets even more.",
+          "answers": [
+            "b"
+          ]
+        },
+        {
+          "tag": "bonus",
+          "repair": "An equal bonus leaves every gap, and so every share, as it was.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "greedy",
+          "repair": "Then the other moves would never be tried at all.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A music app draws the next song by softmax from scores of how well it fits. A listener complains that too many odd songs slip in and wants mostly favourites, with a surprise now and then. What to change?",
+          "hint": "Think of which change shrinks or stretches the gaps between scores without changing their order.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Raise the temperature"
+              },
+              {
+                "key": "b",
+                "text": "Lower the temperature"
+              },
+              {
+                "key": "c",
+                "text": "Subtract the same from every score"
+              },
+              {
+                "key": "d",
+                "text": "Draw with equal chances"
+              }
+            ],
+            "correct": "b"
+          },
+          "misconceptions": [
+            {
+              "tag": "hotter",
+              "repair": "A higher temperature makes the shares more alike, so odd songs come even more often.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "bonus",
+              "repair": "Taking the same from all leaves every gap, and so every share, as it was.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "uniform",
+              "repair": "Equal chances forget the scores, and odd songs come as often as favourites.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A robot explores a maze and picks a corridor by softmax from their scores. At the start it knows little and should try everything, later it should keep to what proved good. How should the temperature change?",
+          "hint": "Think of which change shrinks or stretches the gaps between scores without changing their order.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "From low to high"
+              },
+              {
+                "key": "b",
+                "text": "Keep it very low all along"
+              },
+              {
+                "key": "c",
+                "text": "From high to low"
+              },
+              {
+                "key": "d",
+                "text": "Keep it very high all along"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "reversed",
+              "repair": "This clings to early guesses first and wanders around at the end.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "always-cold",
+              "repair": "Then it follows the first lucky corridor and may never try the others.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "always-hot",
+              "repair": "Then it keeps choosing almost blindly, whatever it has learned.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sure",
+      "title": "A confident answer",
+      "requires": [
+        "game"
+      ],
+      "prompt": "After “The capital of Australia is” a model gives Sydney 70%, Canberra 25% and other words the rest (invented numbers). The capital is Canberra. What does this show?",
+      "hint": "A share is computed from the scores alone. Ask where a check against the world would come in.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "Softmax was computed wrongly"
+          },
+          {
+            "key": "b",
+            "text": "A large share can go to a wrong word"
+          },
+          {
+            "key": "c",
+            "text": "Sydney is true in 70 cases of 100"
+          },
+          {
+            "key": "d",
+            "text": "A lower temperature would fix it"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "rule-knows-truth",
+          "repair": "The rule only reshapes the scores it is given. It has no way to know which word is true.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "share-is-truth",
+          "repair": "The capital does not change from one case to another. The number says how the model leans.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "cold-is-true",
+          "repair": "A lower temperature gives the leader even more. Who is the leader here?",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model is asked for 7 · 8 and gives 54 a share of 60% and 56 a share of 35% (invented numbers). What does this show?",
+          "hint": "A share is computed from the scores alone. Ask where a check against the world would come in.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "A large share can go to a wrong answer"
+              },
+              {
+                "key": "b",
+                "text": "Softmax was computed wrongly"
+              },
+              {
+                "key": "c",
+                "text": "The true answer lies between the two"
+              },
+              {
+                "key": "d",
+                "text": "A lower temperature would fix it"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "rule-knows-truth",
+              "repair": "The rule only reshapes the scores it is given. It does no arithmetic of the question.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "average",
+              "repair": "Shares belong to separate answers. They are not averaged into a new one.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "cold-is-true",
+              "repair": "A lower temperature gives the leader even more. Who is the leader here?",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "After “A spider is one of the” a model gives insects 65% and arachnids 30% (invented numbers). Spiders are arachnids. What does this show?",
+          "hint": "A share is computed from the scores alone. Ask where a check against the world would come in.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Spiders are insects in 65 cases of 100"
+              },
+              {
+                "key": "b",
+                "text": "Softmax was computed wrongly"
+              },
+              {
+                "key": "c",
+                "text": "A large share can go to a wrong word"
+              },
+              {
+                "key": "d",
+                "text": "A lower temperature would fix it"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "share-is-truth",
+              "repair": "One spider cannot be an insect on some days only. The number says how the model leans.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "rule-knows-truth",
+              "repair": "The rule only reshapes the scores it is given. It knows no biology.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "cold-is-true",
+              "repair": "A lower temperature gives the leader even more. Who is the leader here?",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "After “The largest planet is” a model gives Saturn 55% and Jupiter 40% (invented numbers). The largest is Jupiter. What does this show?",
+          "hint": "A share is computed from the scores alone. Ask where a check against the world would come in.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Saturn is right in 55 cases of 100"
+              },
+              {
+                "key": "b",
+                "text": "Softmax was computed wrongly"
+              },
+              {
+                "key": "c",
+                "text": "A lower temperature would fix it"
+              },
+              {
+                "key": "d",
+                "text": "A large share can go to a wrong word"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "share-is-truth",
+              "repair": "The planets do not change size from one case to another. The number says how the model leans.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "rule-knows-truth",
+              "repair": "The rule only reshapes the scores it is given. It knows nothing of planets.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "cold-is-true",
+              "repair": "A lower temperature gives the leader even more. Who is the leader here?",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

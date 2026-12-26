@@ -1,0 +1,989 @@
+{
+  "schema": 2,
+  "id": "atlas.matrices",
+  "rev": 1,
+  "locale": "en",
+  "title": "Matrices",
+  "goals": [
+    "flatten",
+    "same-place"
+  ],
+  "tasks": [
+    {
+      "id": "read-columns",
+      "title": "Write the matrix",
+      "prompt": "A move sends the arrow (1, 0) to (3, 1) and the arrow (0, 1) to (−2, 4). Which matrix does it?",
+      "hint": "The columns of a matrix are where the arrows (1, 0) and (0, 1) land, in that order. A column is read from top to bottom.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "rows",
+            "text": "Top row 3, 1; bottom row −2, 4"
+          },
+          {
+            "key": "columns",
+            "text": "Top row 3, −2; bottom row 1, 4"
+          },
+          {
+            "key": "upside",
+            "text": "Top row 1, 4; bottom row 3, −2"
+          },
+          {
+            "key": "swapped",
+            "text": "Top row −2, 3; bottom row 4, 1"
+          }
+        ],
+        "correct": "columns"
+      },
+      "misconceptions": [
+        {
+          "tag": "columns-as-rows",
+          "repair": "Here the landing place of the first arrow is written along a row. It has to stand in a column, read from top to bottom.",
+          "answers": [
+            "rows"
+          ]
+        },
+        {
+          "tag": "rows-swapped",
+          "repair": "Each column is upside down: the upper number says how far right the arrow ends, the lower one how far up.",
+          "answers": [
+            "upside"
+          ]
+        },
+        {
+          "tag": "columns-swapped",
+          "repair": "The two columns changed places. The left one belongs to the arrow (1, 0), the right one to (0, 1).",
+          "answers": [
+            "swapped"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A move sends the arrow (1, 0) to (2, −3) and the arrow (0, 1) to (5, 1). Which matrix does it?",
+          "hint": "The columns of a matrix are where the arrows (1, 0) and (0, 1) land, in that order. A column is read from top to bottom.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "swapped",
+                "text": "Top row 5, 2; bottom row 1, −3"
+              },
+              {
+                "key": "upside",
+                "text": "Top row −3, 1; bottom row 2, 5"
+              },
+              {
+                "key": "columns",
+                "text": "Top row 2, 5; bottom row −3, 1"
+              },
+              {
+                "key": "rows",
+                "text": "Top row 2, −3; bottom row 5, 1"
+              }
+            ],
+            "correct": "columns"
+          },
+          "misconceptions": [
+            {
+              "tag": "columns-swapped",
+              "repair": "The two columns changed places. The left one belongs to the arrow (1, 0), the right one to (0, 1).",
+              "answers": [
+                "swapped"
+              ]
+            },
+            {
+              "tag": "rows-swapped",
+              "repair": "Each column is upside down: the upper number says how far right the arrow ends, the lower one how far up.",
+              "answers": [
+                "upside"
+              ]
+            },
+            {
+              "tag": "columns-as-rows",
+              "repair": "Here the landing place of the first arrow is written along a row. It has to stand in a column, read from top to bottom.",
+              "answers": [
+                "rows"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A move sends the arrow (1, 0) to (−1, 4) and the arrow (0, 1) to (2, 3). Which matrix does it?",
+          "hint": "The columns of a matrix are where the arrows (1, 0) and (0, 1) land, in that order. A column is read from top to bottom.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "columns",
+                "text": "Top row −1, 2; bottom row 4, 3"
+              },
+              {
+                "key": "rows",
+                "text": "Top row −1, 4; bottom row 2, 3"
+              },
+              {
+                "key": "swapped",
+                "text": "Top row 2, −1; bottom row 3, 4"
+              },
+              {
+                "key": "upside",
+                "text": "Top row 4, 3; bottom row −1, 2"
+              }
+            ],
+            "correct": "columns"
+          },
+          "misconceptions": [
+            {
+              "tag": "columns-as-rows",
+              "repair": "Here the landing place of the first arrow is written along a row. It has to stand in a column, read from top to bottom.",
+              "answers": [
+                "rows"
+              ]
+            },
+            {
+              "tag": "columns-swapped",
+              "repair": "The two columns changed places. The left one belongs to the arrow (1, 0), the right one to (0, 1).",
+              "answers": [
+                "swapped"
+              ]
+            },
+            {
+              "tag": "rows-swapped",
+              "repair": "Each column is upside down: the upper number says how far right the arrow ends, the lower one how far up.",
+              "answers": [
+                "upside"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mirror",
+      "title": "A move for a game",
+      "requires": [
+        "read-columns"
+      ],
+      "prompt": "A game has to mirror a picture left to right: every point (x, y) goes to (−x, y). Which are the columns of the matrix that does it?",
+      "hint": "Ask only where the two unit arrows (1, 0) and (0, 1) go under the rule. Those are the columns.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "other",
+            "text": "First (1, 0), second (0, −1)"
+          },
+          {
+            "key": "half",
+            "text": "First (−1, 0), second (0, −1)"
+          },
+          {
+            "key": "right",
+            "text": "First (−1, 0), second (0, 1)"
+          },
+          {
+            "key": "quarter",
+            "text": "First (0, 1), second (−1, 0)"
+          }
+        ],
+        "correct": "right"
+      },
+      "misconceptions": [
+        {
+          "tag": "wrong-mirror",
+          "repair": "This one mirrors top to bottom: it changes the sign of the second number. Which number does the rule change?",
+          "answers": [
+            "other"
+          ]
+        },
+        {
+          "tag": "both-flipped",
+          "repair": "Both arrows are turned back, so the picture makes a half turn. The rule leaves one of the two numbers alone.",
+          "answers": [
+            "half"
+          ]
+        },
+        {
+          "tag": "turn-not-mirror",
+          "repair": "This is a turn, not a mirror: the arrow (1, 0) ends pointing up. Send the arrows (1, 0) and (0, 1) through the rule one at a time and compare with these columns.",
+          "answers": [
+            "quarter"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A game has to mirror a picture top to bottom: every point (x, y) goes to (x, −y). Which are the columns of the matrix that does it?",
+          "hint": "Ask only where the two unit arrows (1, 0) and (0, 1) go under the rule. Those are the columns.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "right",
+                "text": "First (1, 0), second (0, −1)"
+              },
+              {
+                "key": "quarter",
+                "text": "First (0, 1), second (1, 0)"
+              },
+              {
+                "key": "other",
+                "text": "First (−1, 0), second (0, 1)"
+              },
+              {
+                "key": "half",
+                "text": "First (−1, 0), second (0, −1)"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "numbers-swapped",
+              "repair": "This swaps the two numbers of every point, a mirror in the diagonal. Send the arrows (1, 0) and (0, 1) through the rule one at a time and compare with these columns.",
+              "answers": [
+                "quarter"
+              ]
+            },
+            {
+              "tag": "wrong-mirror",
+              "repair": "This one mirrors left to right: it changes the sign of the first number. Which number does the rule change?",
+              "answers": [
+                "other"
+              ]
+            },
+            {
+              "tag": "both-flipped",
+              "repair": "Both arrows are turned back, so the picture makes a half turn. The rule leaves one of the two numbers alone.",
+              "answers": [
+                "half"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A game has to turn a picture a quarter turn clockwise: every point (x, y) goes to (y, −x). Which are the columns of the matrix that does it?",
+          "hint": "Ask only where the two unit arrows (1, 0) and (0, 1) go under the rule. Those are the columns.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "other",
+                "text": "First (0, 1), second (−1, 0)"
+              },
+              {
+                "key": "quarter",
+                "text": "First (0, 1), second (1, 0)"
+              },
+              {
+                "key": "half",
+                "text": "First (−1, 0), second (0, −1)"
+              },
+              {
+                "key": "right",
+                "text": "First (0, −1), second (1, 0)"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "wrong-direction",
+              "repair": "This turns the other way: the arrow (1, 0) ends pointing up. Where does the rule send it?",
+              "answers": [
+                "other"
+              ]
+            },
+            {
+              "tag": "sign-lost",
+              "repair": "The two numbers trade places, but the minus of the rule is lost. Send the arrows (1, 0) and (0, 1) through the rule one at a time and compare with these columns.",
+              "answers": [
+                "quarter"
+              ]
+            },
+            {
+              "tag": "half-turn",
+              "repair": "Both arrows are turned back: that is a half turn. After a quarter turn the arrows stand at a right angle to where they were.",
+              "answers": [
+                "half"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apply",
+      "title": "Where the point goes",
+      "requires": [
+        "mirror"
+      ],
+      "prompt": "A matrix has the columns (2, 1) and (−1, 3). Where does it send the point (4, 2)?",
+      "hint": "Take the first number of the point times the first column, the second number times the second column, and add.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "rows",
+            "text": "(10, 2)"
+          },
+          {
+            "key": "added",
+            "text": "(5, 6)"
+          },
+          {
+            "key": "columns",
+            "text": "(6, 10)"
+          },
+          {
+            "key": "swapped",
+            "text": "(0, 14)"
+          }
+        ],
+        "correct": "columns"
+      },
+      "misconceptions": [
+        {
+          "tag": "columns-as-rows",
+          "repair": "The columns were used as rows here. Take the first number of the point times the whole first column, then the second times the second.",
+          "answers": [
+            "rows"
+          ]
+        },
+        {
+          "tag": "added",
+          "repair": "Here everything was added up. The numbers of the point say how many times each column is taken.",
+          "answers": [
+            "added"
+          ]
+        },
+        {
+          "tag": "counts-swapped",
+          "repair": "The two numbers of the point went to the wrong columns. The first number counts the first columns.",
+          "answers": [
+            "swapped"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A matrix has the columns (3, 0) and (1, 2). Where does it send the point (2, 5)?",
+          "hint": "Take the first number of the point times the first column, the second number times the second column, and add.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "columns",
+                "text": "(11, 10)"
+              },
+              {
+                "key": "swapped",
+                "text": "(17, 4)"
+              },
+              {
+                "key": "rows",
+                "text": "(6, 12)"
+              },
+              {
+                "key": "added",
+                "text": "(6, 7)"
+              }
+            ],
+            "correct": "columns"
+          },
+          "misconceptions": [
+            {
+              "tag": "counts-swapped",
+              "repair": "The two numbers of the point went to the wrong columns. The first number counts the first columns.",
+              "answers": [
+                "swapped"
+              ]
+            },
+            {
+              "tag": "columns-as-rows",
+              "repair": "The columns were used as rows here. Take the first number of the point times the whole first column, then the second times the second.",
+              "answers": [
+                "rows"
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "Here everything was added up. The numbers of the point say how many times each column is taken.",
+              "answers": [
+                "added"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A matrix has the columns (1, 2) and (−2, 1). Where does it send the point (3, 4)?",
+          "hint": "Take the first number of the point times the first column, the second number times the second column, and add.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "swapped",
+                "text": "(−2, 11)"
+              },
+              {
+                "key": "rows",
+                "text": "(11, −2)"
+              },
+              {
+                "key": "added",
+                "text": "(2, 7)"
+              },
+              {
+                "key": "columns",
+                "text": "(−5, 10)"
+              }
+            ],
+            "correct": "columns"
+          },
+          "misconceptions": [
+            {
+              "tag": "counts-swapped",
+              "repair": "The two numbers of the point went to the wrong columns. The first number counts the first columns.",
+              "answers": [
+                "swapped"
+              ]
+            },
+            {
+              "tag": "columns-as-rows",
+              "repair": "The columns were used as rows here. Take the first number of the point times the whole first column, then the second times the second.",
+              "answers": [
+                "rows"
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "Here everything was added up. The numbers of the point say how many times each column is taken.",
+              "answers": [
+                "added"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-moves",
+      "title": "Two moves in a row",
+      "requires": [
+        "apply"
+      ],
+      "prompt": "A picture is first turned a quarter turn anticlockwise and then stretched to 3 times its width, in the x direction. Where does the point (2, 5) end up?",
+      "hint": "Move the point once, then move the result again. A quarter turn anticlockwise sends (x, y) to (−y, x).",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "reversed",
+            "text": "(−5, 6)"
+          },
+          {
+            "key": "right",
+            "text": "(−15, 2)"
+          },
+          {
+            "key": "single",
+            "text": "(6, 5)"
+          },
+          {
+            "key": "clockwise",
+            "text": "(15, −2)"
+          }
+        ],
+        "correct": "right"
+      },
+      "misconceptions": [
+        {
+          "tag": "order-reversed",
+          "repair": "These are the same two moves in the other order. Do them one by one, exactly as the task lists them.",
+          "answers": [
+            "reversed"
+          ]
+        },
+        {
+          "tag": "one-move",
+          "repair": "Only the stretch was done. There are two moves: the point goes through both.",
+          "answers": [
+            "single"
+          ]
+        },
+        {
+          "tag": "turned-clockwise",
+          "repair": "The turn went clockwise here. Anticlockwise, the arrow (1, 0) points up afterwards.",
+          "answers": [
+            "clockwise"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A picture is first stretched to 2 times its width, in the x direction, and then turned a quarter turn anticlockwise. Where does the point (4, 1) end up?",
+          "hint": "Move the point once, then move the result again. A quarter turn anticlockwise sends (x, y) to (−y, x).",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "clockwise",
+                "text": "(1, −8)"
+              },
+              {
+                "key": "single",
+                "text": "(−1, 4)"
+              },
+              {
+                "key": "right",
+                "text": "(−1, 8)"
+              },
+              {
+                "key": "reversed",
+                "text": "(−2, 4)"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "turned-clockwise",
+              "repair": "The turn went clockwise here. Anticlockwise, the arrow (1, 0) points up afterwards.",
+              "answers": [
+                "clockwise"
+              ]
+            },
+            {
+              "tag": "one-move",
+              "repair": "Only the turn was done. There are two moves, and the stretch comes before it.",
+              "answers": [
+                "single"
+              ]
+            },
+            {
+              "tag": "order-reversed",
+              "repair": "These are the same two moves in the other order. Do them one by one, exactly as the task lists them.",
+              "answers": [
+                "reversed"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A picture is first turned a quarter turn anticlockwise and then stretched to 2 times its height, in the y direction. Where does the point (3, 4) end up?",
+          "hint": "Move the point once, then move the result again. A quarter turn anticlockwise sends (x, y) to (−y, x).",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "right",
+                "text": "(−4, 6)"
+              },
+              {
+                "key": "reversed",
+                "text": "(−8, 3)"
+              },
+              {
+                "key": "clockwise",
+                "text": "(4, −6)"
+              },
+              {
+                "key": "single",
+                "text": "(3, 8)"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "order-reversed",
+              "repair": "These are the same two moves in the other order. Do them one by one, exactly as the task lists them.",
+              "answers": [
+                "reversed"
+              ]
+            },
+            {
+              "tag": "turned-clockwise",
+              "repair": "The turn went clockwise here. Anticlockwise, the arrow (1, 0) points up afterwards.",
+              "answers": [
+                "clockwise"
+              ]
+            },
+            {
+              "tag": "one-move",
+              "repair": "Only the stretch was done. There are two moves: the point goes through both.",
+              "answers": [
+                "single"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pond",
+      "title": "A pond on a map",
+      "requires": [
+        "two-moves"
+      ],
+      "prompt": "A pond on a map covers 4 cm². The map is moved by the matrix with the columns (3, 1) and (1, 2). What area does the pond cover now, in cm²?",
+      "hint": "Every area grows by the same factor, the determinant ad − bc taken without its sign.",
+      "answer": {
+        "kind": "numeric",
+        "value": 20,
+        "abs_tol": 0.001,
+        "unit": "cm²"
+      },
+      "misconceptions": [
+        {
+          "tag": "factor-only",
+          "repair": "This is how many times areas grow. The pond already had an area of its own.",
+          "answers": [
+            5
+          ]
+        },
+        {
+          "tag": "product-only",
+          "repair": "Only the two numbers on one diagonal were multiplied. The determinant also takes away the product of the other two.",
+          "answers": [
+            24
+          ]
+        },
+        {
+          "tag": "added-diagonals",
+          "repair": "The two diagonal products were added. In the determinant the second one is subtracted, with its own sign.",
+          "answers": [
+            28
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A pond on a map covers 6 cm². The map is moved by the matrix with the columns (2, 1) and (−1, 2). What area does the pond cover now, in cm²?",
+          "hint": "Every area grows by the same factor, the determinant ad − bc taken without its sign.",
+          "answer": {
+            "kind": "numeric",
+            "value": 30,
+            "abs_tol": 0.001,
+            "unit": "cm²"
+          },
+          "misconceptions": [
+            {
+              "tag": "factor-only",
+              "repair": "This is how many times areas grow. The pond already had an area of its own.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "product-only",
+              "repair": "Only the two numbers on one diagonal were multiplied. The determinant also takes away the product of the other two.",
+              "answers": [
+                24
+              ]
+            },
+            {
+              "tag": "added-diagonals",
+              "repair": "The two diagonal products were added. In the determinant the second one is subtracted, with its own sign.",
+              "answers": [
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A pond on a map covers 3 cm². The map is moved by the matrix with the columns (4, 2) and (1, 3). What area does the pond cover now, in cm²?",
+          "hint": "Every area grows by the same factor, the determinant ad − bc taken without its sign.",
+          "answer": {
+            "kind": "numeric",
+            "value": 30,
+            "abs_tol": 0.001,
+            "unit": "cm²"
+          },
+          "misconceptions": [
+            {
+              "tag": "factor-only",
+              "repair": "This is how many times areas grow. The pond already had an area of its own.",
+              "answers": [
+                10
+              ]
+            },
+            {
+              "tag": "product-only",
+              "repair": "Only the two numbers on one diagonal were multiplied. The determinant also takes away the product of the other two.",
+              "answers": [
+                36
+              ]
+            },
+            {
+              "tag": "added-diagonals",
+              "repair": "The two diagonal products were added. In the determinant the second one is subtracted, with its own sign.",
+              "answers": [
+                42
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "title": "Flat on purpose",
+      "requires": [
+        "pond"
+      ],
+      "prompt": "For which number t does the matrix with the columns (2, 4) and (3, t) flatten the plane into a line?",
+      "hint": "The plane is flat exactly when the determinant ad − bc is zero.",
+      "answer": {
+        "kind": "numeric",
+        "value": 6,
+        "abs_tol": 0.001
+      },
+      "misconceptions": [
+        {
+          "tag": "sign",
+          "repair": "With this t the two products in the determinant add up instead of cancelling. Put it back in and look at the signs.",
+          "answers": [
+            -6
+          ]
+        },
+        {
+          "tag": "wrong-ratio",
+          "repair": "With this t one column still does not lie along the other. Write ad − bc with t and set it to zero.",
+          "answers": [
+            1.5
+          ]
+        },
+        {
+          "tag": "not-divided",
+          "repair": "This is what the product with t has to match. Divide by the number that multiplies t.",
+          "answers": [
+            12
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "For which number t does the matrix with the columns (3, 6) and (t, 4) flatten the plane into a line?",
+          "hint": "The plane is flat exactly when the determinant ad − bc is zero.",
+          "answer": {
+            "kind": "numeric",
+            "value": 2,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "sign",
+              "repair": "With this t the two products in the determinant add up instead of cancelling. Put it back in and look at the signs.",
+              "answers": [
+                -2
+              ]
+            },
+            {
+              "tag": "wrong-ratio",
+              "repair": "With this t one column still does not lie along the other. Write ad − bc with t and set it to zero.",
+              "answers": [
+                8
+              ]
+            },
+            {
+              "tag": "not-divided",
+              "repair": "This is what the product with t has to match. Divide by the number that multiplies t.",
+              "answers": [
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "For which number t does the matrix with the columns (4, −2) and (t, 3) flatten the plane into a line?",
+          "hint": "The plane is flat exactly when the determinant ad − bc is zero.",
+          "answer": {
+            "kind": "numeric",
+            "value": -6,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "sign",
+              "repair": "With this t the two products in the determinant add up instead of cancelling. Put it back in and look at the signs.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "wrong-ratio",
+              "repair": "With this t one column still does not lie along the other. Write ad − bc with t and set it to zero.",
+              "answers": [
+                -1.5
+              ]
+            },
+            {
+              "tag": "not-divided",
+              "repair": "This is what the product with t has to match. Divide by the number that multiplies t.",
+              "answers": [
+                -12
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same-place",
+      "title": "What is lost",
+      "requires": [
+        "pond"
+      ],
+      "prompt": "The matrix with the columns (1, 2) and (2, 4) flattens the plane. Which other point lands in the same place as (2, 0)?",
+      "hint": "Work out where each point lands: so many first columns and so many second ones.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "far",
+            "text": "(0, 2)"
+          },
+          {
+            "key": "near",
+            "text": "(1, 1)"
+          },
+          {
+            "key": "right",
+            "text": "(0, 1)"
+          },
+          {
+            "key": "opposite",
+            "text": "(−2, 0)"
+          }
+        ],
+        "correct": "right"
+      },
+      "misconceptions": [
+        {
+          "tag": "other-image-far",
+          "repair": "This one does not land where (2, 0) lands. Send both points through the columns and compare the results.",
+          "answers": [
+            "far"
+          ]
+        },
+        {
+          "tag": "other-image-near",
+          "repair": "This one does not land where (2, 0) lands. Send both points through the columns and compare the results.",
+          "answers": [
+            "near"
+          ]
+        },
+        {
+          "tag": "other-image-opposite",
+          "repair": "This one does not land where (2, 0) lands. Send both points through the columns and compare the results.",
+          "answers": [
+            "opposite"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The matrix with the columns (1, 1) and (3, 3) flattens the plane. Which other point lands in the same place as (3, 0)?",
+          "hint": "Work out where each point lands: so many first columns and so many second ones.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "right",
+                "text": "(0, 1)"
+              },
+              {
+                "key": "opposite",
+                "text": "(−3, 0)"
+              },
+              {
+                "key": "far",
+                "text": "(0, 3)"
+              },
+              {
+                "key": "near",
+                "text": "(1, 1)"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "other-image-opposite",
+              "repair": "This one does not land where (3, 0) lands. Send both points through the columns and compare the results.",
+              "answers": [
+                "opposite"
+              ]
+            },
+            {
+              "tag": "other-image-far",
+              "repair": "This one does not land where (3, 0) lands. Send both points through the columns and compare the results.",
+              "answers": [
+                "far"
+              ]
+            },
+            {
+              "tag": "other-image-near",
+              "repair": "This one does not land where (3, 0) lands. Send both points through the columns and compare the results.",
+              "answers": [
+                "near"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The matrix with the columns (2, 1) and (4, 2) flattens the plane. Which other point lands in the same place as (4, 0)?",
+          "hint": "Work out where each point lands: so many first columns and so many second ones.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "near",
+                "text": "(2, 2)"
+              },
+              {
+                "key": "right",
+                "text": "(0, 2)"
+              },
+              {
+                "key": "opposite",
+                "text": "(−4, 0)"
+              },
+              {
+                "key": "far",
+                "text": "(0, 4)"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "other-image-near",
+              "repair": "This one does not land where (4, 0) lands. Send both points through the columns and compare the results.",
+              "answers": [
+                "near"
+              ]
+            },
+            {
+              "tag": "other-image-opposite",
+              "repair": "This one does not land where (4, 0) lands. Send both points through the columns and compare the results.",
+              "answers": [
+                "opposite"
+              ]
+            },
+            {
+              "tag": "other-image-far",
+              "repair": "This one does not land where (4, 0) lands. Send both points through the columns and compare the results.",
+              "answers": [
+                "far"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

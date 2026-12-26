@@ -1,0 +1,150 @@
+{
+  "schema": 2,
+  "id": "atlas.powers-of-two",
+  "rev": 2,
+  "locale": "en",
+  "title": "Powers of two",
+  "goals": ["order-powers", "add-a-bit", "zero-exponent", "count-expr"],
+  "tasks": [
+    {
+      "id": "bits-for-32",
+      "title": "Bits for 32 combinations",
+      "prompt": "Set the number of bits that gives exactly 32 different combinations.",
+      "hint": "Each extra bit doubles the number of combinations.",
+      "scene": {
+        "kind": "powers_of_two",
+        "params": [0],
+        "table": {
+          "caption": "Combinations of n bits",
+          "columns": ["bits", "combinations"],
+          "rows": [[0, 1], [1, 2], [2, 4], [3, 8]]
+        }
+      },
+      "answer": { "kind": "scene", "goal": [5] },
+      "misconceptions": [
+        {
+          "tag": "off-by-one",
+          "repair": "Count the doublings from 1: the first gives 2, the second 4. Go on from there.",
+          "answers": [[4], [6]]
+        }
+      ]
+    },
+    {
+      "id": "byte-values",
+      "requires": ["bits-for-32"],
+      "title": "Values of a byte",
+      "prompt": "How many different values can 8 bits hold?",
+      "hint": "Multiply 2 by itself once for each bit.",
+      "answer": { "kind": "integer", "value": 256 },
+      "misconceptions": [
+        {
+          "tag": "multiply-instead-of-power",
+          "repair": "8 bits do not give 2 × 8: each bit doubles the count, so 2 is multiplied by itself 8 times.",
+          "answers": [16]
+        },
+        {
+          "tag": "largest-value-for-count",
+          "repair": "255 is the largest value; counting 0 as well gives one more value.",
+          "answers": [255]
+        }
+      ]
+    },
+    {
+      "id": "add-a-bit",
+      "requires": ["bits-for-32"],
+      "title": "One more bit",
+      "prompt": "Adding one bit to a code…",
+      "hint": "Every old combination can now end in 0 or in 1.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "doubles", "text": "doubles the number of combinations" },
+          { "key": "plus-one", "text": "adds one combination" },
+          { "key": "plus-two", "text": "adds two combinations" }
+        ],
+        "correct": "doubles"
+      },
+      "misconceptions": [
+        {
+          "tag": "linear-growth",
+          "repair": "Every old combination appears twice, once ending in 0 and once in 1, so the count doubles.",
+          "answers": ["plus-one", "plus-two"]
+        }
+      ]
+    },
+    {
+      "id": "two-to-ten",
+      "requires": ["byte-values"],
+      "title": "Two to the tenth",
+      "prompt": "What is 2^10?",
+      "hint": "Start from 2^8 = 256 and double twice.",
+      "answer": { "kind": "integer", "value": 1024 },
+      "misconceptions": [
+        {
+          "tag": "multiply-instead-of-power",
+          "repair": "2^10 means ten factors of 2 multiplied together, not 2 × 10.",
+          "answers": [20]
+        },
+        {
+          "tag": "decimal-kilo",
+          "repair": "2^10 is close to a thousand but not equal to it: multiply the twos out.",
+          "answers": [1000]
+        }
+      ]
+    },
+    {
+      "id": "order-powers",
+      "requires": ["two-to-ten"],
+      "title": "Order the powers",
+      "prompt": "Put these numbers in order from smallest to largest.",
+      "hint": "Write each one out as a product, then compare.",
+      "answer": {
+        "kind": "sequence",
+        "items": [
+          { "key": "p2e3", "text": "2³" },
+          { "key": "p3e2", "text": "3²" },
+          { "key": "p2e4", "text": "2⁴" },
+          { "key": "p4e3", "text": "4³" }
+        ],
+        "order": ["p2e3", "p3e2", "p2e4", "p4e3"]
+      },
+      "misconceptions": [
+        {
+          "tag": "base-exponent-swap",
+          "repair": "2³ means 2 × 2 × 2 = 8 while 3² means 3 × 3 = 9: the base is multiplied, the exponent counts the factors.",
+          "answers": [["p3e2", "p2e3", "p2e4", "p4e3"]]
+        }
+      ]
+    },
+    {
+      "id": "zero-exponent",
+      "requires": ["bits-for-32"],
+      "title": "Zero bits",
+      "prompt": "True or false: 2⁰ = 0.",
+      "hint": "Removing one bit halves the number of combinations. Halve 2¹.",
+      "answer": { "kind": "boolean", "value": false },
+      "misconceptions": [
+        {
+          "tag": "zero-exponent",
+          "repair": "Going from 2¹ = 2 down one step halves it, so 2⁰ = 1: zero bits still allow one combination, the empty code.",
+          "answers": [true]
+        }
+      ]
+    },
+    {
+      "id": "count-expr",
+      "requires": ["byte-values"],
+      "title": "Combinations of n bits",
+      "prompt": "Write the number of combinations of n bits, as an expression in n.",
+      "hint": "Each bit multiplies the count by 2.",
+      "answer": { "kind": "expression", "expr": "2^n", "vars": { "n": [0, 10] } },
+      "misconceptions": [
+        {
+          "tag": "multiply-instead-of-power",
+          "repair": "The bits multiply the count by 2 again and again; 2 × n only adds 2 per bit.",
+          "answers": ["2*n"]
+        }
+      ]
+    }
+  ]
+}

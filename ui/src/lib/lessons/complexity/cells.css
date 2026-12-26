@@ -1,0 +1,33 @@
+/* One little cell is one name or one step of work. */
+.cx-cell {
+  fill: var(--surface-raised);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.cx-name {
+  fill: var(--link-1);
+  fill-opacity: 0.22;
+  stroke: var(--link-1);
+  stroke-width: 1;
+}
+
+.cx-work {
+  fill: var(--link-2);
+  fill-opacity: 0.62;
+  stroke: var(--link-2);
+  stroke-width: 1;
+}
+
+.cx-other {
+  fill: var(--link-3);
+  stroke: var(--link-3);
+  stroke-width: 1;
+}
+
+.cx-was {
+  fill: none;
+  stroke: var(--link-3);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}

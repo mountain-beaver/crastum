@@ -1,0 +1,69 @@
+[package]
+name = "atlas-desktop"
+description = "Atlas native host (Tauri 2)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+default-run = "atlas-desktop"
+
+[build-dependencies]
+tauri-build = { workspace = true, features = [] }
+
+[dependencies]
+atlas-core.workspace = true
+atlas-store.workspace = true
+atlas-sync.workspace = true
+# The tutor with its network and CLI adapters (stage 05ui).
+atlas-tutor = { workspace = true, features = ["adapters"] }
+tauri = { workspace = true, features = [] }
+# Native open/save dialogs, called from Rust only: the page gets no dialog permission.
+tauri-plugin-dialog = "2.9.0"
+# Opens the https and mailto links of a reply, called from Rust only (links.rs).
+tauri-plugin-opener = "2.7.3"
+# A second start raises the first window instead of opening the same database twice (D-108).
+tauri-plugin-single-instance = "2.5.5"
+# The release check (D-109); same features as in atlas-tutor.
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "http2"] }
+# The ring crypto provider for that request, as in atlas-tutor.
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+serde.workspace = true
+serde_json = "1.0.157"
+# OS keyring for provider keys, only after the learner's separate consent (D-32): keyring
+# picks the platform store (Secret Service on Linux, Keychain, Credential Manager);
+# keyring-core is its API crate (an entry in a given store, and the mock store for tests).
+keyring = "4.2.0"
+keyring-core = "1.1.0"
+# PDF text extraction for the library import (pure Rust; no clock or thread-pool features).
+lopdf = { version = "0.48.0", default-features = false }
+
+# The engine of the window, the same crate Tauri uses: its version and the pace of its frames.
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = "3.1.0"
+webkit2gtk-sys = { version = "3.1.0", features = ["v2_42"] }
+
+[dev-dependencies]
+# tauri::test (mock app) for the fixture host example and the command tests.
+tauri = { workspace = true, features = ["test"] }
+
+[features]
+# Embed ../ui/dist into the binary for plain `cargo build`/`cargo run`.
+# `cargo tauri dev` strips this default feature and loads devUrl instead.
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+# Builds the live model check (tests/converse_live.rs); never
+# enabled by the gate.
+live-checks = []
+
+[[test]]
+name = "converse_live"
+required-features = ["live-checks"]
+
+[lints]
+workspace = true

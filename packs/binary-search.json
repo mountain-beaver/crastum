@@ -1,0 +1,124 @@
+{
+  "schema": 2,
+  "id": "atlas.binary-search",
+  "rev": 2,
+  "locale": "en",
+  "title": "Binary search",
+  "goals": ["halvings-1024", "one-step", "items-left-expr"],
+  "tasks": [
+    {
+      "id": "halve-to-four",
+      "title": "Halve to four items",
+      "prompt": "Start with 64 sorted items. Set the number of halvings that leaves 4 items.",
+      "hint": "Each halving keeps half of what is left.",
+      "scene": {
+        "kind": "halving",
+        "params": [0],
+        "table": {
+          "caption": "Items left after halving 64 items",
+          "columns": ["halvings", "items left"],
+          "rows": [[0, 64], [1, 32], [2, 16], [6, 1]]
+        }
+      },
+      "answer": { "kind": "scene", "goal": [4] },
+      "misconceptions": [
+        {
+          "tag": "off-by-one",
+          "repair": "Count the steps, not the numbers: from 64 to 32 is the first step. Go on from there.",
+          "answers": [[3], [5]]
+        }
+      ]
+    },
+    {
+      "id": "halvings-1024",
+      "requires": ["halve-to-four"],
+      "title": "Halvings for 1024 items",
+      "prompt": "How many times must you halve 1024 sorted items to get down to a single item?",
+      "hint": "Write 1024 as a power of two.",
+      "answer": { "kind": "integer", "value": 10 },
+      "misconceptions": [
+        {
+          "tag": "linear-thinking",
+          "repair": "Each step discards half of what is left, so count halvings, not items removed. Write 1024 as a product of twos and count them.",
+          "answers": [512, 1023]
+        }
+      ]
+    },
+    {
+      "id": "sorted-required",
+      "title": "What binary search needs",
+      "prompt": "True or false: binary search finds an item in an unsorted list.",
+      "hint": "How do you know which half to discard?",
+      "answer": { "kind": "boolean", "value": false },
+      "misconceptions": [
+        {
+          "tag": "sorted-precondition",
+          "repair": "Discarding half the list only works when the order tells you which half cannot contain the target.",
+          "answers": [true]
+        }
+      ]
+    },
+    {
+      "id": "next-half",
+      "requires": ["sorted-required"],
+      "title": "Which half next",
+      "prompt": "You search for 37 in the sorted list 3, 8, 15, 22, 37, 41, 56. The middle item is 22. Where do you look next?",
+      "hint": "Is the target larger or smaller than the middle item?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "left", "text": "In the left half" },
+          { "key": "right", "text": "In the right half" },
+          { "key": "restart", "text": "From the first item again" }
+        ],
+        "correct": "right"
+      },
+      "misconceptions": [
+        {
+          "tag": "direction-of-search",
+          "repair": "The list is sorted in ascending order: a target larger than the middle item lies to its right.",
+          "answers": ["left"]
+        }
+      ]
+    },
+    {
+      "id": "one-step",
+      "requires": ["next-half"],
+      "title": "One step in order",
+      "prompt": "Put the parts of one binary-search step in order.",
+      "hint": "You can only discard a half after you know how the middle item compares with the target.",
+      "answer": {
+        "kind": "sequence",
+        "items": [
+          { "key": "middle", "text": "Pick the middle item" },
+          { "key": "compare", "text": "Compare it with the target" },
+          { "key": "discard", "text": "Discard the half that cannot contain the target" },
+          { "key": "repeat", "text": "Repeat on the remaining half" }
+        ],
+        "order": ["middle", "compare", "discard", "repeat"]
+      },
+      "misconceptions": [
+        {
+          "tag": "discard-before-compare",
+          "repair": "Which half to discard is known only after comparing the middle item with the target.",
+          "answers": [["middle", "discard", "compare", "repeat"]]
+        }
+      ]
+    },
+    {
+      "id": "items-left-expr",
+      "requires": ["halve-to-four"],
+      "title": "Items left after n halvings",
+      "prompt": "Write the number of items left after n halvings of 64 items, as an expression in n.",
+      "hint": "Each halving divides by 2 once more.",
+      "answer": { "kind": "expression", "expr": "64/2^n", "vars": { "n": [0, 6] } },
+      "misconceptions": [
+        {
+          "tag": "linear-thinking",
+          "repair": "Halving divides what is left by 2 each time; it does not subtract the same amount.",
+          "answers": ["64-2*n"]
+        }
+      ]
+    }
+  ]
+}

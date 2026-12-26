@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-plan-propose-placement"
+description = "Enables the plan_propose_placement command without any pre-configured scope."
+commands.allow = ["plan_propose_placement"]
+
+[[permission]]
+identifier = "deny-plan-propose-placement"
+description = "Denies the plan_propose_placement command without any pre-configured scope."
+commands.deny = ["plan_propose_placement"]

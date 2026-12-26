@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# Crastum, the desktop app: builds what changed and opens the window on the unified
+# app shell. Everything stays on this computer; a model is used only after you allow it.
+#
+#   ./crastum            build if needed, then start Crastum
+#   ./crastum --check    build and verify the app bundle without opening a window
+#   ./crastum --rebuild  build everything again, then start
+#
+# The learner's data lives in the app's database ($XDG_DATA_HOME/crastum, or
+# CRASTUM_DATA_DIR). The first start copies the data of the earlier name from $XDG_DATA_HOME/atlas.
+# Runs inside this repository's Nix dev shell (entered automatically when needed).
+set -euo pipefail
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+cd "$ROOT"
+
+if [[ -z "${IN_NIX_SHELL:-}" ]]; then
+  exec nix develop "$ROOT" -c "$ROOT/crastum" "$@"
+fi
+
+mode=run
+for arg in "$@"; do
+  case "$arg" in
+    --check) mode=check ;;
+    --rebuild) mode=rebuild ;;
+    -h | --help)
+      sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+      exit 0
+      ;;
+    *)
+      echo "crastum: unknown argument $arg (try --help)" >&2
+      exit 2
+      ;;
+  esac
+done
+
+DIST="$ROOT/ui/dist-app"
+export CARGO_TARGET_DIR="$ROOT/target/app"
+BIN="$CARGO_TARGET_DIR/release/atlas-desktop"
+STAMP="$CARGO_TARGET_DIR/crastum-inputs.sha256"
+
+# The build is the one of a release: desktop/tauri.conf.json alone says what is embedded and
+# what the CSP allows. An inherited override would make another app.
+unset TAURI_CONFIG
+
+# What the build depends on: sources, manifests and locks (not build output). A file that is
+# deleted but not committed yet is still listed, and must not stop the script.
+inputs() {
+  git -C "$ROOT" ls-files -co --exclude-standard -- crates desktop packs ui/src ui/index.html ui/public \
+    ui/vite.config.ts ui/package.json ui/pnpm-lock.yaml Cargo.toml Cargo.lock crastum |
+    sort | { xargs -d '\n' sha256sum 2>/dev/null || true; } | sha256sum | cut -d' ' -f1
+}
+
+build() {
+  # The gate has just built the interface and compiles against it at this moment.
+  if [[ -z "${CRASTUM_INTERFACE_BUILT:-}" ]]; then
+    echo "crastum: building the interface…"
+    [[ -d ui/node_modules ]] || pnpm --dir ui install --frozen-lockfile >/dev/null
+    pnpm --dir ui run build:app >/dev/null
+  fi
+  echo "crastum: building the app (first time takes a few minutes)…"
+  cargo build --release --locked -p atlas-desktop --quiet
+  inputs >"$STAMP"
+}
+
+verify() {
+  local ok=1
+  grep -lq 'data-testid="shell"' "$DIST"/assets/*.js 2>/dev/null || { echo "crastum: FAIL the bundle has no app shell"; ok=0; }
+  [[ -x "$BIN" ]] || { echo "crastum: FAIL no binary at $BIN"; ok=0; }
+  # The program computes in Rust: no WebAssembly in its interface, no permission for it.
+  if ls "$DIST"/assets/*.wasm >/dev/null 2>&1; then echo "crastum: FAIL the interface contains WebAssembly"; ok=0; fi
+  if ((ok)) && grep -aq 'wasm-unsafe-eval' "$BIN"; then echo "crastum: FAIL the CSP allows WebAssembly"; ok=0; fi
+  ((ok)) && echo "crastum: OK $BIN ($(du -h "$BIN" | cut -f1)), bundle $(du -sh "$DIST" | cut -f1)"
+  ((ok))
+}
+
+if [[ "$mode" == rebuild || ! -x "$BIN" || ! -f "$STAMP" || "$(cat "$STAMP")" != "$(inputs)" ]]; then
+  build
+fi
+
+if [[ "$mode" == check ]]; then
+  verify
+  exit $?
+fi
+
+verify >/dev/null || { verify; exit 1; }
+echo "crastum: starting"
+exec "$BIN"

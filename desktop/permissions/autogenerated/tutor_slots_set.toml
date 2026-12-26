@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tutor-slots-set"
+description = "Enables the tutor_slots_set command without any pre-configured scope."
+commands.allow = ["tutor_slots_set"]
+
+[[permission]]
+identifier = "deny-tutor-slots-set"
+description = "Denies the tutor_slots_set command without any pre-configured scope."
+commands.deny = ["tutor_slots_set"]

@@ -1,0 +1,1036 @@
+{
+ "metrics": {
+  "lesson.commands": {
+   "value": 12,
+   "tolerance": 0.0,
+   "tolerance_abs": 2,
+   "unit": "count",
+   "profile": "local",
+   "better": "lower"
+  },
+  "lesson.nodes": {
+   "value": 953,
+   "tolerance": 0.03,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "local",
+   "better": "lower"
+  },
+  "lesson.open_ms": {
+   "value": 134,
+   "tolerance": 0.2,
+   "tolerance_abs": 40,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "press.paint_p50_ms": {
+   "value": 6,
+   "tolerance": 0.35,
+   "tolerance_abs": 6,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "press.paint_p95_ms": {
+   "value": 10,
+   "tolerance": 0.35,
+   "tolerance_abs": 6,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "request.system.chars": {
+   "value": 5973,
+   "tolerance": 0.01,
+   "tolerance_abs": 0,
+   "unit": "chars",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "request.turn1.chars": {
+   "value": 6132,
+   "tolerance": 0.01,
+   "tolerance_abs": 0,
+   "unit": "chars",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "request.turn10.chars": {
+   "value": 14337,
+   "tolerance": 0.01,
+   "tolerance_abs": 0,
+   "unit": "chars",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "request.turn40.chars": {
+   "value": 14337,
+   "tolerance": 0.01,
+   "tolerance_abs": 0,
+   "unit": "chars",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "scroll.commands": {
+   "value": 0,
+   "tolerance": 0.0,
+   "tolerance_abs": 2,
+   "unit": "count",
+   "profile": "local",
+   "better": "lower"
+  },
+  "scroll.fps": {
+   "value": 61,
+   "tolerance": 0.1,
+   "tolerance_abs": 0,
+   "unit": "fps",
+   "profile": "local",
+   "better": "higher"
+  },
+  "scroll.frame_p95_ms": {
+   "value": 17,
+   "tolerance": 0.15,
+   "tolerance_abs": 3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "settings.commands": {
+   "value": 7,
+   "tolerance": 0.0,
+   "tolerance_abs": 2,
+   "unit": "count",
+   "profile": "local",
+   "better": "lower"
+  },
+  "settings.nodes": {
+   "value": 980,
+   "tolerance": 0.03,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "local",
+   "better": "lower"
+  },
+  "size.app_css.bytes": {
+   "value": 381852,
+   "tolerance": 0.02,
+   "tolerance_abs": 1024,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "size.app_entry_js.bytes": {
+   "value": 586571,
+   "tolerance": 0.02,
+   "tolerance_abs": 1024,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "size.app_js.bytes": {
+   "value": 3781098,
+   "tolerance": 0.02,
+   "tolerance_abs": 1024,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "size.app_total.bytes": {
+   "value": 4586751,
+   "tolerance": 0.02,
+   "tolerance_abs": 1024,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "size.desktop_binary.bytes": {
+   "value": 21757392,
+   "tolerance": 0.02,
+   "tolerance_abs": 0,
+   "unit": "bytes",
+   "profile": "local",
+   "better": "lower"
+  },
+  "size.wasm.bytes": {
+   "value": 3321751,
+   "tolerance": 0.02,
+   "tolerance_abs": 1024,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "size.wasm_gzip.bytes": {
+   "value": 821222,
+   "tolerance": 0.02,
+   "tolerance_abs": 1024,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "size.web_entry_js_gzip.bytes": {
+   "value": 201027,
+   "tolerance": 0.02,
+   "tolerance_abs": 1024,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "slider.commands_per_step": {
+   "value": 0.89,
+   "tolerance": 0.1,
+   "tolerance_abs": 0.1,
+   "unit": "count",
+   "profile": "local",
+   "better": "lower"
+  },
+  "slider.fps": {
+   "value": 60.5,
+   "tolerance": 0.1,
+   "tolerance_abs": 0,
+   "unit": "fps",
+   "profile": "local",
+   "better": "higher"
+  },
+  "slider.frame_p95_ms": {
+   "value": 18,
+   "tolerance": 0.15,
+   "tolerance_abs": 3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "slider.title_writes": {
+   "value": 0,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "local",
+   "better": "lower"
+  },
+  "start.commands": {
+   "value": 20,
+   "tolerance": 0.0,
+   "tolerance_abs": 2,
+   "unit": "count",
+   "profile": "local",
+   "better": "lower"
+  },
+  "start.first_paint_ms": {
+   "value": 572,
+   "tolerance": 0.2,
+   "tolerance_abs": 40,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "start.nodes": {
+   "value": 643,
+   "tolerance": 0.03,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "local",
+   "better": "lower"
+  },
+  "start.page_fcp_ms": {
+   "value": 78,
+   "tolerance": 0.2,
+   "tolerance_abs": 40,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "start.page_ready_ms": {
+   "value": 192,
+   "tolerance": 0.2,
+   "tolerance_abs": 40,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "start.ready_ms": {
+   "value": 681,
+   "tolerance": 0.2,
+   "tolerance_abs": 40,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "start.store_ready_ms": {
+   "value": 179.0,
+   "tolerance": 0.2,
+   "tolerance_abs": 40,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.calibration.alloc_bytes": {
+   "value": 6201775,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.calibration.allocs": {
+   "value": 36469,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.calibration.ms": {
+   "value": 4.29,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.calibration.sql_statements": {
+   "value": 7,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.calibration.sql_steps": {
+   "value": 40490,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.export_json.alloc_bytes": {
+   "value": 52488360,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.export_json.allocs": {
+   "value": 247443,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.export_json.ms": {
+   "value": 44.924,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.export_json.sql_statements": {
+   "value": 1557,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.export_json.sql_steps": {
+   "value": 144492,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.goal_list.alloc_bytes": {
+   "value": 364,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.goal_list.allocs": {
+   "value": 2,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.goal_list.ms": {
+   "value": 0.007,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.goal_list.sql_statements": {
+   "value": 3,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.goal_list.sql_steps": {
+   "value": 15,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.knowledge_map.alloc_bytes": {
+   "value": 279851,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.knowledge_map.allocs": {
+   "value": 1555,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.knowledge_map.ms": {
+   "value": 0.349,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.knowledge_map.sql_statements": {
+   "value": 7,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.knowledge_map.sql_steps": {
+   "value": 11620,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.open.alloc_bytes": {
+   "value": 19591271,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.open.allocs": {
+   "value": 221803,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.open.ms": {
+   "value": 13.864,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.open.sql_statements": {
+   "value": 44,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.open.sql_steps": {
+   "value": 518,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.parse_packs.alloc_bytes": {
+   "value": 16954899,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.parse_packs.allocs": {
+   "value": 192052,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.parse_packs.ms": {
+   "value": 11.368,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.parse_packs.sql_statements": {
+   "value": 0,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.parse_packs.sql_steps": {
+   "value": 0,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.review_queue.alloc_bytes": {
+   "value": 20551513,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.review_queue.allocs": {
+   "value": 184174,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.review_queue.ms": {
+   "value": 5.298,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.review_queue.sql_statements": {
+   "value": 59,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.review_queue.sql_steps": {
+   "value": 50839,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.skill_list.alloc_bytes": {
+   "value": 7295270,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.skill_list.allocs": {
+   "value": 39279,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.skill_list.ms": {
+   "value": 4.997,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.skill_list.sql_statements": {
+   "value": 58,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.skill_list.sql_steps": {
+   "value": 50819,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_memory.alloc_bytes": {
+   "value": 306822,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_memory.allocs": {
+   "value": 415,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_memory.ms": {
+   "value": 0.136,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.thread_memory.sql_statements": {
+   "value": 10,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_memory.sql_steps": {
+   "value": 2740,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_open.alloc_bytes": {
+   "value": 51749,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_open.allocs": {
+   "value": 164,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_open.ms": {
+   "value": 0.048,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.thread_open.sql_statements": {
+   "value": 8,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_open.sql_steps": {
+   "value": 238,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_rows.alloc_bytes": {
+   "value": 755239,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_rows.allocs": {
+   "value": 2113,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_rows.ms": {
+   "value": 0.427,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.thread_rows.sql_statements": {
+   "value": 5,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.thread_rows.sql_steps": {
+   "value": 11284,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.write_draft.alloc_bytes": {
+   "value": 509,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.write_draft.allocs": {
+   "value": 15,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.write_draft.ms": {
+   "value": 0.484,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.write_draft.sql_statements": {
+   "value": 11,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.write_draft.sql_steps": {
+   "value": 259,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.write_preference.alloc_bytes": {
+   "value": 773,
+   "tolerance": 0.05,
+   "tolerance_abs": 20000,
+   "unit": "bytes",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.write_preference.allocs": {
+   "value": 5,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.write_preference.ms": {
+   "value": 0.447,
+   "tolerance": 0.4,
+   "tolerance_abs": 0.3,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "store.write_preference.sql_statements": {
+   "value": 11,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "store.write_preference.sql_steps": {
+   "value": 149,
+   "tolerance": 0.05,
+   "tolerance_abs": 50,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "transition.first_frame_ms": {
+   "value": 32,
+   "tolerance": 0.35,
+   "tolerance_abs": 20,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "transition.frames500": {
+   "value": 30,
+   "tolerance": 0.15,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "local",
+   "better": "higher"
+  },
+  "transition.max_gap_ms": {
+   "value": 22,
+   "tolerance": 0.35,
+   "tolerance_abs": 20,
+   "unit": "ms",
+   "profile": "local",
+   "better": "lower"
+  },
+  "web.idle1s.layouts": {
+   "value": 0,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.idle1s.mutations": {
+   "value": 0,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.lesson_open.layouts": {
+   "value": 18,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.lesson_open.mutations": {
+   "value": 100,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.lesson_open.nodes": {
+   "value": 948,
+   "tolerance": 0.03,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.lesson_open.storage": {
+   "value": 6,
+   "tolerance": 0.0,
+   "tolerance_abs": 2,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.lesson_open.style_recalcs": {
+   "value": 41,
+   "tolerance": 0.15,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.lesson_scroll.layouts": {
+   "value": 0,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.lesson_scroll.mutations": {
+   "value": 0,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.lesson_scroll.style_recalcs": {
+   "value": 0,
+   "tolerance": 0.15,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.settings_open.layouts": {
+   "value": 6,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.settings_open.mutations": {
+   "value": 8,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.settings_open.nodes": {
+   "value": 742,
+   "tolerance": 0.03,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.settings_open.style_recalcs": {
+   "value": 19,
+   "tolerance": 0.15,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.slider30.layout_events": {
+   "value": 30,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.slider30.paints": {
+   "value": 90,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.slider60.layouts": {
+   "value": 60,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.slider60.mutations": {
+   "value": 1863,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.slider60.storage": {
+   "value": 0,
+   "tolerance": 0.0,
+   "tolerance_abs": 2,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.slider60.style_recalcs": {
+   "value": 60,
+   "tolerance": 0.15,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.slider60.title": {
+   "value": 0,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.slider_rest.title": {
+   "value": 1,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.start.layouts": {
+   "value": 8,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.start.mutations": {
+   "value": 87,
+   "tolerance": 0.1,
+   "tolerance_abs": 3,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.start.nodes": {
+   "value": 627,
+   "tolerance": 0.03,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.start.requests": {
+   "value": 31,
+   "tolerance": 0.0,
+   "tolerance_abs": 1,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.start.storage": {
+   "value": 7,
+   "tolerance": 0.0,
+   "tolerance_abs": 2,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  },
+  "web.start.style_recalcs": {
+   "value": 24,
+   "tolerance": 0.15,
+   "tolerance_abs": 5,
+   "unit": "count",
+   "profile": "ci",
+   "better": "lower"
+  }
+ }
+}

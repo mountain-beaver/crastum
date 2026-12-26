@@ -1,0 +1,917 @@
+{
+  "schema": 2,
+  "id": "atlas.gradient-descent",
+  "rev": 1,
+  "locale": "en",
+  "title": "Gradient descent",
+  "goals": [
+    "one-jump",
+    "two-knobs",
+    "stuck",
+    "plateau"
+  ],
+  "tasks": [
+    {
+      "id": "one-step",
+      "title": "One step down",
+      "prompt": "A knob stands at w = 2. The slope of the loss there is −3 and the step size is 0.1. Where does the knob stand after one step of gradient descent?",
+      "hint": "The new place is the old place minus the step size times the slope. Mind the sign of the slope.",
+      "answer": {
+        "kind": "numeric",
+        "value": 2.3,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "uphill",
+          "repair": "This is a step up the slope. The rule subtracts step size times slope, so here the knob goes to the right.",
+          "answers": [
+            1.7
+          ]
+        },
+        {
+          "tag": "whole-slope",
+          "repair": "The whole slope was subtracted. Multiply it by the step size first, only then subtract.",
+          "answers": [
+            5
+          ]
+        },
+        {
+          "tag": "step-only",
+          "repair": "This is the length of the step. The question is where the knob stands, so start from its old place.",
+          "answers": [
+            0.3
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A knob stands at w = 5. The slope of the loss there is 4 and the step size is 0.2. Where does the knob stand after one step of gradient descent?",
+          "hint": "The new place is the old place minus the step size times the slope. Mind the sign of the slope.",
+          "answer": {
+            "kind": "numeric",
+            "value": 4.2,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "uphill",
+              "repair": "This is a step up the slope. The rule subtracts step size times slope, so here the knob goes to the left.",
+              "answers": [
+                5.8
+              ]
+            },
+            {
+              "tag": "whole-slope",
+              "repair": "The whole slope was subtracted. Multiply it by the step size first, only then subtract.",
+              "answers": [
+                1
+              ]
+            },
+            {
+              "tag": "step-only",
+              "repair": "This is the length of the step. The question is where the knob stands, so start from its old place.",
+              "answers": [
+                0.8
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A knob stands at w = −1. The slope of the loss there is −6 and the step size is 0.5. Where does the knob stand after one step of gradient descent?",
+          "hint": "The new place is the old place minus the step size times the slope. Mind the sign of the slope.",
+          "answer": {
+            "kind": "numeric",
+            "value": 2,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "uphill",
+              "repair": "This is a step up the slope. The rule subtracts step size times slope, so here the knob goes to the right.",
+              "answers": [
+                -4
+              ]
+            },
+            {
+              "tag": "whole-slope",
+              "repair": "The whole slope was subtracted. Multiply it by the step size first, only then subtract.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "step-only",
+              "repair": "This is the length of the step. The question is where the knob stands, so start from its old place.",
+              "answers": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A knob stands at w = −2. The slope of the loss there is 5 and the step size is 0.1. Where does the knob stand after one step of gradient descent?",
+          "hint": "The new place is the old place minus the step size times the slope. Mind the sign of the slope.",
+          "answer": {
+            "kind": "numeric",
+            "value": -2.5,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "uphill",
+              "repair": "This is a step up the slope. The rule subtracts step size times slope, so here the knob goes to the left.",
+              "answers": [
+                -1.5
+              ]
+            },
+            {
+              "tag": "whole-slope",
+              "repair": "The whole slope was subtracted. Multiply it by the step size first, only then subtract.",
+              "answers": [
+                -7
+              ]
+            },
+            {
+              "tag": "step-only",
+              "repair": "This is the length of the step. The question is where the knob stands, so start from its old place.",
+              "answers": [
+                0.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step-size",
+      "title": "What the step size does",
+      "requires": [
+        "one-step"
+      ],
+      "prompt": "For this loss curve the slope at any point is 4w, so the bottom is at w = 0. The knob starts at w = 1 and the step size is 0.4. What will it do, step after step?",
+      "hint": "Take one step by hand. Then compare the new place with the old one: which side of zero is it on, and is it closer?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "creep",
+            "text": "Comes closer from one side, never crossing the bottom"
+          },
+          {
+            "key": "bounce",
+            "text": "Jumps over the bottom every time and still comes closer"
+          },
+          {
+            "key": "escape",
+            "text": "Jumps over the bottom every time and gets farther away"
+          },
+          {
+            "key": "land",
+            "text": "Lands on the bottom in one step and stays there"
+          }
+        ],
+        "correct": "bounce"
+      },
+      "misconceptions": [
+        {
+          "tag": "creeps",
+          "repair": "One step gives 1 − 0.4 · 4 = −0.6. The sign changed, so the knob is already on the other side.",
+          "answers": [
+            "creep"
+          ]
+        },
+        {
+          "tag": "escapes",
+          "repair": "It does cross the bottom, but look at the distance: it was 1 and became 0.6. The next one is 0.36.",
+          "answers": [
+            "escape"
+          ]
+        },
+        {
+          "tag": "lands",
+          "repair": "To land at once, step size times slope has to be exactly 1. Here it is 0.4 · 4 = 1.6, too far.",
+          "answers": [
+            "land"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "For this loss curve the slope at any point is 4w, so the bottom is at w = 0. The knob starts at w = 1 and the step size is 0.1. What will it do, step after step?",
+          "hint": "Take one step by hand. Then compare the new place with the old one: which side of zero is it on, and is it closer?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "creep",
+                "text": "Comes closer from one side, never crossing the bottom"
+              },
+              {
+                "key": "bounce",
+                "text": "Jumps over the bottom every time and still comes closer"
+              },
+              {
+                "key": "escape",
+                "text": "Jumps over the bottom every time and gets farther away"
+              },
+              {
+                "key": "land",
+                "text": "Lands on the bottom in one step and stays there"
+              }
+            ],
+            "correct": "creep"
+          },
+          "misconceptions": [
+            {
+              "tag": "bounces",
+              "repair": "One step gives 1 − 0.1 · 4 = 0.6. The sign is the same, so the bottom was not crossed.",
+              "answers": [
+                "bounce"
+              ]
+            },
+            {
+              "tag": "escapes",
+              "repair": "One step gives 1 − 0.1 · 4 = 0.6. That is closer to zero, and on the same side.",
+              "answers": [
+                "escape"
+              ]
+            },
+            {
+              "tag": "lands",
+              "repair": "To land at once, step size times slope has to be exactly 1. Here it is only 0.4.",
+              "answers": [
+                "land"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "For this loss curve the slope at any point is 4w, so the bottom is at w = 0. The knob starts at w = 1 and the step size is 0.6. What will it do, step after step?",
+          "hint": "Take one step by hand. Then compare the new place with the old one: which side of zero is it on, and is it closer?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "creep",
+                "text": "Comes closer from one side, never crossing the bottom"
+              },
+              {
+                "key": "bounce",
+                "text": "Jumps over the bottom every time and still comes closer"
+              },
+              {
+                "key": "escape",
+                "text": "Jumps over the bottom every time and gets farther away"
+              },
+              {
+                "key": "land",
+                "text": "Lands on the bottom in one step and stays there"
+              }
+            ],
+            "correct": "escape"
+          },
+          "misconceptions": [
+            {
+              "tag": "creeps",
+              "repair": "One step gives 1 − 0.6 · 4 = −1.4. The sign changed, so the bottom was crossed.",
+              "answers": [
+                "creep"
+              ]
+            },
+            {
+              "tag": "bounces",
+              "repair": "It does cross the bottom, but the distance was 1 and became 1.4. The next slope is steeper, so the next jump is longer.",
+              "answers": [
+                "bounce"
+              ]
+            },
+            {
+              "tag": "lands",
+              "repair": "To land at once, step size times slope has to be exactly 1. Here it is 0.6 · 4 = 2.4, far too much.",
+              "answers": [
+                "land"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "For this loss curve the slope at any point is 4w, so the bottom is at w = 0. The knob starts at w = 1 and the step size is 0.25. What will it do, step after step?",
+          "hint": "Take one step by hand. Then compare the new place with the old one: which side of zero is it on, and is it closer?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "creep",
+                "text": "Comes closer from one side, never crossing the bottom"
+              },
+              {
+                "key": "bounce",
+                "text": "Jumps over the bottom every time and still comes closer"
+              },
+              {
+                "key": "escape",
+                "text": "Jumps over the bottom every time and gets farther away"
+              },
+              {
+                "key": "land",
+                "text": "Lands on the bottom in one step and stays there"
+              }
+            ],
+            "correct": "land"
+          },
+          "misconceptions": [
+            {
+              "tag": "creeps",
+              "repair": "One step gives 1 − 0.25 · 4 = 0. There is nowhere left to creep.",
+              "answers": [
+                "creep"
+              ]
+            },
+            {
+              "tag": "bounces",
+              "repair": "One step gives 1 − 0.25 · 4 = 0. The knob stops at the bottom and does not cross it.",
+              "answers": [
+                "bounce"
+              ]
+            },
+            {
+              "tag": "escapes",
+              "repair": "One step gives 1 − 0.25 · 4 = 0. At the bottom the slope is 0, so the next step is 0 too.",
+              "answers": [
+                "escape"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-jump",
+      "title": "To the bottom in one step",
+      "requires": [
+        "step-size"
+      ],
+      "prompt": "Another loss curve: its slope at any point is 5w. The knob stands at w = 3. Which step size takes it to the bottom, w = 0, in exactly one step?",
+      "hint": "The step has to cover the whole distance to the bottom. Work out the slope at the point where the knob stands and see what it must be multiplied by.",
+      "answer": {
+        "kind": "numeric",
+        "value": 0.2,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "copied-model",
+          "repair": "0.5 was right for the curve in the model, where the slope is 2w. Here the curve is steeper: the slope at this point is 15.",
+          "answers": [
+            0.5
+          ]
+        },
+        {
+          "tag": "slope-factor",
+          "repair": "The slope here is not 5 but 5 · 3 = 15. The step size times 15 has to equal 3.",
+          "answers": [
+            0.6
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Another loss curve: its slope at any point is 4w. The knob stands at w = 6. Which step size takes it to the bottom, w = 0, in exactly one step?",
+          "hint": "The step has to cover the whole distance to the bottom. Work out the slope at the point where the knob stands and see what it must be multiplied by.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.25,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "copied-model",
+              "repair": "0.5 was right for the curve in the model, where the slope is 2w. Here the curve is steeper: the slope at this point is 24.",
+              "answers": [
+                0.5
+              ]
+            },
+            {
+              "tag": "slope-factor",
+              "repair": "The slope here is not 4 but 4 · 6 = 24. The step size times 24 has to equal 6.",
+              "answers": [
+                1.5
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Another loss curve: its slope at any point is 10w. The knob stands at w = 2. Which step size takes it to the bottom, w = 0, in exactly one step?",
+          "hint": "The step has to cover the whole distance to the bottom. Work out the slope at the point where the knob stands and see what it must be multiplied by.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.1,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "copied-model",
+              "repair": "0.5 was right for the curve in the model, where the slope is 2w. Here the curve is steeper: the slope at this point is 20.",
+              "answers": [
+                0.5
+              ]
+            },
+            {
+              "tag": "slope-factor",
+              "repair": "The slope here is not 10 but 10 · 2 = 20. The step size times 20 has to equal 2.",
+              "answers": [
+                0.2
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Another loss curve: its slope at any point is 8w. The knob stands at w = 2. Which step size takes it to the bottom, w = 0, in exactly one step?",
+          "hint": "The step has to cover the whole distance to the bottom. Work out the slope at the point where the knob stands and see what it must be multiplied by.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.125,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "copied-model",
+              "repair": "0.5 was right for the curve in the model, where the slope is 2w. Here the curve is steeper: the slope at this point is 16.",
+              "answers": [
+                0.5
+              ]
+            },
+            {
+              "tag": "slope-factor",
+              "repair": "The slope here is not 8 but 8 · 2 = 16. The step size times 16 has to equal 2.",
+              "answers": [
+                0.25
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-knobs",
+      "title": "Find the mistake",
+      "requires": [
+        "one-step"
+      ],
+      "prompt": "One step with two knobs. Now a = 4 and b = 1. The slope along a is 2, along b it is −6, the step size is 0.5. Which line of this solution is the first wrong one?\n1. The step for a: 0.5 · 2 = 1\n2. New a: 4 − 1 = 3\n3. The step for b: 0.5 · (−6) = −3\n4. New b: 1 − 3 = −2",
+      "hint": "Check every line against the rule: each knob has its own slope, and the step is subtracted.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "1",
+            "text": "Line 1"
+          },
+          {
+            "key": "2",
+            "text": "Line 2"
+          },
+          {
+            "key": "3",
+            "text": "Line 3"
+          },
+          {
+            "key": "4",
+            "text": "Line 4"
+          }
+        ],
+        "correct": "4"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-1",
+          "repair": "Line 1 is right: step size 0.5 times the slope along a, which is 2.",
+          "answers": [
+            "1"
+          ]
+        },
+        {
+          "tag": "line-2",
+          "repair": "Line 2 is right: the step is subtracted, 4 − 1 = 3.",
+          "answers": [
+            "2"
+          ]
+        },
+        {
+          "tag": "line-3",
+          "repair": "Line 3 is right: the slope along b is negative, so the step is −3 as well. Now see what is done with it.",
+          "answers": [
+            "3"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "One step with two knobs. Now a = 3 and b = 2. The slope along a is 4, along b it is −2, the step size is 0.5. Which line of this solution is the first wrong one?\n1. The step for a: 0.5 · 4 = 2\n2. New a: 3 − 2 = 1\n3. The step for b: 0.5 · 4 = 2\n4. New b: 2 − 2 = 0",
+          "hint": "Check every line against the rule: each knob has its own slope, and the step is subtracted.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "3"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: step size 0.5 times the slope along a, which is 4.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Line 2 is right: the step is subtracted, 3 − 2 = 1.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "Line 4 only repeats an earlier mistake: the step it subtracts was already wrong. Which slope went into it?",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "One step with two knobs. Now a = 6 and b = 5. The slope along a is 2, along b it is 4, the step size is 0.5. Which line of this solution is the first wrong one?\n1. The step for a: 0.5 · 2 = 1\n2. New a: 6 + 1 = 7\n3. The step for b: 0.5 · 4 = 2\n4. New b: 5 − 2 = 3",
+          "hint": "Check every line against the rule: each knob has its own slope, and the step is subtracted.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "2"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: step size 0.5 times the slope along a, which is 2.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 is right: b has its own slope, 4, and 0.5 · 4 = 2.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "Line 4 is right: the step is subtracted, 5 − 2 = 3.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "One step with two knobs. Now a = 5 and b = 3. The slope along a is 6, along b it is 2, the step size is 0.5. Which line of this solution is the first wrong one?\n1. The step for a: 6 − 0.5 = 5.5\n2. New a: 5 − 5.5 = −0.5\n3. The step for b: 0.5 · 2 = 1\n4. New b: 3 − 1 = 2",
+          "hint": "Check every line against the rule: each knob has its own slope, and the step is subtracted.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "1"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-2",
+              "repair": "Line 2 subtracts the step, as it should. The step itself was already wrong before that.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 is right: step size 0.5 times the slope along b, which is 2.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "Line 4 is right: the step is subtracted, 3 − 1 = 2.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stuck",
+      "title": "Why it stopped",
+      "requires": [
+        "one-step"
+      ],
+      "prompt": "The same model was trained twice from different starts. Run A stopped at a loss of 0.9, run B at 0.2. In both the slope is now 0. Why will a thousand more steps not help run A?",
+      "hint": "Look at what a step is made of when the slope is zero.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "small",
+            "text": "The step size was too small to get there"
+          },
+          {
+            "key": "best",
+            "text": "0.9 is the lowest loss this model can have"
+          },
+          {
+            "key": "zero",
+            "text": "Every step is the step size times 0"
+          },
+          {
+            "key": "worn",
+            "text": "The step size gets used up after many steps"
+          }
+        ],
+        "correct": "zero"
+      },
+      "misconceptions": [
+        {
+          "tag": "small",
+          "repair": "A small step size makes the way longer, but the slope would not be 0 yet. Here run A has already arrived, only in another valley.",
+          "answers": [
+            "small"
+          ]
+        },
+        {
+          "tag": "best",
+          "repair": "Run B is the same model, and it reached 0.2. So a lower place exists; run A just does not see it.",
+          "answers": [
+            "best"
+          ]
+        },
+        {
+          "tag": "worn",
+          "repair": "In this rule the step size is a number you choose and it does not wear out. The other factor became zero.",
+          "answers": [
+            "worn"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A run stopped at a loss of 1.4, the slope there is 0. You know that this model can reach 0.3. What can change the result?",
+          "hint": "Ask of each option: does it give the knob a step that is not zero?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "more",
+                "text": "Many more steps from where it stands"
+              },
+              {
+                "key": "restart",
+                "text": "Starting again from another place"
+              },
+              {
+                "key": "tiny",
+                "text": "A smaller step size from where it stands"
+              },
+              {
+                "key": "nothing",
+                "text": "Nothing: a slope of 0 means the lowest loss"
+              }
+            ],
+            "correct": "restart"
+          },
+          "misconceptions": [
+            {
+              "tag": "more",
+              "repair": "Each of those steps is the step size times 0. A thousand zeros are still zero.",
+              "answers": [
+                "more"
+              ]
+            },
+            {
+              "tag": "tiny",
+              "repair": "A smaller step size times a slope of 0 is still 0. The knob does not move.",
+              "answers": [
+                "tiny"
+              ]
+            },
+            {
+              "tag": "nothing",
+              "repair": "A slope of 0 says that the ground is flat here. It says nothing about places farther away.",
+              "answers": [
+                "nothing"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The knob starts exactly on the smooth top of a hill between two valleys. The left valley is deeper. What does gradient descent do?",
+          "hint": "The rule looks only at the slope under the knob. What is it on the very top?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "deep",
+                "text": "Goes left, to the deeper valley"
+              },
+              {
+                "key": "near",
+                "text": "Goes to the nearer valley"
+              },
+              {
+                "key": "random",
+                "text": "Picks a side at random"
+              },
+              {
+                "key": "stays",
+                "text": "Stays on the top"
+              }
+            ],
+            "correct": "stays"
+          },
+          "misconceptions": [
+            {
+              "tag": "deep",
+              "repair": "The rule does not know that a deeper valley exists. It knows the slope here, and here it is 0.",
+              "answers": [
+                "deep"
+              ]
+            },
+            {
+              "tag": "near",
+              "repair": "To choose the nearer valley you would have to see both. The rule knows only the slope here, which is 0.",
+              "answers": [
+                "near"
+              ]
+            },
+            {
+              "tag": "random",
+              "repair": "There is nothing random in the rule: old place minus step size times slope. With a slope of 0 the place stays the same.",
+              "answers": [
+                "random"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plateau",
+      "title": "A long plateau",
+      "requires": [
+        "one-step"
+      ],
+      "prompt": "On a wide plateau the slope is 0.002 everywhere, and the step size is 0.5. The edge of the plateau is 3 away, downhill. How many steps does gradient descent need to reach it?",
+      "hint": "First find how far one step moves the knob. Then see how many such steps fit into the distance.",
+      "answer": {
+        "kind": "integer",
+        "value": 3000
+      },
+      "misconceptions": [
+        {
+          "tag": "slope-forgotten",
+          "repair": "This would be true if every step were 0.5 long. The step is also multiplied by the slope, and that is tiny here.",
+          "answers": [
+            6
+          ]
+        },
+        {
+          "tag": "size-forgotten",
+          "repair": "This would be true if every step were 0.002 long. The slope is still multiplied by the step size: one step is 0.001.",
+          "answers": [
+            1500
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "On a wide plateau the slope is 0.001 everywhere, and the step size is 0.1. The edge of the plateau is 5 away, downhill. How many steps does gradient descent need to reach it?",
+          "hint": "First find how far one step moves the knob. Then see how many such steps fit into the distance.",
+          "answer": {
+            "kind": "integer",
+            "value": 50000
+          },
+          "misconceptions": [
+            {
+              "tag": "slope-forgotten",
+              "repair": "This would be true if every step were 0.1 long. The step is also multiplied by the slope, and that is tiny here.",
+              "answers": [
+                50
+              ]
+            },
+            {
+              "tag": "size-forgotten",
+              "repair": "This would be true if every step were 0.001 long. The slope is still multiplied by the step size: one step is 0.0001.",
+              "answers": [
+                5000
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "On a wide plateau the slope is 0.01 everywhere, and the step size is 0.2. The edge of the plateau is 4 away, downhill. How many steps does gradient descent need to reach it?",
+          "hint": "First find how far one step moves the knob. Then see how many such steps fit into the distance.",
+          "answer": {
+            "kind": "integer",
+            "value": 2000
+          },
+          "misconceptions": [
+            {
+              "tag": "slope-forgotten",
+              "repair": "This would be true if every step were 0.2 long. The step is also multiplied by the slope, and that is tiny here.",
+              "answers": [
+                20
+              ]
+            },
+            {
+              "tag": "size-forgotten",
+              "repair": "This would be true if every step were 0.01 long. The slope is still multiplied by the step size: one step is 0.002.",
+              "answers": [
+                400
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "On a wide plateau the slope is 0.004 everywhere, and the step size is 0.5. The edge of the plateau is 1 away, downhill. How many steps does gradient descent need to reach it?",
+          "hint": "First find how far one step moves the knob. Then see how many such steps fit into the distance.",
+          "answer": {
+            "kind": "integer",
+            "value": 500
+          },
+          "misconceptions": [
+            {
+              "tag": "slope-forgotten",
+              "repair": "This would be true if every step were 0.5 long. The step is also multiplied by the slope, and that is tiny here.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "size-forgotten",
+              "repair": "This would be true if every step were 0.004 long. The slope is still multiplied by the step size: one step is 0.002.",
+              "answers": [
+                250
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

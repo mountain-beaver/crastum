@@ -1,0 +1,25 @@
+{
+ "flows":{
+  "plan":["diagnose","curriculum","audit"],
+  "lesson":["lesson","visual","audit"],
+  "plot":["plot","audit"],
+  "geometry":["solid","audit"],
+  "movement":["motion","audit"],
+  "physics":["simulation","audit"],
+  "dialogue":["question"],"wrong_step":["misconception"],"help":["hint"],"defense":["teachback"],
+  "practice":["exercise","audit"],"before_exam":["exam","audit"],"during_exam":[],"solo":[],
+  "due":["review","exercise","audit"],"capstone":["transfer","audit"],
+  "source":["sources","audit"],"second_language":["language","audit"],"replan":["adapt","audit"]
+ },
+ "payload":{
+ "diagnosis":["evidence","unknown","prerequisites"],"curriculum":["goal","nodes","planned_minutes","reserve_minutes","final_test"],
+ "lesson":["objective","prediction","worked_example","practice","exit_check"],"plan_patch":["base_version","changes","reasons","minutes_delta"],
+ "tutor_turn":["question"],"feedback":["first_mismatch","evidence","next_step"],"hint":["level","text"],"rubric_feedback":["criteria","quotes","follow_up"],
+ "scene_plan":["scene","variable","effect","prediction","alternative"],"scene_2d":["kind","params","axis_units","checkpoints"],
+ "scene_3d":["kind","radius_cm","height_cm","slice_fraction","camera","fallback"],"timeline":["duration_ms","keyframes","pause_points"],
+ "experiment":["model","inputs","units","assumptions","trials"],"exercise_spec":["template","bounds","skill"],
+ "exam_blueprint":["coverage","template_ids","transfer"],"review_set":["skill_ids","template_ids","deferred"],
+ "project_brief":["goal","limits","inputs","acceptance","defense"],"source_map":["fragments","claims","gaps"],
+ "audit_report":["issues","severity","retest"],"translation":["locale","explanation","terms","check"]
+ }
+}

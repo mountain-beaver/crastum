@@ -1,0 +1,1009 @@
+{
+  "schema": 2,
+  "id": "atlas.neuron",
+  "rev": 1,
+  "locale": "en",
+  "title": "A neuron",
+  "goals": [
+    "threshold",
+    "all-times",
+    "collapse",
+    "impossible",
+    "between"
+  ],
+  "tasks": [
+    {
+      "id": "weighted-sum",
+      "title": "Weigh and add",
+      "prompt": "A neuron has weights 3 and −2 and bias 1. Its inputs are x₁ = 4 and x₂ = 5. What is its weighted sum, before the bend?",
+      "hint": "Each input is multiplied by its own weight. Add the products and the bias, keeping every sign.",
+      "answer": {
+        "kind": "numeric",
+        "value": 3,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "no-bias",
+          "repair": "These are only the weighted inputs. The bias is one more term of the sum.",
+          "answers": [
+            2
+          ]
+        },
+        {
+          "tag": "sign-lost",
+          "repair": "A negative weight makes its product negative: that input pulls the sum down.",
+          "answers": [
+            23
+          ]
+        },
+        {
+          "tag": "after-bend",
+          "repair": "This is the answer after the step. The question is the sum that the step receives.",
+          "answers": [
+            1
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A neuron has weights −2 and 4 and bias −3. Its inputs are x₁ = 3 and x₂ = 2. What is its weighted sum, before the bend?",
+          "hint": "Each input is multiplied by its own weight. Add the products and the bias, keeping every sign.",
+          "answer": {
+            "kind": "numeric",
+            "value": -1,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "no-bias",
+              "repair": "These are only the weighted inputs. The bias is one more term of the sum.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "sign-lost",
+              "repair": "A negative weight makes its product negative: that input pulls the sum down.",
+              "answers": [
+                11
+              ]
+            },
+            {
+              "tag": "after-bend",
+              "repair": "This is the answer after the step. The question is the sum that the step receives.",
+              "answers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A neuron has weights 5 and −3 and bias 2. Its inputs are x₁ = 3 and x₂ = 4. What is its weighted sum, before the bend?",
+          "hint": "Each input is multiplied by its own weight. Add the products and the bias, keeping every sign.",
+          "answer": {
+            "kind": "numeric",
+            "value": 5,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "no-bias",
+              "repair": "These are only the weighted inputs. The bias is one more term of the sum.",
+              "answers": [
+                3
+              ]
+            },
+            {
+              "tag": "sign-lost",
+              "repair": "A negative weight makes its product negative: that input pulls the sum down.",
+              "answers": [
+                29
+              ]
+            },
+            {
+              "tag": "after-bend",
+              "repair": "This is the answer after the step. The question is the sum that the step receives.",
+              "answers": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "which-input",
+      "title": "Which side of the line",
+      "requires": [
+        "weighted-sum"
+      ],
+      "prompt": "A neuron has weights w₁ = 1 and w₂ = −2 and bias −3. It answers 1 when the weighted sum is above zero. For which pair of inputs (x₁, x₂) does it answer 1?",
+      "hint": "Work out the whole sum for each pair: both weights in their places, with their signs, and the bias.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "(4, 1)"
+          },
+          {
+            "key": "b",
+            "text": "(3, −1)"
+          },
+          {
+            "key": "c",
+            "text": "(−2, 1)"
+          },
+          {
+            "key": "d",
+            "text": "(1, 2)"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "forgot-bias",
+          "repair": "Here the weighted inputs alone are above zero. The bias lowers the sum, and it has not been added.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "swapped",
+          "repair": "For this pair the sum comes out above zero if the weights trade places. The first weight belongs to x₁.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "sign-lost",
+          "repair": "For this pair the sum comes out above zero if the negative weight is taken as positive.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A neuron has weights w₁ = −1 and w₂ = 2 and bias −2. It answers 1 when the weighted sum is above zero. For which pair of inputs (x₁, x₂) does it answer 1?",
+          "hint": "Work out the whole sum for each pair: both weights in their places, with their signs, and the bias.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "(−1, 2)"
+              },
+              {
+                "key": "b",
+                "text": "(1, 1)"
+              },
+              {
+                "key": "c",
+                "text": "(3, 1)"
+              },
+              {
+                "key": "d",
+                "text": "(2, 1)"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "forgot-bias",
+              "repair": "Here the weighted inputs alone are above zero. The bias lowers the sum, and it has not been added.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "swapped",
+              "repair": "For this pair the sum comes out above zero if the weights trade places. The first weight belongs to x₁.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "sign-lost",
+              "repair": "For this pair the sum comes out above zero if the negative weight is taken as positive.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A neuron has weights w₁ = 2 and w₂ = −1 and bias −4. It answers 1 when the weighted sum is above zero. For which pair of inputs (x₁, x₂) does it answer 1?",
+          "hint": "Work out the whole sum for each pair: both weights in their places, with their signs, and the bias.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "(2, 1)"
+              },
+              {
+                "key": "b",
+                "text": "(1, 4)"
+              },
+              {
+                "key": "c",
+                "text": "(1, 3)"
+              },
+              {
+                "key": "d",
+                "text": "(4, 1)"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "forgot-bias",
+              "repair": "Here the weighted inputs alone are above zero. The bias lowers the sum, and it has not been added.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "swapped",
+              "repair": "For this pair the sum comes out above zero if the weights trade places. The first weight belongs to x₁.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "sign-lost",
+              "repair": "For this pair the sum comes out above zero if the negative weight is taken as positive.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "threshold",
+      "title": "A threshold becomes a bias",
+      "requires": [
+        "weighted-sum"
+      ],
+      "prompt": "A neuron decides whether an exam is passed: x₁ is the mark for the written part, x₂ for the oral one, fractions allowed. The weights are 2 and 1. The neuron must answer 1 exactly when 2·x₁ + x₂ is above 14. It answers 1 when its weighted sum is above zero. What is its bias?",
+      "hint": "Move everything in the condition to one side, so that it compares a sum with zero.",
+      "answer": {
+        "kind": "numeric",
+        "value": -14,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "threshold-as-bias",
+          "repair": "With this bias the sum is above zero long before the condition holds. The bias is added, while the threshold has to be overcome.",
+          "answers": [
+            14
+          ]
+        },
+        {
+          "tag": "divided",
+          "repair": "The bias is added once to the whole sum. It is not shared out by a weight.",
+          "answers": [
+            -7
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A neuron decides whether to water a flower bed: x₁ is the air temperature above normal, x₂ the hours without rain. The weights are 1 and 3. The neuron must answer 1 exactly when x₁ + 3·x₂ is above 12. It answers 1 when its weighted sum is above zero. What is its bias?",
+          "hint": "Move everything in the condition to one side, so that it compares a sum with zero.",
+          "answer": {
+            "kind": "numeric",
+            "value": -12,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "threshold-as-bias",
+              "repair": "With this bias the sum is above zero long before the condition holds. The bias is added, while the threshold has to be overcome.",
+              "answers": [
+                12
+              ]
+            },
+            {
+              "tag": "divided",
+              "repair": "The bias is added once to the whole sum. It is not shared out by a weight.",
+              "answers": [
+                -4
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A neuron sorts apples: x₁ is the colour score of an apple and x₂ its size score. The weights are 4 and 2. The neuron must answer 1 exactly when 4·x₁ + 2·x₂ is above 20. It answers 1 when its weighted sum is above zero. What is its bias?",
+          "hint": "Move everything in the condition to one side, so that it compares a sum with zero.",
+          "answer": {
+            "kind": "numeric",
+            "value": -20,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "threshold-as-bias",
+              "repair": "With this bias the sum is above zero long before the condition holds. The bias is added, while the threshold has to be overcome.",
+              "answers": [
+                20
+              ]
+            },
+            {
+              "tag": "divided",
+              "repair": "The bias is added once to the whole sum. It is not shared out by a weight.",
+              "answers": [
+                -5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "all-times",
+      "title": "All three at once",
+      "requires": [
+        "which-input"
+      ],
+      "prompt": "All three numbers of a neuron, both weights and the bias, are multiplied by 3. What happens to the line where the sum is zero, and to the answers off the line?",
+      "hint": "Write the new weighted sum and take the common factor out of it.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "same",
+            "text": "The line stays, and so does every answer"
+          },
+          {
+            "key": "swap",
+            "text": "The line stays, but answers 1 and 0 trade places"
+          },
+          {
+            "key": "shift",
+            "text": "The line moves away from the centre"
+          },
+          {
+            "key": "turn",
+            "text": "The line turns to a new angle"
+          }
+        ],
+        "correct": "same"
+      },
+      "misconceptions": [
+        {
+          "tag": "says-swap",
+          "repair": "A positive factor keeps the sign of every sum, and the step looks only at the sign.",
+          "answers": [
+            "swap"
+          ]
+        },
+        {
+          "tag": "says-shift",
+          "repair": "The bias did change, but the weights changed by the same factor. Write where the new sum is zero and compare with the old one.",
+          "answers": [
+            "shift"
+          ]
+        },
+        {
+          "tag": "says-turn",
+          "repair": "The direction of the line depends on the ratio of the weights. See what the factor does to that ratio.",
+          "answers": [
+            "turn"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "All three numbers of a neuron, both weights and the bias, are multiplied by −1. What happens to the line where the sum is zero, and to the answers off the line?",
+          "hint": "Write the new weighted sum and take the common factor out of it.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "same",
+                "text": "The line stays, and so does every answer"
+              },
+              {
+                "key": "swap",
+                "text": "The line stays, but answers 1 and 0 trade places"
+              },
+              {
+                "key": "shift",
+                "text": "The line moves away from the centre"
+              },
+              {
+                "key": "turn",
+                "text": "The line turns to a new angle"
+              }
+            ],
+            "correct": "swap"
+          },
+          "misconceptions": [
+            {
+              "tag": "says-same",
+              "repair": "The line does stay. But a negative factor changes the sign of every sum: look what the step does with that.",
+              "answers": [
+                "same"
+              ]
+            },
+            {
+              "tag": "says-shift",
+              "repair": "The bias did change, but the weights changed by the same factor. Write where the new sum is zero and compare with the old one.",
+              "answers": [
+                "shift"
+              ]
+            },
+            {
+              "tag": "says-turn",
+              "repair": "The direction of the line depends on the ratio of the weights. See what the factor does to that ratio.",
+              "answers": [
+                "turn"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "All three numbers of a neuron, both weights and the bias, are multiplied by 10. What happens to the line where the sum is zero, and to the answers off the line?",
+          "hint": "Write the new weighted sum and take the common factor out of it.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "same",
+                "text": "The line stays, and so does every answer"
+              },
+              {
+                "key": "swap",
+                "text": "The line stays, but answers 1 and 0 trade places"
+              },
+              {
+                "key": "shift",
+                "text": "The line moves away from the centre"
+              },
+              {
+                "key": "turn",
+                "text": "The line turns to a new angle"
+              }
+            ],
+            "correct": "same"
+          },
+          "misconceptions": [
+            {
+              "tag": "says-swap",
+              "repair": "A positive factor keeps the sign of every sum, and the step looks only at the sign.",
+              "answers": [
+                "swap"
+              ]
+            },
+            {
+              "tag": "says-shift",
+              "repair": "The bias did change, but the weights changed by the same factor. Write where the new sum is zero and compare with the old one.",
+              "answers": [
+                "shift"
+              ]
+            },
+            {
+              "tag": "says-turn",
+              "repair": "The direction of the line depends on the ratio of the weights. See what the factor does to that ratio.",
+              "answers": [
+                "turn"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "All three numbers of a neuron, both weights and the bias, are multiplied by −2. What happens to the line where the sum is zero, and to the answers off the line?",
+          "hint": "Write the new weighted sum and take the common factor out of it.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "same",
+                "text": "The line stays, and so does every answer"
+              },
+              {
+                "key": "swap",
+                "text": "The line stays, but answers 1 and 0 trade places"
+              },
+              {
+                "key": "shift",
+                "text": "The line moves away from the centre"
+              },
+              {
+                "key": "turn",
+                "text": "The line turns to a new angle"
+              }
+            ],
+            "correct": "swap"
+          },
+          "misconceptions": [
+            {
+              "tag": "says-same",
+              "repair": "The line does stay. But a negative factor changes the sign of every sum: look what the step does with that.",
+              "answers": [
+                "same"
+              ]
+            },
+            {
+              "tag": "says-shift",
+              "repair": "The bias did change, but the weights changed by the same factor. Write where the new sum is zero and compare with the old one.",
+              "answers": [
+                "shift"
+              ]
+            },
+            {
+              "tag": "says-turn",
+              "repair": "The direction of the line depends on the ratio of the weights. See what the factor does to that ratio.",
+              "answers": [
+                "turn"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collapse",
+      "title": "Two layers in one",
+      "requires": [
+        "weighted-sum"
+      ],
+      "prompt": "Two layers without a bend. The first neurons give A = 2x − 1 and B = x + 4. The output neuron gives 3·A − B + 2. Write the output as one neuron: a weight times x plus a bias.",
+      "hint": "Put the expressions in place of A and B, open the brackets and collect like terms.",
+      "answer": {
+        "kind": "expression",
+        "expr": "5x-5",
+        "vars": {
+          "x": [
+            -5,
+            5
+          ]
+        }
+      },
+      "misconceptions": [
+        {
+          "tag": "minus-half",
+          "repair": "The minus stands before the whole of B: its number on its own changes sign too.",
+          "answers": [
+            "5x+3"
+          ]
+        },
+        {
+          "tag": "factor-half",
+          "repair": "A is multiplied as a whole, so its number on its own is multiplied too.",
+          "answers": [
+            "5x-3"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Two layers without a bend. The first neurons give A = x + 2 and B = 3x − 1. The output neuron gives 4·A − B + 1. Write the output as one neuron: a weight times x plus a bias.",
+          "hint": "Put the expressions in place of A and B, open the brackets and collect like terms.",
+          "answer": {
+            "kind": "expression",
+            "expr": "1x+10",
+            "vars": {
+              "x": [
+                -5,
+                5
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "minus-half",
+              "repair": "The minus stands before the whole of B: its number on its own changes sign too.",
+              "answers": [
+                "1x+8"
+              ]
+            },
+            {
+              "tag": "factor-half",
+              "repair": "A is multiplied as a whole, so its number on its own is multiplied too.",
+              "answers": [
+                "1x+4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Two layers without a bend. The first neurons give A = 3x − 2 and B = 2x + 5. The output neuron gives 2·A − B + 3. Write the output as one neuron: a weight times x plus a bias.",
+          "hint": "Put the expressions in place of A and B, open the brackets and collect like terms.",
+          "answer": {
+            "kind": "expression",
+            "expr": "4x-6",
+            "vars": {
+              "x": [
+                -5,
+                5
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "minus-half",
+              "repair": "The minus stands before the whole of B: its number on its own changes sign too.",
+              "answers": [
+                "4x+4"
+              ]
+            },
+            {
+              "tag": "factor-half",
+              "repair": "A is multiplied as a whole, so its number on its own is multiplied too.",
+              "answers": [
+                "4x-4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "impossible",
+      "title": "What one neuron cannot do",
+      "requires": [
+        "which-input"
+      ],
+      "prompt": "Each input is 0 or 1. Which of these rules can no single neuron follow, whatever its weights and bias?",
+      "hint": "Put the four pairs of inputs on a plane and mark where the answer must be 1. Look for one line that fences those off.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "both",
+            "text": "Answer 1 when both inputs are 1"
+          },
+          {
+            "key": "any",
+            "text": "Answer 1 when at least one input is 1"
+          },
+          {
+            "key": "one",
+            "text": "Answer 1 when exactly one input is 1"
+          },
+          {
+            "key": "first",
+            "text": "Answer 1 when x₁ is 1 and x₂ is 0"
+          }
+        ],
+        "correct": "one"
+      },
+      "misconceptions": [
+        {
+          "tag": "can-both",
+          "repair": "One line passes between the corner (1, 1) and the three others. With equal weights, only the bias needs to be found.",
+          "answers": [
+            "both"
+          ]
+        },
+        {
+          "tag": "can-any",
+          "repair": "Here only the corner (0, 0) stands apart, and a line can cut it off.",
+          "answers": [
+            "any"
+          ]
+        },
+        {
+          "tag": "can-first",
+          "repair": "This needs one corner out of four, and a line can always cut off a single corner. A negative weight helps.",
+          "answers": [
+            "first"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The inputs of a neuron are zeros and ones. One rule of the four is beyond any single neuron. Which one?",
+          "hint": "Put the four pairs of inputs on a plane and mark where the answer must be 1. Look for one line that fences those off.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "neither",
+                "text": "Answer 1 when both inputs are 0"
+              },
+              {
+                "key": "equal",
+                "text": "Answer 1 when the two inputs are equal"
+              },
+              {
+                "key": "not-both",
+                "text": "Answer 1 unless both inputs are 1"
+              },
+              {
+                "key": "second",
+                "text": "Answer 1 when x₂ is 1 and x₁ is 0"
+              }
+            ],
+            "correct": "equal"
+          },
+          "misconceptions": [
+            {
+              "tag": "can-neither",
+              "repair": "Only the corner (0, 0) is needed, and a line can cut off a single corner.",
+              "answers": [
+                "neither"
+              ]
+            },
+            {
+              "tag": "can-not-both",
+              "repair": "The corner with answer 0 is alone: one line cuts it off, with negative weights.",
+              "answers": [
+                "not-both"
+              ]
+            },
+            {
+              "tag": "can-second",
+              "repair": "This needs one corner out of four, and a line can always cut off a single corner. A negative weight helps.",
+              "answers": [
+                "second"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A lamp is run by one neuron from two switches, each 0 or 1. Which behaviour of the lamp is impossible?",
+          "hint": "Put the four pairs of inputs on a plane and mark where the answer must be 1. Look for one line that fences those off.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "change",
+                "text": "On when the switches are in different positions"
+              },
+              {
+                "key": "both",
+                "text": "On when both switches give 1"
+              },
+              {
+                "key": "any",
+                "text": "On when at least one switch gives 1"
+              },
+              {
+                "key": "dark",
+                "text": "On when both switches give 0"
+              }
+            ],
+            "correct": "change"
+          },
+          "misconceptions": [
+            {
+              "tag": "can-both",
+              "repair": "One line passes between the corner (1, 1) and the three others. With equal weights, only the bias needs to be found.",
+              "answers": [
+                "both"
+              ]
+            },
+            {
+              "tag": "can-any",
+              "repair": "Here only the corner (0, 0) stands apart, and a line can cut it off.",
+              "answers": [
+                "any"
+              ]
+            },
+            {
+              "tag": "can-dark",
+              "repair": "Only the corner (0, 0) is needed: with negative weights a line cuts it off.",
+              "answers": [
+                "dark"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "between",
+      "title": "Two thresholds",
+      "requires": [
+        "which-input"
+      ],
+      "prompt": "Neuron A answers 1 when the temperature is above 18, and neuron B answers 1 when it is above 24. Otherwise each answers 0. Neuron C takes their answers, works out A − B − 0.5 and answers 1 when this is above zero. At which temperatures does C answer 1?",
+      "hint": "There are only three cases: below both thresholds, between them, above both. Find A and B in each, then C.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "between",
+            "text": "Between 18 and 24"
+          },
+          {
+            "key": "outside",
+            "text": "Below 18 or above 24"
+          },
+          {
+            "key": "low",
+            "text": "Everywhere above 18"
+          },
+          {
+            "key": "high",
+            "text": "Only above 24"
+          }
+        ],
+        "correct": "between"
+      },
+      "misconceptions": [
+        {
+          "tag": "says-outside",
+          "repair": "Check a temperature below both thresholds: A = 0 and B = 0 there. What does C get?",
+          "answers": [
+            "outside"
+          ]
+        },
+        {
+          "tag": "says-low",
+          "repair": "Check two temperatures above the lower threshold: one below the higher threshold and one above it. They give C different pairs.",
+          "answers": [
+            "low"
+          ]
+        },
+        {
+          "tag": "says-high",
+          "repair": "Above both thresholds A = 1 and B = 1. Look also at what happens between the thresholds and below them.",
+          "answers": [
+            "high"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Neuron A answers 1 when the temperature is above 5, and neuron B answers 1 when it is above 12. Otherwise each answers 0. Neuron C takes their answers, works out A + B − 1.5 and answers 1 when this is above zero. At which temperatures does C answer 1?",
+          "hint": "There are only three cases: below both thresholds, between them, above both. Find A and B in each, then C.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "between",
+                "text": "Between 5 and 12"
+              },
+              {
+                "key": "outside",
+                "text": "Below 5 or above 12"
+              },
+              {
+                "key": "low",
+                "text": "Everywhere above 5"
+              },
+              {
+                "key": "high",
+                "text": "Only above 12"
+              }
+            ],
+            "correct": "high"
+          },
+          "misconceptions": [
+            {
+              "tag": "says-between",
+              "repair": "Take a temperature in the middle: there A = 1 and B = 0. Put these two numbers into what C computes and check the sign.",
+              "answers": [
+                "between"
+              ]
+            },
+            {
+              "tag": "says-outside",
+              "repair": "Check a temperature below both thresholds: A = 0 and B = 0 there. What does C get?",
+              "answers": [
+                "outside"
+              ]
+            },
+            {
+              "tag": "says-low",
+              "repair": "Check two temperatures above the lower threshold: one below the higher threshold and one above it. They give C different pairs.",
+              "answers": [
+                "low"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Neuron A answers 1 when the temperature is above 30, and neuron B answers 1 when it is above 40. Otherwise each answers 0. Neuron C takes their answers, works out B − A + 0.5 and answers 1 when this is above zero. At which temperatures does C answer 1?",
+          "hint": "There are only three cases: below both thresholds, between them, above both. Find A and B in each, then C.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "between",
+                "text": "Between 30 and 40"
+              },
+              {
+                "key": "outside",
+                "text": "Below 30 or above 40"
+              },
+              {
+                "key": "low",
+                "text": "Everywhere above 30"
+              },
+              {
+                "key": "high",
+                "text": "Only above 40"
+              }
+            ],
+            "correct": "outside"
+          },
+          "misconceptions": [
+            {
+              "tag": "says-between",
+              "repair": "Take a temperature in the middle: there A = 1 and B = 0. Put these two numbers into what C computes and check the sign.",
+              "answers": [
+                "between"
+              ]
+            },
+            {
+              "tag": "says-low",
+              "repair": "Check two temperatures above the lower threshold: one below the higher threshold and one above it. They give C different pairs.",
+              "answers": [
+                "low"
+              ]
+            },
+            {
+              "tag": "says-high",
+              "repair": "Above both thresholds A = 1 and B = 1. Look also at what happens between the thresholds and below them.",
+              "answers": [
+                "high"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Neuron A answers 1 when the temperature is above 15, and neuron B answers 1 when it is above 27. Otherwise each answers 0. Neuron C takes their answers, works out A + B − 0.5 and answers 1 when this is above zero. At which temperatures does C answer 1?",
+          "hint": "There are only three cases: below both thresholds, between them, above both. Find A and B in each, then C.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "between",
+                "text": "Between 15 and 27"
+              },
+              {
+                "key": "outside",
+                "text": "Below 15 or above 27"
+              },
+              {
+                "key": "low",
+                "text": "Everywhere above 15"
+              },
+              {
+                "key": "high",
+                "text": "Only above 27"
+              }
+            ],
+            "correct": "low"
+          },
+          "misconceptions": [
+            {
+              "tag": "says-between",
+              "repair": "Take a temperature in the middle: there A = 1 and B = 0. Put these two numbers into what C computes and check the sign.",
+              "answers": [
+                "between"
+              ]
+            },
+            {
+              "tag": "says-outside",
+              "repair": "Check a temperature below both thresholds: A = 0 and B = 0 there. What does C get?",
+              "answers": [
+                "outside"
+              ]
+            },
+            {
+              "tag": "says-high",
+              "repair": "Above both thresholds A = 1 and B = 1. Look also at what happens between the thresholds and below them.",
+              "answers": [
+                "high"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

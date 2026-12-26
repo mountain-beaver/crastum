@@ -1,0 +1,900 @@
+{
+  "schema": 2,
+  "id": "atlas.derivative",
+  "rev": 1,
+  "locale": "en",
+  "title": "The derivative as slope",
+  "goals": [
+    "zero-over-zero",
+    "slope-graph",
+    "nearby",
+    "corner"
+  ],
+  "tasks": [
+    {
+      "id": "average",
+      "title": "Speed between two moments",
+      "prompt": "A ball rolls down a ramp: after t seconds it has covered t² metres. What is its average speed between second 1 and second 4?",
+      "hint": "Average speed is the distance covered in between, divided by the time that passed in between.",
+      "answer": {
+        "kind": "numeric",
+        "value": 5,
+        "abs_tol": 0.0001,
+        "unit": "m/s"
+      },
+      "misconceptions": [
+        {
+          "tag": "not-divided",
+          "repair": "These are the metres covered in between. A speed is metres per second, so divide them by the seconds that passed.",
+          "answers": [
+            15
+          ]
+        },
+        {
+          "tag": "from-start",
+          "repair": "This is the average speed from the very start. The question is only about the time from second 1 on.",
+          "answers": [
+            4
+          ]
+        },
+        {
+          "tag": "wrong-time",
+          "repair": "The metres are right, but they took 3 s, not 4 s.",
+          "answers": [
+            3.75
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A ball rolls down a ramp: after t seconds it has covered t² metres. What is its average speed between second 2 and second 5?",
+          "hint": "Average speed is the distance covered in between, divided by the time that passed in between.",
+          "answer": {
+            "kind": "numeric",
+            "value": 7,
+            "abs_tol": 0.0001,
+            "unit": "m/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "not-divided",
+              "repair": "These are the metres covered in between. A speed is metres per second, so divide them by the seconds that passed.",
+              "answers": [
+                21
+              ]
+            },
+            {
+              "tag": "from-start",
+              "repair": "This is the average speed from the very start. The question is only about the time from second 2 on.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "wrong-time",
+              "repair": "The metres are right, but they took 3 s, not 5 s.",
+              "answers": [
+                4.2
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A ball rolls down a ramp: after t seconds it has covered t² metres. What is its average speed between second 3 and second 5?",
+          "hint": "Average speed is the distance covered in between, divided by the time that passed in between.",
+          "answer": {
+            "kind": "numeric",
+            "value": 8,
+            "abs_tol": 0.0001,
+            "unit": "m/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "not-divided",
+              "repair": "These are the metres covered in between. A speed is metres per second, so divide them by the seconds that passed.",
+              "answers": [
+                16
+              ]
+            },
+            {
+              "tag": "from-start",
+              "repair": "This is the average speed from the very start. The question is only about the time from second 3 on.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "wrong-time",
+              "repair": "The metres are right, but they took 2 s, not 5 s.",
+              "answers": [
+                3.2
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A ball rolls down a ramp: after t seconds it has covered t² metres. What is its average speed between second 1 and second 3?",
+          "hint": "Average speed is the distance covered in between, divided by the time that passed in between.",
+          "answer": {
+            "kind": "numeric",
+            "value": 4,
+            "abs_tol": 0.0001,
+            "unit": "m/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "not-divided",
+              "repair": "These are the metres covered in between. A speed is metres per second, so divide them by the seconds that passed.",
+              "answers": [
+                8
+              ]
+            },
+            {
+              "tag": "from-start",
+              "repair": "This is the average speed from the very start. The question is only about the time from second 1 on.",
+              "answers": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simplify",
+      "title": "Cancel the h",
+      "requires": [
+        "average"
+      ],
+      "prompt": "Let f(x) = x². Simplify (f(3 + h) − f(3)) / h, where h is not 0. Write the result with h.",
+      "hint": "Expand the square, subtract, and only then divide every term by h.",
+      "answer": {
+        "kind": "expression",
+        "expr": "6+h",
+        "vars": {
+          "h": [
+            0.1,
+            3
+          ]
+        }
+      },
+      "misconceptions": [
+        {
+          "tag": "h-dropped",
+          "repair": "This is where the slope is heading. While h is not 0, a piece with h is still there: keep it.",
+          "answers": [
+            "6"
+          ]
+        },
+        {
+          "tag": "not-divided",
+          "repair": "This is the numerator. Both of its terms still have to be divided by h.",
+          "answers": [
+            "6h+h^2"
+          ]
+        },
+        {
+          "tag": "square-of-sum",
+          "repair": "The middle term is lost: (3 + h)² is 9 + 6h + h², not 9 + h².",
+          "answers": [
+            "h"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Let f(x) = x². Simplify (f(5 + h) − f(5)) / h, where h is not 0. Write the result with h.",
+          "hint": "Expand the square, subtract, and only then divide every term by h.",
+          "answer": {
+            "kind": "expression",
+            "expr": "10+h",
+            "vars": {
+              "h": [
+                0.1,
+                3
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "h-dropped",
+              "repair": "This is where the slope is heading. While h is not 0, a piece with h is still there: keep it.",
+              "answers": [
+                "10"
+              ]
+            },
+            {
+              "tag": "not-divided",
+              "repair": "This is the numerator. Both of its terms still have to be divided by h.",
+              "answers": [
+                "10h+h^2"
+              ]
+            },
+            {
+              "tag": "square-of-sum",
+              "repair": "The middle term is lost: (5 + h)² is 25 + 10h + h², not 25 + h².",
+              "answers": [
+                "h"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Let f(x) = 2x². Simplify (f(1 + h) − f(1)) / h, where h is not 0. Write the result with h.",
+          "hint": "Expand the square, subtract, and only then divide every term by h.",
+          "answer": {
+            "kind": "expression",
+            "expr": "4+2h",
+            "vars": {
+              "h": [
+                0.1,
+                3
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "h-dropped",
+              "repair": "This is where the slope is heading. While h is not 0, a piece with h is still there: keep it.",
+              "answers": [
+                "4"
+              ]
+            },
+            {
+              "tag": "not-divided",
+              "repair": "This is the numerator. Both of its terms still have to be divided by h.",
+              "answers": [
+                "4h+2h^2"
+              ]
+            },
+            {
+              "tag": "square-of-sum",
+              "repair": "The middle term is lost: 2(1 + h)² is 2 + 4h + 2h², not 2 + 2h².",
+              "answers": [
+                "2h"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Let f(x) = x² + 7. Simplify (f(4 + h) − f(4)) / h, where h is not 0. Write the result with h.",
+          "hint": "Expand the square, subtract, and only then divide every term by h.",
+          "answer": {
+            "kind": "expression",
+            "expr": "8+h",
+            "vars": {
+              "h": [
+                0.1,
+                3
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "h-dropped",
+              "repair": "This is where the slope is heading. While h is not 0, a piece with h is still there: keep it.",
+              "answers": [
+                "8"
+              ]
+            },
+            {
+              "tag": "not-divided",
+              "repair": "This is the numerator. Both of its terms still have to be divided by h.",
+              "answers": [
+                "8h+h^2"
+              ]
+            },
+            {
+              "tag": "square-of-sum",
+              "repair": "The middle term is lost: (4 + h)² is 16 + 8h + h², not 16 + h².",
+              "answers": [
+                "h"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-over-zero",
+      "title": "Find the mistake",
+      "requires": [
+        "simplify"
+      ],
+      "prompt": "A ball has covered t² metres after t seconds. Sam wants its speed at second 3. He puts h = 0 straight into (f(3 + h) − f(3)) / h, gets 0/0 and writes: the speed is 0. What went wrong?",
+      "hint": "0/0 is not a number. What has to happen to h before it may shrink to zero?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "cancel",
+            "text": "0/0 is no answer: first cancel h, then let it shrink"
+          },
+          {
+            "key": "average",
+            "text": "He should have divided 9 metres by 3 seconds"
+          },
+          {
+            "key": "none",
+            "text": "At a single instant there is no speed, so there is nothing to find"
+          },
+          {
+            "key": "one",
+            "text": "He should have taken h = 1, the smallest step"
+          }
+        ],
+        "correct": "cancel"
+      },
+      "misconceptions": [
+        {
+          "tag": "average",
+          "repair": "9/3 = 3 m/s is the average since the start. The ball was slower at first, so at second 3 it goes faster than that.",
+          "answers": [
+            "average"
+          ]
+        },
+        {
+          "tag": "none",
+          "repair": "A speedometer does show a number at every instant. It is the value the average speeds come to as the time between them shrinks.",
+          "answers": [
+            "none"
+          ]
+        },
+        {
+          "tag": "one",
+          "repair": "h is not a whole number of seconds. It can be 0.1 or 0.001, and the smaller it is, the closer you get.",
+          "answers": [
+            "one"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A ball has covered t² metres after t seconds. For second 5 Kim simplified the slope to 10 + h, put h = 1 as the smallest step and wrote: the speed is 11 m/s. What went wrong?",
+          "hint": "Try h = 0.1 and h = 0.01 in 10 + h. Where do the values go?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "divide",
+                "text": "10 + h still had to be divided by h"
+              },
+              {
+                "key": "zero",
+                "text": "h = 0 had to be put in at the very start"
+              },
+              {
+                "key": "limit",
+                "text": "h has no smallest value: 10 + h comes as close to 10 as you like"
+              },
+              {
+                "key": "fine",
+                "text": "Nothing: 11 m/s is right"
+              }
+            ],
+            "correct": "limit"
+          },
+          "misconceptions": [
+            {
+              "tag": "divide",
+              "repair": "The division is already done: 10h + h² divided by h is exactly 10 + h.",
+              "answers": [
+                "divide"
+              ]
+            },
+            {
+              "tag": "zero",
+              "repair": "At the very start h = 0 gives 0/0, which says nothing. That is why h is cancelled first.",
+              "answers": [
+                "zero"
+              ]
+            },
+            {
+              "tag": "fine",
+              "repair": "11 m/s is the average over the whole next second, while the ball keeps speeding up. At second 5 itself it is slower.",
+              "answers": [
+                "fine"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A ball has covered t² metres after t seconds. For its speed at second 5 Lee divides 25 metres by 5 seconds and gets 5 m/s. What went wrong?",
+          "hint": "Did the ball move at the same speed for all five seconds?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "subtract",
+                "text": "He had to subtract: 25 − 5 = 20"
+              },
+              {
+                "key": "average",
+                "text": "5 m/s is the average since the start, and the ball keeps speeding up"
+              },
+              {
+                "key": "none",
+                "text": "At a single instant the speed is 0"
+              },
+              {
+                "key": "fine",
+                "text": "Nothing: speed is distance divided by time"
+              }
+            ],
+            "correct": "average"
+          },
+          "misconceptions": [
+            {
+              "tag": "subtract",
+              "repair": "Metres minus seconds have no meaning. Speed is a distance divided by a time, only a very short time around second 5.",
+              "answers": [
+                "subtract"
+              ]
+            },
+            {
+              "tag": "none",
+              "repair": "In an instant the ball covers 0 metres, but in 0 seconds. That is 0/0, not a speed of 0.",
+              "answers": [
+                "none"
+              ]
+            },
+            {
+              "tag": "fine",
+              "repair": "That works only while the speed stays the same. This ball starts from rest and covers more metres every second.",
+              "answers": [
+                "fine"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slope-graph",
+      "title": "From a graph to its slope",
+      "requires": [
+        "average"
+      ],
+      "prompt": "Water fills a tub: the level rises fast, then more and more slowly, then stays the same. What does the derivative of the level do?",
+      "hint": "Ignore how high the water is. Ask only how fast the level is changing at each moment.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "copy",
+            "text": "Rises, then stays at its highest value"
+          },
+          {
+            "key": "negative",
+            "text": "Starts high, sinks and goes below zero"
+          },
+          {
+            "key": "const",
+            "text": "Stays at one value above zero"
+          },
+          {
+            "key": "fall",
+            "text": "Starts high, sinks to zero and stays at zero"
+          }
+        ],
+        "correct": "fall"
+      },
+      "misconceptions": [
+        {
+          "tag": "copy",
+          "repair": "This is the level itself. The derivative shows how fast it changes, and at the end it does not change at all.",
+          "answers": [
+            "copy"
+          ]
+        },
+        {
+          "tag": "negative",
+          "repair": "Below zero would mean that the water goes down. It only rises more slowly, so the derivative is small but not negative.",
+          "answers": [
+            "negative"
+          ]
+        },
+        {
+          "tag": "const",
+          "repair": "One value would mean that the level always rises at the same speed. Here it slows down.",
+          "answers": [
+            "const"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A ball is thrown straight up and caught again at the same height. What does the derivative of its height do during the flight?",
+          "hint": "Ask where the height grows, where it stands still for a moment and where it shrinks.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "copy",
+                "text": "Starts at zero, is largest at the top, ends at zero"
+              },
+              {
+                "key": "positive",
+                "text": "Stays above zero, because the height is never negative"
+              },
+              {
+                "key": "cross",
+                "text": "Starts above zero, passes zero at the top, ends below zero"
+              },
+              {
+                "key": "vee",
+                "text": "Is large at both ends and never below zero"
+              }
+            ],
+            "correct": "cross"
+          },
+          "misconceptions": [
+            {
+              "tag": "copy",
+              "repair": "This is the height itself. At the top the ball stands still for a moment, so there the derivative is 0.",
+              "answers": [
+                "copy"
+              ]
+            },
+            {
+              "tag": "positive",
+              "repair": "The sign of the derivative is not about the height. It is about the direction: on the way down the height shrinks.",
+              "answers": [
+                "positive"
+              ]
+            },
+            {
+              "tag": "vee",
+              "repair": "That is how fast the ball flies without the direction. On the way down the height shrinks, so the derivative is negative.",
+              "answers": [
+                "vee"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A balloon sinks: quickly at first, then more and more slowly, and then lies on the ground. What does the derivative of its height do?",
+          "hint": "While the height shrinks, which sign does the derivative have? And what is it when nothing changes?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "climb",
+                "text": "Starts below zero, climbs to zero and stays there"
+              },
+              {
+                "key": "copy",
+                "text": "Starts high, sinks and stays at zero"
+              },
+              {
+                "key": "more",
+                "text": "Starts at zero and sinks lower and lower"
+              },
+              {
+                "key": "const",
+                "text": "Stays at one value below zero"
+              }
+            ],
+            "correct": "climb"
+          },
+          "misconceptions": [
+            {
+              "tag": "copy",
+              "repair": "This is the height itself. While the balloon sinks, its height shrinks, so the derivative is below zero.",
+              "answers": [
+                "copy"
+              ]
+            },
+            {
+              "tag": "more",
+              "repair": "That would be a balloon that falls faster and faster. This one slows down, so the derivative comes back to zero.",
+              "answers": [
+                "more"
+              ]
+            },
+            {
+              "tag": "const",
+              "repair": "One value would mean that it sinks at the same speed all the time. Here it slows down.",
+              "answers": [
+                "const"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nearby",
+      "title": "A look ahead",
+      "requires": [
+        "average"
+      ],
+      "prompt": "At 14:00 a phone has 80 % of its charge, and the derivative of the charge is −12 % per hour. How much is left at 14:10, if the rate barely changes?",
+      "hint": "The derivative says how much changes in one unit of time. Work out which part of that unit has passed.",
+      "answer": {
+        "kind": "numeric",
+        "value": 78,
+        "abs_tol": 0.0001,
+        "unit": "%"
+      },
+      "misconceptions": [
+        {
+          "tag": "whole-unit",
+          "repair": "This is the charge after a whole hour. Only 10 minutes have passed, a sixth of it.",
+          "answers": [
+            68
+          ]
+        },
+        {
+          "tag": "wrong-sign",
+          "repair": "The derivative is negative: the charge goes down, not up.",
+          "answers": [
+            82
+          ]
+        },
+        {
+          "tag": "units-mixed",
+          "repair": "12 is the change in an hour, not in a minute. 10 minutes are a sixth of an hour.",
+          "answers": [
+            -40
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A cup of tea is at 70 °C, and the derivative of its temperature is −3 °C per minute. How warm is it after 20 seconds, if the rate barely changes?",
+          "hint": "The derivative says how much changes in one unit of time. Work out which part of that unit has passed.",
+          "answer": {
+            "kind": "numeric",
+            "value": 69,
+            "abs_tol": 0.0001,
+            "unit": "°C"
+          },
+          "misconceptions": [
+            {
+              "tag": "whole-unit",
+              "repair": "This is the temperature after a whole minute. Only 20 seconds have passed, a third of it.",
+              "answers": [
+                67
+              ]
+            },
+            {
+              "tag": "wrong-sign",
+              "repair": "The derivative is negative: the tea cools down.",
+              "answers": [
+                71
+              ]
+            },
+            {
+              "tag": "units-mixed",
+              "repair": "3 is the change in a minute, not in a second. 20 seconds are a third of a minute.",
+              "answers": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A tank holds 200 litres, and the derivative of its volume is 30 litres per hour. How much does it hold after 10 minutes, if the rate barely changes?",
+          "hint": "The derivative says how much changes in one unit of time. Work out which part of that unit has passed.",
+          "answer": {
+            "kind": "numeric",
+            "value": 205,
+            "abs_tol": 0.0001,
+            "unit": "L"
+          },
+          "misconceptions": [
+            {
+              "tag": "whole-unit",
+              "repair": "This is the volume after a whole hour. Only 10 minutes have passed, a sixth of it.",
+              "answers": [
+                230
+              ]
+            },
+            {
+              "tag": "wrong-sign",
+              "repair": "The derivative is positive: the tank is filling.",
+              "answers": [
+                195
+              ]
+            },
+            {
+              "tag": "units-mixed",
+              "repair": "30 is the change in an hour, not in a minute. 10 minutes are a sixth of an hour.",
+              "answers": [
+                500
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A plane is at 9000 metres, and the derivative of its height is −600 metres per minute. How high is it after 15 seconds, if the rate barely changes?",
+          "hint": "The derivative says how much changes in one unit of time. Work out which part of that unit has passed.",
+          "answer": {
+            "kind": "numeric",
+            "value": 8850,
+            "abs_tol": 0.0001,
+            "unit": "m"
+          },
+          "misconceptions": [
+            {
+              "tag": "whole-unit",
+              "repair": "This is the height after a whole minute. Only 15 seconds have passed, a quarter of it.",
+              "answers": [
+                8400
+              ]
+            },
+            {
+              "tag": "wrong-sign",
+              "repair": "The derivative is negative: the plane is descending.",
+              "answers": [
+                9150
+              ]
+            },
+            {
+              "tag": "units-mixed",
+              "repair": "600 is the change in a minute, not in a second. 15 seconds are a quarter of a minute.",
+              "answers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corner",
+      "title": "A sharp corner",
+      "requires": [
+        "average"
+      ],
+      "prompt": "A taxi costs 5 euros for the first 3 km and then 2 euros for every further km. What is the derivative of the price at exactly 3 km?",
+      "hint": "Find the slope just to the left of this point and just to the right of it. Do they agree?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "mean",
+            "text": "It is 1, halfway between 0 and 2"
+          },
+          {
+            "key": "none",
+            "text": "It does not exist: 0 on the left, 2 on the right"
+          },
+          {
+            "key": "right",
+            "text": "It is 2, because the meter has started"
+          },
+          {
+            "key": "left",
+            "text": "It is 0, because the price is still 5 euros"
+          }
+        ],
+        "correct": "none"
+      },
+      "misconceptions": [
+        {
+          "tag": "mean",
+          "repair": "No line with slope 1 runs along this graph on either side. An average of two slopes is not the slope of the curve.",
+          "answers": [
+            "mean"
+          ]
+        },
+        {
+          "tag": "right",
+          "repair": "2 is true just after 3 km. Come from the other side and you get 0, so there is no single number.",
+          "answers": [
+            "right"
+          ]
+        },
+        {
+          "tag": "left",
+          "repair": "0 is true just before 3 km. Come from the other side and you get 2, so there is no single number.",
+          "answers": [
+            "left"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Let f(x) = |x − 4|. What is its derivative at x = 4?",
+          "hint": "Find the slope just to the left of this point and just to the right of it. Do they agree?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "mean",
+                "text": "It is 0, halfway between −1 and 1"
+              },
+              {
+                "key": "right",
+                "text": "It is 1, because the graph goes up from there"
+              },
+              {
+                "key": "left",
+                "text": "It is 0, because this is the lowest point"
+              },
+              {
+                "key": "none",
+                "text": "It does not exist: −1 on the left, 1 on the right"
+              }
+            ],
+            "correct": "none"
+          },
+          "misconceptions": [
+            {
+              "tag": "mean",
+              "repair": "A horizontal line does not merge with the graph here, however close you look. An average of two slopes is not the slope of the curve.",
+              "answers": [
+                "mean"
+              ]
+            },
+            {
+              "tag": "right",
+              "repair": "1 is true to the right of 4. Come from the left and you get −1, so there is no single number.",
+              "answers": [
+                "right"
+              ]
+            },
+            {
+              "tag": "left",
+              "repair": "At the bottom of a smooth curve the slope is 0. Here the bottom is a sharp corner, and it stays sharp at any zoom.",
+              "answers": [
+                "left"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Water runs into a tub at 6 litres per minute. At minute 5 the tap is shut at once. What is the derivative of the volume at exactly minute 5?",
+          "hint": "Find the slope just to the left of this point and just to the right of it. Do they agree?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "mean",
+                "text": "It is 3, halfway between 6 and 0"
+              },
+              {
+                "key": "right",
+                "text": "It is 0, because the tap is already shut"
+              },
+              {
+                "key": "none",
+                "text": "It does not exist: 6 on the left, 0 on the right"
+              },
+              {
+                "key": "left",
+                "text": "It is 6, because the water was still running"
+              }
+            ],
+            "correct": "none"
+          },
+          "misconceptions": [
+            {
+              "tag": "mean",
+              "repair": "At no moment did the water run at 3 litres per minute. An average of two slopes is not the slope of the curve.",
+              "answers": [
+                "mean"
+              ]
+            },
+            {
+              "tag": "right",
+              "repair": "0 is true just after minute 5. Come from the other side and you get 6, so there is no single number.",
+              "answers": [
+                "right"
+              ]
+            },
+            {
+              "tag": "left",
+              "repair": "6 is true just before minute 5. Come from the other side and you get 0, so there is no single number.",
+              "answers": [
+                "left"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

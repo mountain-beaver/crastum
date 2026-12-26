@@ -1,0 +1,1032 @@
+{
+  "schema": 2,
+  "id": "atlas.graphs",
+  "rev": 1,
+  "locale": "en",
+  "title": "Graphs",
+  "goals": [
+    "fix-walk",
+    "never-stops",
+    "quickest-way"
+  ],
+  "tasks": [
+    {
+      "id": "count-cables",
+      "title": "Two ends of every link",
+      "prompt": "A room has 10 computers. Each one is joined by a cable to exactly 3 of the others. How many cables are there?",
+      "hint": "Add up the lines at all points and remember that each line has two ends.",
+      "answer": {
+        "kind": "integer",
+        "value": 15
+      },
+      "misconceptions": [
+        {
+          "tag": "both-ends",
+          "repair": "This counts every link from both of its ends, so each one is counted twice.",
+          "answers": [
+            30
+          ]
+        },
+        {
+          "tag": "all-pairs",
+          "repair": "This is the number of links if everyone were joined to everyone. Here each has only the stated number.",
+          "answers": [
+            45
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A chess club has 12 players. Each of them played exactly 5 of the others, once each. How many games were played?",
+          "hint": "Add up the lines at all points and remember that each line has two ends.",
+          "answer": {
+            "kind": "integer",
+            "value": 30
+          },
+          "misconceptions": [
+            {
+              "tag": "both-ends",
+              "repair": "This counts every link from both of its ends, so each one is counted twice.",
+              "answers": [
+                60
+              ]
+            },
+            {
+              "tag": "all-pairs",
+              "repair": "This is the number of links if everyone were joined to everyone. Here each has only the stated number.",
+              "answers": [
+                66
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A network has 8 servers. Each server has a direct line to exactly 3 others. How many lines does the network have?",
+          "hint": "Add up the lines at all points and remember that each line has two ends.",
+          "answer": {
+            "kind": "integer",
+            "value": 12
+          },
+          "misconceptions": [
+            {
+              "tag": "both-ends",
+              "repair": "This counts every link from both of its ends, so each one is counted twice.",
+              "answers": [
+                24
+              ]
+            },
+            {
+              "tag": "all-pairs",
+              "repair": "This is the number of links if everyone were joined to everyone. Here each has only the stated number.",
+              "answers": [
+                28
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "At a meeting of 15 people each one shook hands with exactly 4 others. How many handshakes were there?",
+          "hint": "Add up the lines at all points and remember that each line has two ends.",
+          "answer": {
+            "kind": "integer",
+            "value": 30
+          },
+          "misconceptions": [
+            {
+              "tag": "both-ends",
+              "repair": "This counts every link from both of its ends, so each one is counted twice.",
+              "answers": [
+                60
+              ]
+            },
+            {
+              "tag": "all-pairs",
+              "repair": "This is the number of links if everyone were joined to everyone. Here each has only the stated number.",
+              "answers": [
+                105
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "walk-possible",
+      "title": "Every path once",
+      "requires": [
+        "count-cables"
+      ],
+      "prompt": "A park has 5 junctions joined by paths, all in one piece. The numbers of paths at the junctions are 3, 2, 4, 3, 2. Can you walk along every path exactly once?",
+      "hint": "Count the points with an odd degree: a walk over every link once exists with two of them or with none.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "Yes, from any junction and back to it"
+          },
+          {
+            "key": "b",
+            "text": "Yes, from one odd junction to the other"
+          },
+          {
+            "key": "c",
+            "text": "No, there are too many odd junctions"
+          },
+          {
+            "key": "d",
+            "text": "Yes, but only from an even junction"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "loop",
+          "repair": "To come back to the start, every junction has to be left as often as it is entered. Check the degrees.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "never",
+          "repair": "Odd junctions do not all forbid the walk: its start and its finish can each take one.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "even",
+          "repair": "A walk begun at an even junction would have to end there, and the odd ones could not be used up.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A snow plough serves a village with 5 junctions, all joined by streets. The numbers of streets at the junctions are 2, 4, 2, 4, 2. Can it drive along every street exactly once?",
+          "hint": "Count the points with an odd degree: a walk over every link once exists with two of them or with none.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Yes, from one odd junction to the other"
+              },
+              {
+                "key": "b",
+                "text": "No, there are too many odd junctions"
+              },
+              {
+                "key": "c",
+                "text": "Yes, from any junction and back to it"
+              },
+              {
+                "key": "d",
+                "text": "Yes, but only from a junction with 4 streets"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "ends",
+              "repair": "There is no odd junction here to start from. See what an even degree does to a walk that passes by.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "never",
+              "repair": "Look at the degrees one by one and see which of them are odd.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "even",
+              "repair": "A junction with 2 streets is also left as often as it is entered. Think whether anything sets the others apart as a start.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A museum has 5 halls, and all are connected by corridors. The numbers of corridors at the halls are 3, 3, 3, 3, 2. Can a guard walk along every corridor exactly once?",
+          "hint": "Count the points with an odd degree: a walk over every link once exists with two of them or with none.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Yes, from one odd hall to another"
+              },
+              {
+                "key": "b",
+                "text": "Yes, from any hall and back to it"
+              },
+              {
+                "key": "c",
+                "text": "Yes, but only from the even hall"
+              },
+              {
+                "key": "d",
+                "text": "No, there are too many odd halls"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "ends",
+              "repair": "A walk has only two ends. Count the odd halls again and see whether they all fit.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "loop",
+              "repair": "To come back to the start, every hall has to be left as often as it is entered. Check the degrees.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "even",
+              "repair": "The start does not change how many halls are odd. Count them first.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A courier has 5 squares to serve, all joined by streets. The numbers of streets at the squares are 1, 4, 2, 2, 1. Can the courier ride every street exactly once?",
+          "hint": "Count the points with an odd degree: a walk over every link once exists with two of them or with none.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Yes, from one odd square to the other"
+              },
+              {
+                "key": "b",
+                "text": "No, there are too many odd squares"
+              },
+              {
+                "key": "c",
+                "text": "Yes, but only from an even square"
+              },
+              {
+                "key": "d",
+                "text": "Yes, from any square and back to it"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "loop",
+              "repair": "To come back to the start, every square has to be left as often as it is entered. Check the degrees.",
+              "answers": [
+                "d"
+              ]
+            },
+            {
+              "tag": "never",
+              "repair": "Odd squares do not all forbid the trip: its start and its finish can each take one.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "even",
+              "repair": "A trip begun at an even square would have to end there, and the odd ones could not be used up.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fix-walk",
+      "title": "What to build",
+      "requires": [
+        "walk-possible"
+      ],
+      "prompt": "A connected system of paths has 8 junctions of odd degree. New paths, each joining two junctions, may be built. What is the fewest to build so that one can walk every path exactly once, ending anywhere?",
+      "hint": "One new link changes two degrees at once. Decide how many odd points the walk is allowed to keep.",
+      "answer": {
+        "kind": "integer",
+        "value": 3
+      },
+      "misconceptions": [
+        {
+          "tag": "all-even",
+          "repair": "This makes every point even. A walk that may end elsewhere can keep some odd ones.",
+          "answers": [
+            4
+          ]
+        },
+        {
+          "tag": "one-each",
+          "repair": "One new link puts right two odd points at once, not one.",
+          "answers": [
+            6
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A connected network of corridors has 12 corners of odd degree. New corridors may be added, each between two corners. What is the fewest to add so that a robot can drive every corridor exactly once, finishing anywhere?",
+          "hint": "One new link changes two degrees at once. Decide how many odd points the walk is allowed to keep.",
+          "answer": {
+            "kind": "integer",
+            "value": 5
+          },
+          "misconceptions": [
+            {
+              "tag": "all-even",
+              "repair": "This makes every point even. A walk that may end elsewhere can keep some odd ones.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "one-each",
+              "repair": "One new link puts right two odd points at once, not one.",
+              "answers": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A connected set of streets has 10 crossings of odd degree. New streets may be laid, each between two crossings. What is the fewest to lay so that a round trip drives every street exactly once and ends where it began?",
+          "hint": "One new link changes two degrees at once. Decide how many odd points the walk is allowed to keep.",
+          "answer": {
+            "kind": "integer",
+            "value": 5
+          },
+          "misconceptions": [
+            {
+              "tag": "kept-two",
+              "repair": "This leaves two odd points. A walk that ends where it began cannot have any.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "one-each",
+              "repair": "One new link puts right two odd points at once, not one.",
+              "answers": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A connected system of tracks has 14 switches of odd degree. New tracks may be built, each between two switches. What is the fewest to build so that a test car can run over every track exactly once, stopping anywhere?",
+          "hint": "One new link changes two degrees at once. Decide how many odd points the walk is allowed to keep.",
+          "answer": {
+            "kind": "integer",
+            "value": 6
+          },
+          "misconceptions": [
+            {
+              "tag": "all-even",
+              "repair": "This makes every point even. A walk that may end elsewhere can keep some odd ones.",
+              "answers": [
+                7
+              ]
+            },
+            {
+              "tag": "one-each",
+              "repair": "One new link puts right two odd points at once, not one.",
+              "answers": [
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fewest-steps",
+      "title": "The fewest changes",
+      "requires": [
+        "count-cables"
+      ],
+      "prompt": "These pairs of cities have a direct flight both ways: AB, BC, CD, DE, EF, FG, BE. What is the fewest flights from A to G?",
+      "hint": "Go out in rings: all points one link from the start, then all new points one link further, and so on.",
+      "answer": {
+        "kind": "integer",
+        "value": 4
+      },
+      "misconceptions": [
+        {
+          "tag": "points",
+          "repair": "This counts the places on the way, the start among them. A step is a link from one place to the next.",
+          "answers": [
+            5
+          ]
+        },
+        {
+          "tag": "longer",
+          "repair": "There is a way of this length, but a shorter one exists. Go ring by ring so that none is missed.",
+          "answers": [
+            6
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "These pairs of people know each other: AC, AD, BC, BE, DF, EI, FG, GI, GH. A letter passes only between acquaintances. What is the fewest hand-overs from A to H?",
+          "hint": "Go out in rings: all points one link from the start, then all new points one link further, and so on.",
+          "answer": {
+            "kind": "integer",
+            "value": 4
+          },
+          "misconceptions": [
+            {
+              "tag": "points",
+              "repair": "This counts the places on the way, the start among them. A step is a link from one place to the next.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "longer",
+              "repair": "There is a way of this length, but a shorter one exists. Go ring by ring so that none is missed.",
+              "answers": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "These pairs of rooms are joined by a door: AB, BC, CD, DE, EF, AG, GE. What is the fewest doors to pass to get from room A to room F?",
+          "hint": "Go out in rings: all points one link from the start, then all new points one link further, and so on.",
+          "answer": {
+            "kind": "integer",
+            "value": 3
+          },
+          "misconceptions": [
+            {
+              "tag": "points",
+              "repair": "This counts the places on the way, the start among them. A step is a link from one place to the next.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "longer",
+              "repair": "There is a way of this length, but a shorter one exists. Go ring by ring so that none is missed.",
+              "answers": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "These pairs of web pages link to each other: AB, BC, CD, DE, EF, AG, GH, HF. What is the fewest clicks from page A to page F?",
+          "hint": "Go out in rings: all points one link from the start, then all new points one link further, and so on.",
+          "answer": {
+            "kind": "integer",
+            "value": 3
+          },
+          "misconceptions": [
+            {
+              "tag": "points",
+              "repair": "This counts the places on the way, the start among them. A step is a link from one place to the next.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "longer",
+              "repair": "There is a way of this length, but a shorter one exists. Go ring by ring so that none is missed.",
+              "answers": [
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visit-order",
+      "title": "Who is next",
+      "requires": [
+        "fewest-steps"
+      ],
+      "prompt": "Links: AC, AD, BD, CF, DE. A search starts at A and keeps the waiting points in a stack. New neighbours go in by the alphabet, and no point goes in twice. In which order are the points taken?",
+      "hint": "A queue gives the point that has waited longest, a stack the point put in last. Write the list down after every step.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "A C D F B E"
+          },
+          {
+            "key": "b",
+            "text": "A B C D E F"
+          },
+          {
+            "key": "c",
+            "text": "A D E B C F"
+          },
+          {
+            "key": "d",
+            "text": "A D C B E F"
+          }
+        ],
+        "correct": "c"
+      },
+      "misconceptions": [
+        {
+          "tag": "other-list",
+          "repair": "This is the order the other kind of list would give. Check which end this one takes from.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "alphabet",
+          "repair": "This is the alphabet. The order depends on who is linked with whom and when each got into the list.",
+          "answers": [
+            "b"
+          ]
+        },
+        {
+          "tag": "stops-short",
+          "repair": "Here the list was used one way at first and another way later. Keep to one rule at every step.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Links: AC, AD, CB, DE, CF. A search starts at A and keeps the waiting points in a queue. New neighbours go in by the alphabet, and no point goes in twice. In which order are the points taken?",
+          "hint": "A queue gives the point that has waited longest, a stack the point put in last. Write the list down after every step.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "A C D B F E"
+              },
+              {
+                "key": "b",
+                "text": "A D E C F B"
+              },
+              {
+                "key": "c",
+                "text": "A B C D E F"
+              },
+              {
+                "key": "d",
+                "text": "A C F B D E"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "other-list",
+              "repair": "This is the order the other kind of list would give. Check which end this one takes from.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "alphabet",
+              "repair": "This is the alphabet. The order depends on who is linked with whom and when each got into the list.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "stops-short",
+              "repair": "Here the list was used one way at first and another way later. Keep to one rule at every step.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Links: AB, AD, DC, DF, BE. A search starts at A and keeps the waiting points in a stack. New neighbours go in by the alphabet, and no point goes in twice. In which order are the points taken?",
+          "hint": "A queue gives the point that has waited longest, a stack the point put in last. Write the list down after every step.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "A B D E C F"
+              },
+              {
+                "key": "b",
+                "text": "A B C D E F"
+              },
+              {
+                "key": "c",
+                "text": "A D B C F E"
+              },
+              {
+                "key": "d",
+                "text": "A D F C B E"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "other-list",
+              "repair": "This is the order the other kind of list would give. Check which end this one takes from.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "alphabet",
+              "repair": "This is the alphabet. The order depends on who is linked with whom and when each got into the list.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "stops-short",
+              "repair": "Here the list was used one way at first and another way later. Keep to one rule at every step.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Links: AB, AE, BD, EC, DF. A search starts at A and keeps the waiting points in a queue. New neighbours go in by the alphabet, and no point goes in twice. In which order are the points taken?",
+          "hint": "A queue gives the point that has waited longest, a stack the point put in last. Write the list down after every step.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "A E C B D F"
+              },
+              {
+                "key": "b",
+                "text": "A B E D C F"
+              },
+              {
+                "key": "c",
+                "text": "A B C D E F"
+              },
+              {
+                "key": "d",
+                "text": "A B D F E C"
+              }
+            ],
+            "correct": "b"
+          },
+          "misconceptions": [
+            {
+              "tag": "other-list",
+              "repair": "This is the order the other kind of list would give. Check which end this one takes from.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "alphabet",
+              "repair": "This is the alphabet. The order depends on who is linked with whom and when each got into the list.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "stops-short",
+              "repair": "Here the list was used one way at first and another way later. Keep to one rule at every step.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "never-stops",
+      "title": "A walk without an end",
+      "requires": [
+        "visit-order"
+      ],
+      "prompt": "A program takes a page from its list and adds to the list every page it links to. On a site of only 40 pages it runs on and on. Why?",
+      "hint": "Play the program by hand on two places that link to each other: it has taken the first, then the second. What goes into the list now?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "It takes the newest entry of the list first"
+          },
+          {
+            "key": "b",
+            "text": "It adds pages again that it has already handled"
+          },
+          {
+            "key": "c",
+            "text": "Some of them link to very many others"
+          },
+          {
+            "key": "d",
+            "text": "There are too many of them for one list"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "order",
+          "repair": "Changing which end of the list is taken changes the order, not whether the work comes to an end.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "many",
+          "repair": "Many links make the list long, but their number is still limited. Ask what can be added again and again.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "big",
+          "repair": "The number of places is small and fixed. Something makes the program handle the same ones repeatedly.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A program takes a folder from its list and adds all folders it points to, shortcuts included. A disk with 200 folders is never finished. Why?",
+          "hint": "Play the program by hand on two places that link to each other: it has taken the first, then the second. What goes into the list now?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "It takes the newest entry of the list first"
+              },
+              {
+                "key": "b",
+                "text": "Some of them link to very many others"
+              },
+              {
+                "key": "c",
+                "text": "There are too many of them for one list"
+              },
+              {
+                "key": "d",
+                "text": "It adds folders again that it has already opened"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "order",
+              "repair": "Changing which end of the list is taken changes the order, not whether the work comes to an end.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "many",
+              "repair": "Many links make the list long, but their number is still limited. Ask what can be added again and again.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "big",
+              "repair": "The number of places is small and fixed. Something makes the program handle the same ones repeatedly.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A program takes a station from its list and adds all neighbouring stations. It never finishes a metro of 90 stations. Why?",
+          "hint": "Play the program by hand on two places that link to each other: it has taken the first, then the second. What goes into the list now?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "It adds stations again that it has already passed"
+              },
+              {
+                "key": "b",
+                "text": "It takes the newest entry of the list first"
+              },
+              {
+                "key": "c",
+                "text": "Some of them link to very many others"
+              },
+              {
+                "key": "d",
+                "text": "There are too many of them for one list"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "order",
+              "repair": "Changing which end of the list is taken changes the order, not whether the work comes to an end.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "many",
+              "repair": "Many links make the list long, but their number is still limited. Ask what can be added again and again.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "big",
+              "repair": "The number of places is small and fixed. Something makes the program handle the same ones repeatedly.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A program takes a person from its list and adds all their friends. In a club of 60 members it never stops. Why?",
+          "hint": "Play the program by hand on two places that link to each other: it has taken the first, then the second. What goes into the list now?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "It takes the newest entry of the list first"
+              },
+              {
+                "key": "b",
+                "text": "Some of them link to very many others"
+              },
+              {
+                "key": "c",
+                "text": "It adds people again that it has already asked"
+              },
+              {
+                "key": "d",
+                "text": "There are too many of them for one list"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "order",
+              "repair": "Changing which end of the list is taken changes the order, not whether the work comes to an end.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "many",
+              "repair": "Many links make the list long, but their number is still limited. Ask what can be added again and again.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "big",
+              "repair": "The number of places is small and fixed. Something makes the program handle the same ones repeatedly.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quickest-way",
+      "title": "The quickest way",
+      "requires": [
+        "fewest-steps"
+      ],
+      "prompt": "Roads between places, with minutes: AB 6, BD 7, AC 2, CE 3, ED 4. What is the fewest minutes from A to D?",
+      "hint": "Add up the minutes along every way and compare the sums, not the numbers of roads.",
+      "answer": {
+        "kind": "integer",
+        "value": 9
+      },
+      "misconceptions": [
+        {
+          "tag": "fewest-roads",
+          "repair": "This way has the fewest roads, but they are slow ones. Compare its sum with the other ways.",
+          "answers": [
+            13
+          ]
+        },
+        {
+          "tag": "one-road",
+          "repair": "This is the time of a single road. The whole way from start to finish is asked for.",
+          "answers": [
+            2
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Ski lifts and trails between stops, with minutes: AB 5, BE 8, AC 1, CD 4, DE 2. What is the fewest minutes from A to E?",
+          "hint": "Add up the minutes along every way and compare the sums, not the numbers of roads.",
+          "answer": {
+            "kind": "integer",
+            "value": 7
+          },
+          "misconceptions": [
+            {
+              "tag": "fewest-roads",
+              "repair": "This way has the fewest roads, but they are slow ones. Compare its sum with the other ways.",
+              "answers": [
+                13
+              ]
+            },
+            {
+              "tag": "one-road",
+              "repair": "This is the time of a single road. The whole way from start to finish is asked for.",
+              "answers": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Ferries between islands, with minutes: AB 9, BF 6, AC 4, CD 2, DE 3, EF 1. What is the fewest minutes from A to F?",
+          "hint": "Add up the minutes along every way and compare the sums, not the numbers of roads.",
+          "answer": {
+            "kind": "integer",
+            "value": 10
+          },
+          "misconceptions": [
+            {
+              "tag": "fewest-roads",
+              "repair": "This way has the fewest roads, but they are slow ones. Compare its sum with the other ways.",
+              "answers": [
+                15
+              ]
+            },
+            {
+              "tag": "one-road",
+              "repair": "This is the time of a single road. The whole way from start to finish is asked for.",
+              "answers": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Links between routers, with milliseconds for each: AB 3, BD 12, AC 6, CE 2, ED 1. What is the fewest milliseconds from A to D?",
+          "hint": "Add up the minutes along every way and compare the sums, not the numbers of roads.",
+          "answer": {
+            "kind": "integer",
+            "value": 9
+          },
+          "misconceptions": [
+            {
+              "tag": "fewest-roads",
+              "repair": "This way has the fewest roads, but they are slow ones. Compare its sum with the other ways.",
+              "answers": [
+                15
+              ]
+            },
+            {
+              "tag": "one-road",
+              "repair": "This is the time of a single road. The whole way from start to finish is asked for.",
+              "answers": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

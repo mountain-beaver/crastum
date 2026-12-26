@@ -1,0 +1,121 @@
+{
+  "schema": 2,
+  "id": "atlas.slope",
+  "rev": 2,
+  "locale": "en",
+  "title": "Slope of a line",
+  "goals": ["write-line", "fastest-rise", "horizontal"],
+  "tasks": [
+    {
+      "id": "rise-over-run",
+      "title": "Slope from two points",
+      "prompt": "A line passes through (1, 2) and (3, 6). What is its slope?",
+      "hint": "Slope is how much y changes for each unit that x changes.",
+      "answer": { "kind": "numeric", "value": 2 },
+      "misconceptions": [
+        {
+          "tag": "run-over-rise",
+          "repair": "Slope is rise over run: the change in y divided by the change in x.",
+          "answers": [0.5]
+        }
+      ],
+      "variants": [
+        {"prompt": "A line passes through (1, 3) and (3, 11). What is its slope?", "hint": "Slope is how much y changes for each unit that x changes.", "answer": {"kind": "numeric", "value": 4}, "misconceptions": [{"tag": "run-over-rise", "repair": "Slope is rise over run: the change in y divided by the change in x.", "answers": [0.25]}]},
+        {"prompt": "A line passes through (2, 4) and (5, 19). What is its slope?", "hint": "Slope is how much y changes for each unit that x changes.", "answer": {"kind": "numeric", "value": 5}, "misconceptions": [{"tag": "run-over-rise", "repair": "Slope is rise over run: the change in y divided by the change in x.", "answers": [0.2]}]}
+      ]
+    },
+    {
+      "id": "set-line",
+      "requires": ["rise-over-run"],
+      "title": "Set a line",
+      "prompt": "Set the line y = 2x + 1.",
+      "hint": "In y = mx + b, m is the slope and b is where the line crosses the y-axis.",
+      "scene": {
+        "kind": "line",
+        "params": [0, 0],
+        "table": {
+          "caption": "Points on the starting line y = 0",
+          "columns": ["x", "y"],
+          "rows": [[-2, 0], [-1, 0], [0, 0], [1, 0], [2, 0]]
+        }
+      },
+      "answer": { "kind": "scene", "goal": [4, 1] },
+      "misconceptions": [
+        {
+          "tag": "slope-intercept-swap",
+          "repair": "The number in front of x is the slope; the number added on its own is where the line crosses the y-axis.",
+          "answers": [[2, 2]]
+        }
+      ],
+      "variants": [
+        {"prompt": "Set the line y = −x + 2.", "hint": "In y = mx + b, m is the slope and b is where the line crosses the y-axis.", "answer": {"kind": "scene", "goal": [-2, 2]}, "misconceptions": [{"tag": "slope-intercept-swap", "repair": "The number in front of x is the slope; the number added on its own is where the line crosses the y-axis.", "answers": [[4, -1]]}]},
+        {"prompt": "Set the line y = 3x − 2.", "hint": "In y = mx + b, m is the slope and b is where the line crosses the y-axis.", "answer": {"kind": "scene", "goal": [6, -2]}, "misconceptions": [{"tag": "slope-intercept-swap", "repair": "The number in front of x is the slope; the number added on its own is where the line crosses the y-axis.", "answers": [[-4, 3]]}]}
+      ]
+    },
+    {
+      "id": "fastest-rise",
+      "requires": ["rise-over-run"],
+      "title": "Compare slopes",
+      "prompt": "Which line rises fastest from left to right?",
+      "hint": "Compare the numbers in front of x, not the numbers added.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "a", "text": "y = 0.5x + 3" },
+          { "key": "b", "text": "y = 2x − 1" },
+          { "key": "c", "text": "y = x + 5" }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "intercept-as-slope",
+          "repair": "The added number only shifts the line up or down; the steepness comes from the number in front of x.",
+          "answers": ["c"]
+        }
+      ],
+      "variants": [
+        {"prompt": "Three lines: y = 4x − 2, y = x + 7, y = 2x + 3. Which one rises fastest from left to right?", "hint": "Compare the numbers in front of x, not the numbers added.", "answer": {"kind": "choice", "options": [{"key": "a", "text": "y = 4x − 2"}, {"key": "b", "text": "y = x + 7"}, {"key": "c", "text": "y = 2x + 3"}], "correct": "a"}, "misconceptions": [{"tag": "intercept-as-slope", "repair": "The added number only shifts the line up or down; the steepness comes from the number in front of x.", "answers": ["b"]}]},
+        {"prompt": "Three lines: y = x + 6, y = 0.5x + 9, y = 3x − 4. Which one rises fastest from left to right?", "hint": "Compare the numbers in front of x, not the numbers added.", "answer": {"kind": "choice", "options": [{"key": "a", "text": "y = x + 6"}, {"key": "b", "text": "y = 0.5x + 9"}, {"key": "c", "text": "y = 3x − 4"}], "correct": "c"}, "misconceptions": [{"tag": "intercept-as-slope", "repair": "The added number only shifts the line up or down; the steepness comes from the number in front of x.", "answers": ["b"]}]}
+      ]
+    },
+    {
+      "id": "horizontal",
+      "requires": ["rise-over-run"],
+      "title": "A flat line",
+      "prompt": "True or false: the line y = 4 has slope 0.",
+      "hint": "How much does y change when x grows by one?",
+      "answer": { "kind": "boolean", "value": true },
+      "misconceptions": [
+        {
+          "tag": "horizontal-undefined",
+          "repair": "A horizontal line never rises: zero rise over any run is 0. A vertical line is the one whose slope is undefined.",
+          "answers": [false]
+        }
+      ],
+      "variants": [
+        {"prompt": "True or false: the line y = −2 has slope −2.", "hint": "How much does y change when x grows by one?", "answer": {"kind": "boolean", "value": false}, "misconceptions": [{"tag": "constant-as-slope", "repair": "A horizontal line never rises: zero rise over any run.", "answers": [true]}]},
+        {"prompt": "True or false: the line y = 7 has no slope, because its slope is undefined.", "hint": "How much does y change when x grows by one?", "answer": {"kind": "boolean", "value": false}, "misconceptions": [{"tag": "horizontal-undefined", "repair": "A horizontal line never rises: zero rise over any run.", "answers": [true]}]}
+      ]
+    },
+    {
+      "id": "write-line",
+      "requires": ["set-line"],
+      "title": "Write a line",
+      "prompt": "Write the line through (0, 1) with slope 3, as an expression in x.",
+      "hint": "Start with the slope times x, then add the y-intercept.",
+      "answer": { "kind": "expression", "expr": "3x+1", "vars": { "x": [-5, 5] } },
+      "misconceptions": [
+        {
+          "tag": "slope-intercept-swap",
+          "repair": "The slope multiplies x; the point (0, 1) gives the number added on its own.",
+          "answers": ["x+3"]
+        }
+      ],
+      "variants": [
+        {"prompt": "Write the line through (0, −2) with slope 4, as an expression in x.", "hint": "Start with the slope times x, then add the y-intercept.", "answer": {"kind": "expression", "expr": "4x-2", "vars": {"x": [-5, 5]}}, "misconceptions": [{"tag": "slope-intercept-swap", "repair": "The slope multiplies x; the point (0, −2) gives the number added on its own.", "answers": ["-2x+4"]}]},
+        {"prompt": "Write the line through (0, 5) with slope −3, as an expression in x.", "hint": "Start with the slope times x, then add the y-intercept.", "answer": {"kind": "expression", "expr": "-3x+5", "vars": {"x": [-5, 5]}}, "misconceptions": [{"tag": "slope-intercept-swap", "repair": "The slope multiplies x; the point (0, 5) gives the number added on its own.", "answers": ["5x-3"]}]}
+      ]
+    }
+  ]
+}

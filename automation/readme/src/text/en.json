@@ -1,0 +1,15 @@
+{
+  "brand": "Crastum",
+  "b_line": ["Ask it. Move it. Answer it.", "Tomorrow it asks you again."],
+  "demo": "Try it in the browser",
+  "download": "Download",
+  "a_left": ["Today, 19:12", "You miss it."],
+  "a_right": ["Tomorrow, 08:05", "It asks again. Other numbers."],
+  "strip": [["23 Dec", "missed"], ["24 Dec", "next day"], ["26 Dec", "2 days"], ["5 Jan", "10 days"], ["5 Feb", "31 days"], ["2 May", "86 days"]],
+  "folder": "Calculus test",
+  "chat": {"question": "Why does twice the speed need four times the road to stop?", "before": "Twice the [[1:speed]] counts twice. Braking takes twice as long, and all that time you are also moving twice as fast. Two times two is four:", "after": "So the [[2:braking distance]] grows with the square of the [[1:speed]]: about 12 m from 50 km/h, about 48 m from 100 km/h on a dry road.", "graph": "Braking distance in metres by speed in km/h", "model": "My model"},
+  "a_title": ["An AI tutor that asks", "you {again tomorrow.}"],
+  "a_title_phone": ["An AI tutor", "that asks you", "{again tomorrow.}"],
+  "c_title": ["An AI tutor that {asks first.}"],
+  "c_title_phone": ["An AI tutor", "that {asks first.}"]
+}

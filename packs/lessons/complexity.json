@@ -1,0 +1,1048 @@
+{
+  "schema": 2,
+  "id": "atlas.complexity",
+  "rev": 1,
+  "locale": "en",
+  "title": "How fast is an algorithm",
+  "goals": [
+    "handshakes",
+    "test-misleads"
+  ],
+  "tasks": [
+    {
+      "id": "count-scan",
+      "title": "A longer pile",
+      "prompt": "A program looks for a ticket number in a pile of 400 tickets that are in no order, one ticket after another. In the worst case this takes 2 seconds. The pile grows to 1000 tickets. How long is the worst case now, in seconds?",
+      "hint": "In the worst case every item is looked at once. Ask how many times longer the list became.",
+      "answer": {
+        "kind": "numeric",
+        "value": 5,
+        "abs_tol": 0.0001,
+        "unit": "s"
+      },
+      "misconceptions": [
+        {
+          "tag": "squared",
+          "repair": "This is how work grows when every item meets every item. Here each one is looked at once, so the time grows just as their number does.",
+          "answers": [
+            12.5
+          ]
+        },
+        {
+          "tag": "doubled",
+          "repair": "Twice the time fits a list twice as long. Work out how many times longer this one became.",
+          "answers": [
+            4
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A librarian's program checks 300 cards in no order one by one to find a borrower. In the worst case it needs 3 seconds. Now there are 1200 cards. How many seconds does the worst case need?",
+          "hint": "In the worst case every item is looked at once. Ask how many times longer the list became.",
+          "answer": {
+            "kind": "numeric",
+            "value": 12,
+            "abs_tol": 0.0001,
+            "unit": "s"
+          },
+          "misconceptions": [
+            {
+              "tag": "squared",
+              "repair": "This is how work grows when every item meets every item. Here each one is looked at once, so the time grows just as their number does.",
+              "answers": [
+                48
+              ]
+            },
+            {
+              "tag": "doubled",
+              "repair": "Twice the time fits a list twice as long. Work out how many times longer this one became.",
+              "answers": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A scanner looks for one parcel among 500 parcels lying in no order, reading one label after another. At worst this takes 4 minutes. With 1500 parcels, how many minutes does it take at worst?",
+          "hint": "In the worst case every item is looked at once. Ask how many times longer the list became.",
+          "answer": {
+            "kind": "numeric",
+            "value": 12,
+            "abs_tol": 0.0001,
+            "unit": "min"
+          },
+          "misconceptions": [
+            {
+              "tag": "squared",
+              "repair": "This is how work grows when every item meets every item. Here each one is looked at once, so the time grows just as their number does.",
+              "answers": [
+                36
+              ]
+            },
+            {
+              "tag": "doubled",
+              "repair": "Twice the time fits a list twice as long. Work out how many times longer this one became.",
+              "answers": [
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "To find the largest order, a program reads 200 orders once each, and that takes 2 seconds. How many seconds will it take to do the same with 900 orders?",
+          "hint": "In the worst case every item is looked at once. Ask how many times longer the list became.",
+          "answer": {
+            "kind": "numeric",
+            "value": 9,
+            "abs_tol": 0.0001,
+            "unit": "s"
+          },
+          "misconceptions": [
+            {
+              "tag": "squared",
+              "repair": "This is how work grows when every item meets every item. Here each one is looked at once, so the time grows just as their number does.",
+              "answers": [
+                40.5
+              ]
+            },
+            {
+              "tag": "doubled",
+              "repair": "Twice the time fits a list twice as long. Work out how many times longer this one became.",
+              "answers": [
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pairs-time",
+      "title": "Every pair",
+      "requires": [
+        "count-scan"
+      ],
+      "prompt": "A program looks for copies among photos: it compares each photo with each other one. 200 photos take it 3 minutes. About how long will 600 photos take, in minutes?",
+      "hint": "Find how many times more items there are. Both sides of the square grow by that factor.",
+      "answer": {
+        "kind": "numeric",
+        "value": 27,
+        "abs_tol": 0.5,
+        "unit": "min"
+      },
+      "misconceptions": [
+        {
+          "tag": "linear",
+          "repair": "That would be so if each item were looked at once. Here every added one also has to be compared with all the others.",
+          "answers": [
+            9
+          ]
+        },
+        {
+          "tag": "always-four",
+          "repair": "Four times is the price of twice as many. Here the number grew by another factor: use that one.",
+          "answers": [
+            12
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A teacher's program checks essays for copying by comparing every essay with every other one. 100 essays take 2 minutes. About how many minutes will 500 essays take?",
+          "hint": "Find how many times more items there are. Both sides of the square grow by that factor.",
+          "answer": {
+            "kind": "numeric",
+            "value": 50,
+            "abs_tol": 0.5,
+            "unit": "min"
+          },
+          "misconceptions": [
+            {
+              "tag": "linear",
+              "repair": "That would be so if each item were looked at once. Here every added one also has to be compared with all the others.",
+              "answers": [
+                10
+              ]
+            },
+            {
+              "tag": "always-four",
+              "repair": "Four times is the price of twice as many. Here the number grew by another factor: use that one.",
+              "answers": [
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "To find two flights too close to each other, a program checks every pair of planes. With 400 planes one check takes 5 milliseconds. About how long with 1200 planes, in milliseconds?",
+          "hint": "Find how many times more items there are. Both sides of the square grow by that factor.",
+          "answer": {
+            "kind": "numeric",
+            "value": 45,
+            "abs_tol": 0.5,
+            "unit": "ms"
+          },
+          "misconceptions": [
+            {
+              "tag": "linear",
+              "repair": "That would be so if each item were looked at once. Here every added one also has to be compared with all the others.",
+              "answers": [
+                15
+              ]
+            },
+            {
+              "tag": "always-four",
+              "repair": "Four times is the price of twice as many. Here the number grew by another factor: use that one.",
+              "answers": [
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A game checks every object against every other one for a collision. With 300 objects this takes 1 millisecond. About how long with 3000 objects, in milliseconds?",
+          "hint": "Find how many times more items there are. Both sides of the square grow by that factor.",
+          "answer": {
+            "kind": "numeric",
+            "value": 100,
+            "abs_tol": 0.5,
+            "unit": "ms"
+          },
+          "misconceptions": [
+            {
+              "tag": "linear",
+              "repair": "That would be so if each item were looked at once. Here every added one also has to be compared with all the others.",
+              "answers": [
+                10
+              ]
+            },
+            {
+              "tag": "always-four",
+              "repair": "Four times is the price of twice as many. Here the number grew by another factor: use that one.",
+              "answers": [
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handshakes",
+      "title": "Find the wrong line",
+      "requires": [
+        "pairs-time"
+      ],
+      "prompt": "Each of 8 people in a room shakes hands once with everyone else. Which line of this solution is the first wrong one?\n1. Each person shakes 7 hands.\n2. Multiply by the number of people: 8 · 7 = 56.\n3. So there are 56 handshakes.\n4. With 16 people there will be about 2 times as many handshakes.",
+      "hint": "Check the lines one by one against a small case: how many hands does one person shake, and how often is each handshake counted?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "1",
+            "text": "Line 1"
+          },
+          {
+            "key": "2",
+            "text": "Line 2"
+          },
+          {
+            "key": "3",
+            "text": "Line 3"
+          },
+          {
+            "key": "4",
+            "text": "Line 4"
+          }
+        ],
+        "correct": "3"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-1",
+          "repair": "Line 1 is right: a person shakes the hand of everyone but themselves.",
+          "answers": [
+            "1"
+          ]
+        },
+        {
+          "tag": "line-2",
+          "repair": "Line 2 is right as a count of hands shaken. Ask what was counted.",
+          "answers": [
+            "2"
+          ]
+        },
+        {
+          "tag": "line-4",
+          "repair": "Line 4 is wrong too, but it is not the first. Check what the line before it calls a handshake.",
+          "answers": [
+            "4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Each of 10 people in a room shakes hands once with everyone else. Which line of this solution is the first wrong one?\n1. Each person shakes 10 hands.\n2. Multiply by the number of people: 10 · 10 = 100.\n3. Each handshake was counted twice: 100 / 2 = 50.\n4. With 20 people there will be about 4 times as many handshakes.",
+          "hint": "Check the lines one by one against a small case: how many hands does one person shake, and how often is each handshake counted?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "1"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-2",
+              "repair": "Line 2 multiplies correctly what it was given. The number it was given is the trouble.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 rightly halves the count. The count itself went wrong earlier.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "Line 4 is a fair estimate: twice the people, about four times the pairs.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Each of 6 people in a room shakes hands once with everyone else. Which line of this solution is the first wrong one?\n1. Each person shakes 5 hands.\n2. Multiply by the number of people: 6 · 5 = 30.\n3. Each handshake was counted twice: 30 / 2 = 15.\n4. With 12 people there will be about 2 times as many handshakes.",
+          "hint": "Check the lines one by one against a small case: how many hands does one person shake, and how often is each handshake counted?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "4"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: everyone but themselves.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Line 2 is right: every person with their hands.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 is right: two people share one handshake, so the count is halved.",
+              "answers": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Each of 12 people in a room shakes hands once with everyone else. Which line of this solution is the first wrong one?\n1. Each person shakes 11 hands.\n2. Multiply by the number of people: 12 + 11 = 23.\n3. Each handshake was counted twice: 23 / 2 = 11.5.\n4. With 24 people there will be about 4 times as many handshakes.",
+          "hint": "Check the lines one by one against a small case: how many hands does one person shake, and how often is each handshake counted?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "2"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: everyone but themselves.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 gives a strange number, but only because of what it was handed. Look higher.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "Line 4 holds by itself: twice the people, about four times the pairs.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "halve-growth",
+      "title": "A longer sorted list",
+      "requires": [
+        "count-scan"
+      ],
+      "prompt": "A program looks words up in a sorted list by halving it. With 500 000 words it needs at most 19 questions. The list grows to 1 000 000 words. How many questions at most now?",
+      "hint": "Ask how many questions bring the new list back to the old length. They come on top of the old ones.",
+      "answer": {
+        "kind": "integer",
+        "value": 20
+      },
+      "misconceptions": [
+        {
+          "tag": "times",
+          "repair": "This multiplies the questions by the same factor as the list. One question halves the whole list, however long it is.",
+          "answers": [
+            38
+          ]
+        },
+        {
+          "tag": "same",
+          "repair": "The list did grow. Before the old questions can start, it has to be cut back to the old length.",
+          "answers": [
+            19
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A sorted list of customers is searched by halving. 1000 customers take at most 10 questions. How many questions at most for 4000 customers?",
+          "hint": "Ask how many questions bring the new list back to the old length. They come on top of the old ones.",
+          "answer": {
+            "kind": "integer",
+            "value": 12
+          },
+          "misconceptions": [
+            {
+              "tag": "times",
+              "repair": "This multiplies the questions by the same factor as the list. One question halves the whole list, however long it is.",
+              "answers": [
+                40
+              ]
+            },
+            {
+              "tag": "one-doubling",
+              "repair": "This pays for one doubling only. Count how many times the new list must be halved to get back to the old length.",
+              "answers": [
+                11
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Searching 30 000 sorted records by halving takes at most 15 questions. The base grows to 240 000 records. How many questions can it take now?",
+          "hint": "Ask how many questions bring the new list back to the old length. They come on top of the old ones.",
+          "answer": {
+            "kind": "integer",
+            "value": 18
+          },
+          "misconceptions": [
+            {
+              "tag": "times",
+              "repair": "This multiplies the questions by the same factor as the list. One question halves the whole list, however long it is.",
+              "answers": [
+                120
+              ]
+            },
+            {
+              "tag": "one-doubling",
+              "repair": "This pays for one doubling only. Count how many times the new list must be halved to get back to the old length.",
+              "answers": [
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A version of a program is found by halving: 4000 saved versions take at most 12 checks. There are now 16 000 versions. How many checks at most?",
+          "hint": "Ask how many questions bring the new list back to the old length. They come on top of the old ones.",
+          "answer": {
+            "kind": "integer",
+            "value": 14
+          },
+          "misconceptions": [
+            {
+              "tag": "times",
+              "repair": "This multiplies the questions by the same factor as the list. One question halves the whole list, however long it is.",
+              "answers": [
+                48
+              ]
+            },
+            {
+              "tag": "one-doubling",
+              "repair": "This pays for one doubling only. Count how many times the new list must be halved to get back to the old length.",
+              "answers": [
+                13
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faster-machine",
+      "title": "A faster computer",
+      "requires": [
+        "pairs-time"
+      ],
+      "prompt": "A program takes n² steps for n records. The old computer gets through 10 000 records in an hour. The new one does 100 times as many steps per hour. How many records can it get through in an hour?",
+      "hint": "The new computer gives more steps in the same hour. Find the n whose square is that many times larger.",
+      "answer": {
+        "kind": "integer",
+        "value": 100000
+      },
+      "misconceptions": [
+        {
+          "tag": "linear",
+          "repair": "That works for a program with n steps. With n² steps this many would need far more steps than the new computer can do in an hour.",
+          "answers": [
+            1000000
+          ]
+        },
+        {
+          "tag": "unchanged",
+          "repair": "The program is the same, but an hour now holds more steps, so a longer list fits into it.",
+          "answers": [
+            10000
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A program compares all pairs, so it takes about n² steps for n points. In a night it manages 10 000 points. A computer 4 times as fast arrives. How many points fit into one night now?",
+          "hint": "The new computer gives more steps in the same hour. Find the n whose square is that many times larger.",
+          "answer": {
+            "kind": "integer",
+            "value": 20000
+          },
+          "misconceptions": [
+            {
+              "tag": "linear",
+              "repair": "That works for a program with n steps. With n² steps this many would need far more steps than the new computer can do in an hour.",
+              "answers": [
+                40000
+              ]
+            },
+            {
+              "tag": "unchanged",
+              "repair": "The program is the same, but an hour now holds more steps, so a longer list fits into it.",
+              "answers": [
+                10000
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "For n items a program does n² steps. In a minute it handles 5000 items. Its computer is replaced by one 9 times as fast. How many items in a minute now?",
+          "hint": "The new computer gives more steps in the same hour. Find the n whose square is that many times larger.",
+          "answer": {
+            "kind": "integer",
+            "value": 15000
+          },
+          "misconceptions": [
+            {
+              "tag": "linear",
+              "repair": "That works for a program with n steps. With n² steps this many would need far more steps than the new computer can do in an hour.",
+              "answers": [
+                45000
+              ]
+            },
+            {
+              "tag": "unchanged",
+              "repair": "The program is the same, but an hour now holds more steps, so a longer list fits into it.",
+              "answers": [
+                5000
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A simulation of n stars takes n² steps for one frame, and 2000 stars just fit into the time of a frame. The computer becomes 25 times as fast. How many stars fit now?",
+          "hint": "The new computer gives more steps in the same hour. Find the n whose square is that many times larger.",
+          "answer": {
+            "kind": "integer",
+            "value": 10000
+          },
+          "misconceptions": [
+            {
+              "tag": "linear",
+              "repair": "That works for a program with n steps. With n² steps this many would need far more steps than the new computer can do in an hour.",
+              "answers": [
+                50000
+              ]
+            },
+            {
+              "tag": "unchanged",
+              "repair": "The program is the same, but an hour now holds more steps, so a longer list fits into it.",
+              "answers": [
+                2000
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "merge-steps",
+      "title": "Sorting more",
+      "requires": [
+        "halve-growth"
+      ],
+      "prompt": "Merge sort moves every name once in each round, and each round doubles the sorted runs. 1024 names need 10 rounds, 10 240 moves. How many moves do 2048 names need?",
+      "hint": "Count the rounds of the new list first: one more for every doubling. Each round moves every name of the new list.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "20 480"
+          },
+          {
+            "key": "b",
+            "text": "22 528"
+          },
+          {
+            "key": "c",
+            "text": "40 960"
+          },
+          {
+            "key": "d",
+            "text": "11 264"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "kept-rounds",
+          "repair": "This keeps the old number of rounds. A longer list needs more rounds, and every name moves in them too.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "square",
+          "repair": "That is how work grows when everything is compared with everything. Merge sort does not need that: count its rounds.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "old-length",
+          "repair": "The new rounds are counted, but every round moves all the names of the new list, not of the old one.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A shop sorts its orders by merging. For 256 orders that is 8 rounds, 2048 moves in all. How many moves will 1024 orders take?",
+          "hint": "Count the rounds of the new list first: one more for every doubling. Each round moves every name of the new list.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "32 768"
+              },
+              {
+                "key": "b",
+                "text": "8192"
+              },
+              {
+                "key": "c",
+                "text": "10 240"
+              },
+              {
+                "key": "d",
+                "text": "2560"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "kept-rounds",
+              "repair": "This keeps the old number of rounds. A longer list needs more rounds, and every name moves in them too.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "square",
+              "repair": "That is how work grows when everything is compared with everything. Merge sort does not need that: count its rounds.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "old-length",
+              "repair": "The new rounds are counted, but every round moves all the names of the new list, not of the old one.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Sorting 64 cards by merging takes 6 rounds and 384 moves. How many moves does it take for 128 cards?",
+          "hint": "Count the rounds of the new list first: one more for every doubling. Each round moves every name of the new list.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "448"
+              },
+              {
+                "key": "b",
+                "text": "1536"
+              },
+              {
+                "key": "c",
+                "text": "768"
+              },
+              {
+                "key": "d",
+                "text": "896"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "kept-rounds",
+              "repair": "This keeps the old number of rounds. A longer list needs more rounds, and every name moves in them too.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "square",
+              "repair": "That is how work grows when everything is compared with everything. Merge sort does not need that: count its rounds.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "old-length",
+              "repair": "The new rounds are counted, but every round moves all the names of the new list, not of the old one.",
+              "answers": [
+                "a"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Merge sort puts 4096 readings in order in 12 rounds, 49 152 moves altogether. How many moves for 8192 readings?",
+          "hint": "Count the rounds of the new list first: one more for every doubling. Each round moves every name of the new list.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "106 496"
+              },
+              {
+                "key": "b",
+                "text": "196 608"
+              },
+              {
+                "key": "c",
+                "text": "53 248"
+              },
+              {
+                "key": "d",
+                "text": "98 304"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "kept-rounds",
+              "repair": "This keeps the old number of rounds. A longer list needs more rounds, and every name moves in them too.",
+              "answers": [
+                "d"
+              ]
+            },
+            {
+              "tag": "square",
+              "repair": "That is how work grows when everything is compared with everything. Merge sort does not need that: count its rounds.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "old-length",
+              "repair": "The new rounds are counted, but every round moves all the names of the new list, not of the old one.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-misleads",
+      "title": "What a short test hides",
+      "requires": [
+        "merge-steps",
+        "faster-machine"
+      ],
+      "prompt": "Two programs sort names. On 20 names program A finishes first, on 100 000 names program B is far ahead. Both give the right result. What explains it?",
+      "hint": "A time on a short input mixes the constant and the growth. Ask which of the two is left when the input is long.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "A does fewer small chores per step, but its work grows faster"
+          },
+          {
+            "key": "b",
+            "text": "A has a fault that shows only when the list is long"
+          },
+          {
+            "key": "c",
+            "text": "Their work grows alike, and the long run was unlucky"
+          },
+          {
+            "key": "d",
+            "text": "The computer itself gets slower as programs run longer"
+          }
+        ],
+        "correct": "a"
+      },
+      "misconceptions": [
+        {
+          "tag": "fault",
+          "repair": "Both results are right, only the times differ. Think about how many steps each needs.",
+          "answers": [
+            "b"
+          ]
+        },
+        {
+          "tag": "alike",
+          "repair": "If the work of both grew alike, the first would stay the first. Here the order turned over.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "computer",
+          "repair": "Both ran on the same computer, so it cannot put them in a different order on a long list.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A search was tried on 100 records and answered at once, so it was shipped. With 10 000 000 records it takes a minute. What did the test miss?",
+          "hint": "A time on a short input mixes the constant and the growth. Ask which of the two is left when the input is long.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "The test computer was faster than the real one"
+              },
+              {
+                "key": "b",
+                "text": "How the time grows as the number of records grows"
+              },
+              {
+                "key": "c",
+                "text": "In a longer base every single step is slower"
+              },
+              {
+                "key": "d",
+                "text": "A test on 100 records should have been run 100 times"
+              }
+            ],
+            "correct": "b"
+          },
+          "misconceptions": [
+            {
+              "tag": "computer",
+              "repair": "A faster computer changes the time by a constant factor. The gap here is far larger and grew with the data.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "step",
+              "repair": "One step may cost a little more, but look at how many more steps there are.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "repeat",
+              "repair": "Repeating the same short test gives the same short times. What was never tried?",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Program A takes 1000n steps, program B takes n² steps. A test on lists of 50 names shows that B is faster. Which should handle a list of 1 000 000 names?",
+          "hint": "A time on a short input mixes the constant and the growth. Ask which of the two is left when the input is long.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "B, because the test showed that it is faster"
+              },
+              {
+                "key": "b",
+                "text": "Either, because the constant 1000 evens them out"
+              },
+              {
+                "key": "c",
+                "text": "A, because past 1000 names its work is smaller"
+              },
+              {
+                "key": "d",
+                "text": "B, because 1000n holds a larger number than n²"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "test",
+              "repair": "The test was on 50 names. Count both programs at a million.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "even",
+              "repair": "The constant moves the meeting point, it does not keep the two level afterwards.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "constant",
+              "repair": "A large constant matters on short lists. On long ones compare how the two expressions grow.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "On 10 000 rows one report takes 1 second, on 20 000 rows it takes 4 seconds. A colleague expects 10 seconds for 100 000 rows. What is wrong with that?",
+          "hint": "A time on a short input mixes the constant and the growth. Ask which of the two is left when the input is long.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Nothing: ten times the rows take ten times as long"
+              },
+              {
+                "key": "b",
+                "text": "The time doubles with rows, so it takes 8 seconds"
+              },
+              {
+                "key": "c",
+                "text": "Each step gets slower, so no estimate can be made"
+              },
+              {
+                "key": "d",
+                "text": "The work grows as the square, so it takes about 100"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "linear",
+              "repair": "Look at the two measurements: twice the rows took four times as long, not twice.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "doubling",
+              "repair": "From the first measurement to the second the time grew more than the rows did.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "nothing",
+              "repair": "Two measurements already show how the work grows, and that is enough for an estimate.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

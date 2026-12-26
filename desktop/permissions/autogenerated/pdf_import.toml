@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-pdf-import"
+description = "Enables the pdf_import command without any pre-configured scope."
+commands.allow = ["pdf_import"]
+
+[[permission]]
+identifier = "deny-pdf-import"
+description = "Denies the pdf_import command without any pre-configured scope."
+commands.deny = ["pdf_import"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-thread-aside-get"
+description = "Enables the thread_aside_get command without any pre-configured scope."
+commands.allow = ["thread_aside_get"]
+
+[[permission]]
+identifier = "deny-thread-aside-get"
+description = "Denies the thread_aside_get command without any pre-configured scope."
+commands.deny = ["thread_aside_get"]

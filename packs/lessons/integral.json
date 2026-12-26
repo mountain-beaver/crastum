@@ -1,0 +1,954 @@
+{
+  "schema": 2,
+  "id": "atlas.integral",
+  "rev": 1,
+  "locale": "en",
+  "title": "The integral as area",
+  "goals": [
+    "under-or-over",
+    "by-antiderivative"
+  ],
+  "tasks": [
+    {
+      "id": "readings",
+      "title": "Litres from readings",
+      "prompt": "Water runs into a tank. The flow was read every 5 minutes: 12 L/min at minute 0; 9 L/min at minute 5; 7 L/min at minute 10; 4 L/min at minute 15.\nTake each reading for the 5 minutes after it. About how many litres came in during these 20 minutes?",
+      "hint": "Each reading stands for one piece of time: multiply it by the length of the piece, then add the pieces.",
+      "answer": {
+        "kind": "numeric",
+        "value": 160,
+        "abs_tol": 0.0001,
+        "unit": "L"
+      },
+      "misconceptions": [
+        {
+          "tag": "no-width",
+          "repair": "The readings were added, but each one is litres per minute and lasts several minutes. How many litres came in one piece?",
+          "answers": [
+            32
+          ]
+        },
+        {
+          "tag": "first-only",
+          "repair": "The first reading was stretched over the whole time. The flow changed: every piece has its own reading.",
+          "answers": [
+            240
+          ]
+        },
+        {
+          "tag": "last-only",
+          "repair": "The last reading was stretched over the whole time. The flow was different earlier: every piece has its own reading.",
+          "answers": [
+            80
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Water runs into a tank. The flow was read every 4 minutes: 6 L/min at minute 0; 10 L/min at minute 4; 11 L/min at minute 8; 15 L/min at minute 12.\nTake each reading for the 4 minutes after it. About how many litres came in during these 16 minutes?",
+          "hint": "Each reading stands for one piece of time: multiply it by the length of the piece, then add the pieces.",
+          "answer": {
+            "kind": "numeric",
+            "value": 168,
+            "abs_tol": 0.0001,
+            "unit": "L"
+          },
+          "misconceptions": [
+            {
+              "tag": "no-width",
+              "repair": "The readings were added, but each one is litres per minute and lasts several minutes. How many litres came in one piece?",
+              "answers": [
+                42
+              ]
+            },
+            {
+              "tag": "first-only",
+              "repair": "The first reading was stretched over the whole time. The flow changed: every piece has its own reading.",
+              "answers": [
+                96
+              ]
+            },
+            {
+              "tag": "last-only",
+              "repair": "The last reading was stretched over the whole time. The flow was different earlier: every piece has its own reading.",
+              "answers": [
+                240
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Water runs into a tank. The flow was read every 10 minutes: 20 L/min at minute 0; 14 L/min at minute 10; 8 L/min at minute 20.\nTake each reading for the 10 minutes after it. About how many litres came in during these 30 minutes?",
+          "hint": "Each reading stands for one piece of time: multiply it by the length of the piece, then add the pieces.",
+          "answer": {
+            "kind": "numeric",
+            "value": 420,
+            "abs_tol": 0.0001,
+            "unit": "L"
+          },
+          "misconceptions": [
+            {
+              "tag": "no-width",
+              "repair": "The readings were added, but each one is litres per minute and lasts several minutes. How many litres came in one piece?",
+              "answers": [
+                42
+              ]
+            },
+            {
+              "tag": "first-only",
+              "repair": "The first reading was stretched over the whole time. The flow changed: every piece has its own reading.",
+              "answers": [
+                600
+              ]
+            },
+            {
+              "tag": "last-only",
+              "repair": "The last reading was stretched over the whole time. The flow was different earlier: every piece has its own reading.",
+              "answers": [
+                240
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Water runs into a tank. The flow was read every 6 minutes: 3 L/min at minute 0; 5 L/min at minute 6; 8 L/min at minute 12; 8 L/min at minute 18.\nTake each reading for the 6 minutes after it. About how many litres came in during these 24 minutes?",
+          "hint": "Each reading stands for one piece of time: multiply it by the length of the piece, then add the pieces.",
+          "answer": {
+            "kind": "numeric",
+            "value": 144,
+            "abs_tol": 0.0001,
+            "unit": "L"
+          },
+          "misconceptions": [
+            {
+              "tag": "no-width",
+              "repair": "The readings were added, but each one is litres per minute and lasts several minutes. How many litres came in one piece?",
+              "answers": [
+                24
+              ]
+            },
+            {
+              "tag": "first-only",
+              "repair": "The first reading was stretched over the whole time. The flow changed: every piece has its own reading.",
+              "answers": [
+                72
+              ]
+            },
+            {
+              "tag": "last-only",
+              "repair": "The last reading was stretched over the whole time. The flow was different earlier: every piece has its own reading.",
+              "answers": [
+                192
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "under-or-over",
+      "title": "Too little or too much",
+      "requires": [
+        "readings"
+      ],
+      "prompt": "A train keeps braking. Its distance is estimated with strips, each taking the speed at the start of its piece of time. What comes out?",
+      "hint": "Compare the speed a strip uses with the speeds inside its piece of time: is it the smallest or the largest of them?",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "less",
+            "text": "It comes out below the true distance"
+          },
+          {
+            "key": "exact",
+            "text": "It comes out equal to the true distance"
+          },
+          {
+            "key": "more",
+            "text": "It comes out above the true distance"
+          },
+          {
+            "key": "either",
+            "text": "It can come out on either side of it"
+          }
+        ],
+        "correct": "more"
+      },
+      "misconceptions": [
+        {
+          "tag": "less",
+          "repair": "Look at one piece. The speed at its start is the largest in it, so what does the strip do to the area?",
+          "answers": [
+            "less"
+          ]
+        },
+        {
+          "tag": "exact",
+          "repair": "A strip holds one speed for its whole piece, while the real speed keeps changing inside it. They agree only at one moment.",
+          "answers": [
+            "exact"
+          ]
+        },
+        {
+          "tag": "either",
+          "repair": "Here the speed only changes one way. So inside every piece the chosen speed is on the same side of all the others.",
+          "answers": [
+            "either"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A car keeps speeding up. Its distance is estimated with strips, each taking the speed at the start of its piece of time. What comes out?",
+          "hint": "Compare the speed a strip uses with the speeds inside its piece of time: is it the smallest or the largest of them?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "more",
+                "text": "It comes out above the true distance"
+              },
+              {
+                "key": "less",
+                "text": "It comes out below the true distance"
+              },
+              {
+                "key": "either",
+                "text": "It can come out on either side of it"
+              },
+              {
+                "key": "exact",
+                "text": "It comes out equal to the true distance"
+              }
+            ],
+            "correct": "less"
+          },
+          "misconceptions": [
+            {
+              "tag": "more",
+              "repair": "Look at one piece. The speed at its start is the smallest in it, so what does the strip do to the area?",
+              "answers": [
+                "more"
+              ]
+            },
+            {
+              "tag": "either",
+              "repair": "Here the speed only changes one way. So inside every piece the chosen speed is on the same side of all the others.",
+              "answers": [
+                "either"
+              ]
+            },
+            {
+              "tag": "exact",
+              "repair": "A strip holds one speed for its whole piece, while the real speed keeps changing inside it. They agree only at one moment.",
+              "answers": [
+                "exact"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A cyclist keeps speeding up. The distance is estimated with strips, each taking the speed at the end of its piece of time. What comes out?",
+          "hint": "Compare the speed a strip uses with the speeds inside its piece of time: is it the smallest or the largest of them?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "exact",
+                "text": "It comes out equal to the true distance"
+              },
+              {
+                "key": "either",
+                "text": "It can come out on either side of it"
+              },
+              {
+                "key": "less",
+                "text": "It comes out below the true distance"
+              },
+              {
+                "key": "more",
+                "text": "It comes out above the true distance"
+              }
+            ],
+            "correct": "more"
+          },
+          "misconceptions": [
+            {
+              "tag": "exact",
+              "repair": "A strip holds one speed for its whole piece, while the real speed keeps changing inside it. They agree only at one moment.",
+              "answers": [
+                "exact"
+              ]
+            },
+            {
+              "tag": "either",
+              "repair": "Here the speed only changes one way. So inside every piece the chosen speed is on the same side of all the others.",
+              "answers": [
+                "either"
+              ]
+            },
+            {
+              "tag": "less",
+              "repair": "Look at one piece. The speed at its end is the largest in it, so what does the strip do to the area?",
+              "answers": [
+                "less"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A ball rolling uphill keeps slowing down. Its distance is estimated with strips, each taking the speed at the end of its piece of time. What comes out?",
+          "hint": "Compare the speed a strip uses with the speeds inside its piece of time: is it the smallest or the largest of them?",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "either",
+                "text": "It can come out on either side of it"
+              },
+              {
+                "key": "more",
+                "text": "It comes out above the true distance"
+              },
+              {
+                "key": "exact",
+                "text": "It comes out equal to the true distance"
+              },
+              {
+                "key": "less",
+                "text": "It comes out below the true distance"
+              }
+            ],
+            "correct": "less"
+          },
+          "misconceptions": [
+            {
+              "tag": "either",
+              "repair": "Here the speed only changes one way. So inside every piece the chosen speed is on the same side of all the others.",
+              "answers": [
+                "either"
+              ]
+            },
+            {
+              "tag": "more",
+              "repair": "Look at one piece. The speed at its end is the smallest in it, so what does the strip do to the area?",
+              "answers": [
+                "more"
+              ]
+            },
+            {
+              "tag": "exact",
+              "repair": "A strip holds one speed for its whole piece, while the real speed keeps changing inside it. They agree only at one moment.",
+              "answers": [
+                "exact"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "title": "Up and down",
+      "requires": [
+        "readings"
+      ],
+      "prompt": "A lift goes up at 2 m/s for 6 s, stands still for 3 s, then goes down at 1.5 m/s for 4 s.\nHow many metres above its starting floor is it now? Below the floor is a negative number.",
+      "hint": "Sketch the graph of the speed. Where does the area lie while the lift goes up, while it stands and while it goes down?",
+      "answer": {
+        "kind": "numeric",
+        "value": 6.0,
+        "abs_tol": 0.0001,
+        "unit": "m"
+      },
+      "misconceptions": [
+        {
+          "tag": "path",
+          "repair": "These are all the metres the lift travelled. The way down takes it back towards where it started.",
+          "answers": [
+            18.0
+          ]
+        },
+        {
+          "tag": "up-only",
+          "repair": "This is only the way up. The lift then moved again, and that part of the area lies below the axis.",
+          "answers": [
+            12
+          ]
+        },
+        {
+          "tag": "no-time",
+          "repair": "Speeds were subtracted without their times. Each speed makes an area only together with how long it lasted.",
+          "answers": [
+            0.5
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A lift goes up at 3 m/s for 4 s, stands still for 5 s, then goes down at 2 m/s for 9 s.\nHow many metres above its starting floor is it now? Below the floor is a negative number.",
+          "hint": "Sketch the graph of the speed. Where does the area lie while the lift goes up, while it stands and while it goes down?",
+          "answer": {
+            "kind": "numeric",
+            "value": -6,
+            "abs_tol": 0.0001,
+            "unit": "m"
+          },
+          "misconceptions": [
+            {
+              "tag": "path",
+              "repair": "These are all the metres the lift travelled. The way down takes it back towards where it started.",
+              "answers": [
+                30
+              ]
+            },
+            {
+              "tag": "up-only",
+              "repair": "This is only the way up. The lift then moved again, and that part of the area lies below the axis.",
+              "answers": [
+                12
+              ]
+            },
+            {
+              "tag": "no-time",
+              "repair": "Speeds were subtracted without their times. Each speed makes an area only together with how long it lasted.",
+              "answers": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A lift goes up at 1.5 m/s for 8 s, stands still for 2 s, then goes down at 2.5 m/s for 2 s.\nHow many metres above its starting floor is it now? Below the floor is a negative number.",
+          "hint": "Sketch the graph of the speed. Where does the area lie while the lift goes up, while it stands and while it goes down?",
+          "answer": {
+            "kind": "numeric",
+            "value": 7.0,
+            "abs_tol": 0.0001,
+            "unit": "m"
+          },
+          "misconceptions": [
+            {
+              "tag": "path",
+              "repair": "These are all the metres the lift travelled. The way down takes it back towards where it started.",
+              "answers": [
+                17.0
+              ]
+            },
+            {
+              "tag": "up-only",
+              "repair": "This is only the way up. The lift then moved again, and that part of the area lies below the axis.",
+              "answers": [
+                12.0
+              ]
+            },
+            {
+              "tag": "no-time",
+              "repair": "Speeds were subtracted without their times. Each speed makes an area only together with how long it lasted.",
+              "answers": [
+                -1.0
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A lift goes up at 2.5 m/s for 4 s, stands still for 6 s, then goes down at 1 m/s for 7 s.\nHow many metres above its starting floor is it now? Below the floor is a negative number.",
+          "hint": "Sketch the graph of the speed. Where does the area lie while the lift goes up, while it stands and while it goes down?",
+          "answer": {
+            "kind": "numeric",
+            "value": 3.0,
+            "abs_tol": 0.0001,
+            "unit": "m"
+          },
+          "misconceptions": [
+            {
+              "tag": "path",
+              "repair": "These are all the metres the lift travelled. The way down takes it back towards where it started.",
+              "answers": [
+                17.0
+              ]
+            },
+            {
+              "tag": "up-only",
+              "repair": "This is only the way up. The lift then moved again, and that part of the area lies below the axis.",
+              "answers": [
+                10.0
+              ]
+            },
+            {
+              "tag": "no-time",
+              "repair": "Speeds were subtracted without their times. Each speed makes an area only together with how long it lasted.",
+              "answers": [
+                1.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "area-shape",
+      "title": "How the area behaves",
+      "requires": [
+        "lift"
+      ],
+      "prompt": "A(t) is the area under the speed from 0 to t. The speed stays positive and keeps falling. What does the graph of A do?",
+      "hint": "The slope of the area curve is the height of the speed: its sign says up or down, its size says how steeply.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "falls",
+            "text": "It falls, just as the speed does"
+          },
+          {
+            "key": "slower",
+            "text": "It rises, more and more slowly"
+          },
+          {
+            "key": "faster",
+            "text": "It rises, faster and faster"
+          },
+          {
+            "key": "level",
+            "text": "It stays level all the time"
+          }
+        ],
+        "correct": "slower"
+      },
+      "misconceptions": [
+        {
+          "tag": "falls",
+          "repair": "While the speed is above zero, every moment adds a strip, however thin. The area cannot shrink.",
+          "answers": [
+            "falls"
+          ]
+        },
+        {
+          "tag": "faster",
+          "repair": "Each new strip is lower than the one before. So what does each new moment add, compared with the last one?",
+          "answers": [
+            "faster"
+          ]
+        },
+        {
+          "tag": "level",
+          "repair": "The area would stay level only with a speed of zero. Here strips are still being added.",
+          "answers": [
+            "level"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A(t) is the area under the speed from 0 to t. The speed stays positive and keeps rising. What does the graph of A do?",
+          "hint": "The slope of the area curve is the height of the speed: its sign says up or down, its size says how steeply.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "faster",
+                "text": "It rises, faster and faster"
+              },
+              {
+                "key": "line",
+                "text": "It rises along a straight line"
+              },
+              {
+                "key": "slower",
+                "text": "It rises, more and more slowly"
+              },
+              {
+                "key": "level",
+                "text": "It stays level all the time"
+              }
+            ],
+            "correct": "faster"
+          },
+          "misconceptions": [
+            {
+              "tag": "line",
+              "repair": "A straight line would mean the same slope everywhere, and the slope of A is the speed. Is the speed the same?",
+              "answers": [
+                "line"
+              ]
+            },
+            {
+              "tag": "slower",
+              "repair": "Each new strip is taller than the one before. So what happens to the amount added at every moment?",
+              "answers": [
+                "slower"
+              ]
+            },
+            {
+              "tag": "level",
+              "repair": "The area would stay level only with a speed of zero. Here ever taller strips are being added.",
+              "answers": [
+                "level"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A(t) is the area under the speed from 0 to t. The speed stays negative and does not change. What does the graph of A do?",
+          "hint": "The slope of the area curve is the height of the speed: its sign says up or down, its size says how steeply.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "up",
+                "text": "It rises along a straight line"
+              },
+              {
+                "key": "level",
+                "text": "It stays level all the time"
+              },
+              {
+                "key": "down",
+                "text": "It falls along a straight line"
+              },
+              {
+                "key": "curve",
+                "text": "It falls, faster and faster"
+              }
+            ],
+            "correct": "down"
+          },
+          "misconceptions": [
+            {
+              "tag": "up",
+              "repair": "Strips under the axis count as minus. So what does each new one do to the area collected so far?",
+              "answers": [
+                "up"
+              ]
+            },
+            {
+              "tag": "level",
+              "repair": "A negative speed still moves you, only backwards. Each moment takes a strip away from the area.",
+              "answers": [
+                "level"
+              ]
+            },
+            {
+              "tag": "curve",
+              "repair": "Faster and faster would need strips that grow. The speed here does not change, and it is the slope of A.",
+              "answers": [
+                "curve"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A(t) is the area under the speed from 0 to t. The speed starts positive, keeps falling and ends negative. What does the graph of A do?",
+          "hint": "The slope of the area curve is the height of the speed: its sign says up or down, its size says how steeply.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "falls",
+                "text": "It falls from the very start"
+              },
+              {
+                "key": "bottom",
+                "text": "It falls first, then rises"
+              },
+              {
+                "key": "rises",
+                "text": "It rises all the way to the end"
+              },
+              {
+                "key": "top",
+                "text": "It rises first, then falls"
+              }
+            ],
+            "correct": "top"
+          },
+          "misconceptions": [
+            {
+              "tag": "falls",
+              "repair": "It is the speed that falls from the start. While it is still above zero, what happens to the area?",
+              "answers": [
+                "falls"
+              ]
+            },
+            {
+              "tag": "bottom",
+              "repair": "The order is turned round. Ask about the sign of the speed at the start: does the area grow or shrink then?",
+              "answers": [
+                "bottom"
+              ]
+            },
+            {
+              "tag": "rises",
+              "repair": "Once the speed is below zero, the new strips count as minus. Can the area still grow then?",
+              "answers": [
+                "rises"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speed-from-area",
+      "title": "Speed out of distance",
+      "requires": [
+        "area-shape"
+      ],
+      "prompt": "The distance covered from the start to time t, the area under the speed graph, is t² + 3t metres.\nWhat is the speed at t = 5 s?",
+      "hint": "The speed is the derivative of the area under it. How fast is each term growing at that moment?",
+      "answer": {
+        "kind": "numeric",
+        "value": 13,
+        "abs_tol": 0.0001,
+        "unit": "m/s"
+      },
+      "misconceptions": [
+        {
+          "tag": "area",
+          "repair": "This is the area itself at that moment, the distance covered. The question asks how fast it is growing right then.",
+          "answers": [
+            40
+          ]
+        },
+        {
+          "tag": "average",
+          "repair": "This is the distance divided by the whole time: an average speed. The speed changes, so look at one instant only.",
+          "answers": [
+            8.0
+          ]
+        },
+        {
+          "tag": "lost-term",
+          "repair": "Only the first term was differentiated. The second one grows with time too and has its own slope.",
+          "answers": [
+            10
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The distance covered from the start to time t, the area under the speed graph, is 2t² + t metres.\nWhat is the speed at t = 4 s?",
+          "hint": "The speed is the derivative of the area under it. How fast is each term growing at that moment?",
+          "answer": {
+            "kind": "numeric",
+            "value": 17,
+            "abs_tol": 0.0001,
+            "unit": "m/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "area",
+              "repair": "This is the area itself at that moment, the distance covered. The question asks how fast it is growing right then.",
+              "answers": [
+                36
+              ]
+            },
+            {
+              "tag": "average",
+              "repair": "This is the distance divided by the whole time: an average speed. The speed changes, so look at one instant only.",
+              "answers": [
+                9
+              ]
+            },
+            {
+              "tag": "lost-term",
+              "repair": "Only the first term was differentiated. The second one grows with time too and has its own slope.",
+              "answers": [
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The distance covered from the start to time t, the area under the speed graph, is t³ metres.\nWhat is the speed at t = 2 s?",
+          "hint": "The speed is the derivative of the area under it. How fast is each term growing at that moment?",
+          "answer": {
+            "kind": "numeric",
+            "value": 12,
+            "abs_tol": 0.0001,
+            "unit": "m/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "area",
+              "repair": "This is the area itself at that moment, the distance covered. The question asks how fast it is growing right then.",
+              "answers": [
+                8
+              ]
+            },
+            {
+              "tag": "average",
+              "repair": "This is the distance divided by the whole time: an average speed. The speed changes, so look at one instant only.",
+              "answers": [
+                4.0
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The distance covered from the start to time t, the area under the speed graph, is 10t − t² metres.\nWhat is the speed at t = 2 s?",
+          "hint": "The speed is the derivative of the area under it. How fast is each term growing at that moment?",
+          "answer": {
+            "kind": "numeric",
+            "value": 6,
+            "abs_tol": 0.0001,
+            "unit": "m/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "area",
+              "repair": "This is the area itself at that moment, the distance covered. The question asks how fast it is growing right then.",
+              "answers": [
+                16
+              ]
+            },
+            {
+              "tag": "average",
+              "repair": "This is the distance divided by the whole time: an average speed. The speed changes, so look at one instant only.",
+              "answers": [
+                8.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "by-antiderivative",
+      "title": "An area without strips",
+      "requires": [
+        "speed-from-area"
+      ],
+      "prompt": "Find the area under f(x) = 3x² + 2 from x = 2 to x = 4.",
+      "hint": "Find an F whose derivative is f. By how much does F grow from the left end to the right one?",
+      "answer": {
+        "kind": "numeric",
+        "value": 60,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "no-lower",
+          "repair": "Only the right end was taken. The area starts at the left end, so what F already held there has to come off.",
+          "answers": [
+            72
+          ]
+        },
+        {
+          "tag": "of-f",
+          "repair": "The height itself was subtracted. First find the function whose derivative is this height.",
+          "answers": [
+            36
+          ]
+        },
+        {
+          "tag": "rectangle",
+          "repair": "This is one rectangle with the height at the right end. The height changes on the way.",
+          "answers": [
+            100
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Find the area under f(x) = 2x + 5 from x = 2 to x = 6.",
+          "hint": "Find an F whose derivative is f. By how much does F grow from the left end to the right one?",
+          "answer": {
+            "kind": "numeric",
+            "value": 52,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "no-lower",
+              "repair": "Only the right end was taken. The area starts at the left end, so what F already held there has to come off.",
+              "answers": [
+                66
+              ]
+            },
+            {
+              "tag": "of-f",
+              "repair": "The height itself was subtracted. First find the function whose derivative is this height.",
+              "answers": [
+                8
+              ]
+            },
+            {
+              "tag": "rectangle",
+              "repair": "This is one rectangle with the height at the right end. The height changes on the way.",
+              "answers": [
+                68
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Find the area under f(x) = 6x² from x = 1 to x = 2.",
+          "hint": "Find an F whose derivative is f. By how much does F grow from the left end to the right one?",
+          "answer": {
+            "kind": "numeric",
+            "value": 14,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "no-lower",
+              "repair": "Only the right end was taken. The area starts at the left end, so what F already held there has to come off.",
+              "answers": [
+                16
+              ]
+            },
+            {
+              "tag": "of-f",
+              "repair": "The height itself was subtracted. First find the function whose derivative is this height.",
+              "answers": [
+                18
+              ]
+            },
+            {
+              "tag": "rectangle",
+              "repair": "This is one rectangle with the height at the right end. The height changes on the way.",
+              "answers": [
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Find the area under f(x) = 4x³ from x = 1 to x = 3.",
+          "hint": "Find an F whose derivative is f. By how much does F grow from the left end to the right one?",
+          "answer": {
+            "kind": "numeric",
+            "value": 80,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "no-lower",
+              "repair": "Only the right end was taken. The area starts at the left end, so what F already held there has to come off.",
+              "answers": [
+                81
+              ]
+            },
+            {
+              "tag": "of-f",
+              "repair": "The height itself was subtracted. First find the function whose derivative is this height.",
+              "answers": [
+                104
+              ]
+            },
+            {
+              "tag": "rectangle",
+              "repair": "This is one rectangle with the height at the right end. The height changes on the way.",
+              "answers": [
+                216
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

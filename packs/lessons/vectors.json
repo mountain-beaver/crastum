@@ -1,0 +1,916 @@
+{
+  "schema": 2,
+  "id": "atlas.vectors",
+  "rev": 1,
+  "locale": "en",
+  "title": "Vectors",
+  "goals": [
+    "straight-across",
+    "right-angle",
+    "taste"
+  ],
+  "tasks": [
+    {
+      "id": "same-flight",
+      "title": "The same flight",
+      "prompt": "A drone flies from the point (2, 1) to the point (5, 5). Later it makes the same flight, as a vector, but starts at (−1, 3). Where does it end up?",
+      "hint": "First find the step itself, how far right and how far up the drone went: the end minus the start. Then take that step from the new start.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "same",
+            "text": "(5, 5)"
+          },
+          {
+            "key": "moved",
+            "text": "(2, 7)"
+          },
+          {
+            "key": "back",
+            "text": "(−4, −1)"
+          },
+          {
+            "key": "added",
+            "text": "(4, 8)"
+          }
+        ],
+        "correct": "moved"
+      },
+      "misconceptions": [
+        {
+          "tag": "arrow-as-place",
+          "repair": "That is where the first flight ended. A vector is a step, not a place: find how far the drone went and repeat it from the new start.",
+          "answers": [
+            "same"
+          ]
+        },
+        {
+          "tag": "step-reversed",
+          "repair": "This takes the step backwards. Check its direction: from the first point of the flight to the second.",
+          "answers": [
+            "back"
+          ]
+        },
+        {
+          "tag": "ends-added",
+          "repair": "The end of the first flight was added to the new start. What has to be added is the step itself: the end minus the start.",
+          "answers": [
+            "added"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A drone flies from the point (1, 2) to the point (4, 0). Later it makes the same flight, as a vector, but starts at (−2, 5). Where does it end up?",
+          "hint": "First find the step itself, how far right and how far up the drone went: the end minus the start. Then take that step from the new start.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "added",
+                "text": "(2, 5)"
+              },
+              {
+                "key": "back",
+                "text": "(−5, 7)"
+              },
+              {
+                "key": "moved",
+                "text": "(1, 3)"
+              },
+              {
+                "key": "same",
+                "text": "(4, 0)"
+              }
+            ],
+            "correct": "moved"
+          },
+          "misconceptions": [
+            {
+              "tag": "ends-added",
+              "repair": "The end of the first flight was added to the new start. What has to be added is the step itself: the end minus the start.",
+              "answers": [
+                "added"
+              ]
+            },
+            {
+              "tag": "step-reversed",
+              "repair": "This takes the step backwards. Check its direction: from the first point of the flight to the second.",
+              "answers": [
+                "back"
+              ]
+            },
+            {
+              "tag": "arrow-as-place",
+              "repair": "That is where the first flight ended. A vector is a step, not a place: find how far the drone went and repeat it from the new start.",
+              "answers": [
+                "same"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A drone flies from the point (6, 1) to the point (2, 4). Later it makes the same flight, as a vector, but starts at (3, −2). Where does it end up?",
+          "hint": "First find the step itself, how far right and how far up the drone went: the end minus the start. Then take that step from the new start.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "moved",
+                "text": "(−1, 1)"
+              },
+              {
+                "key": "same",
+                "text": "(2, 4)"
+              },
+              {
+                "key": "added",
+                "text": "(5, 2)"
+              },
+              {
+                "key": "back",
+                "text": "(7, −5)"
+              }
+            ],
+            "correct": "moved"
+          },
+          "misconceptions": [
+            {
+              "tag": "arrow-as-place",
+              "repair": "That is where the first flight ended. A vector is a step, not a place: find how far the drone went and repeat it from the new start.",
+              "answers": [
+                "same"
+              ]
+            },
+            {
+              "tag": "ends-added",
+              "repair": "The end of the first flight was added to the new start. What has to be added is the step itself: the end minus the start.",
+              "answers": [
+                "added"
+              ]
+            },
+            {
+              "tag": "step-reversed",
+              "repair": "This takes the step backwards. Check its direction: from the first point of the flight to the second.",
+              "answers": [
+                "back"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-tugs",
+      "title": "Two tugs",
+      "requires": [
+        "same-flight"
+      ],
+      "prompt": "Two tugs pull a barge with the forces (7, 1) and (−1, 7), in kilonewtons. How large is the total force?",
+      "hint": "Add the two vectors part by part, then take the length of the result with Pythagoras.",
+      "answer": {
+        "kind": "numeric",
+        "value": 10,
+        "abs_tol": 0.01,
+        "unit": "kN"
+      },
+      "misconceptions": [
+        {
+          "tag": "lengths-added",
+          "repair": "The two lengths were added. That works only when both tugs pull the same way. Add the arrows first, then measure the result.",
+          "answers": [
+            14.1,
+            14.14
+          ]
+        },
+        {
+          "tag": "parts-added",
+          "repair": "The two parts of the total force were simply added. They are at a right angle, so the length follows from Pythagoras.",
+          "answers": [
+            14
+          ]
+        },
+        {
+          "tag": "not-rooted",
+          "repair": "This is the square of the length. One operation is still missing.",
+          "answers": [
+            100
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Two tugs pull a barge with the forces (9, 4) and (−4, 8), in kilonewtons. How large is the total force?",
+          "hint": "Add the two vectors part by part, then take the length of the result with Pythagoras.",
+          "answer": {
+            "kind": "numeric",
+            "value": 13,
+            "abs_tol": 0.01,
+            "unit": "kN"
+          },
+          "misconceptions": [
+            {
+              "tag": "lengths-added",
+              "repair": "The two lengths were added. That works only when both tugs pull the same way. Add the arrows first, then measure the result.",
+              "answers": [
+                18.8,
+                18.79
+              ]
+            },
+            {
+              "tag": "parts-added",
+              "repair": "The two parts of the total force were simply added. They are at a right angle, so the length follows from Pythagoras.",
+              "answers": [
+                17
+              ]
+            },
+            {
+              "tag": "not-rooted",
+              "repair": "This is the square of the length. One operation is still missing.",
+              "answers": [
+                169
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Two tugs pull a barge with the forces (12, 2) and (−4, 13), in kilonewtons. How large is the total force?",
+          "hint": "Add the two vectors part by part, then take the length of the result with Pythagoras.",
+          "answer": {
+            "kind": "numeric",
+            "value": 17,
+            "abs_tol": 0.01,
+            "unit": "kN"
+          },
+          "misconceptions": [
+            {
+              "tag": "lengths-added",
+              "repair": "The two lengths were added. That works only when both tugs pull the same way. Add the arrows first, then measure the result.",
+              "answers": [
+                25.8,
+                25.77
+              ]
+            },
+            {
+              "tag": "parts-added",
+              "repair": "The two parts of the total force were simply added. They are at a right angle, so the length follows from Pythagoras.",
+              "answers": [
+                23
+              ]
+            },
+            {
+              "tag": "not-rooted",
+              "repair": "This is the square of the length. One operation is still missing.",
+              "answers": [
+                289
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "straight-across",
+      "title": "Straight to the pier",
+      "requires": [
+        "two-tugs"
+      ],
+      "prompt": "A ferry must go straight to the pier exactly opposite. Its engine drives it at 13 km/h through the water, and the river flows at 5 km/h. It points a little upstream. How fast does it approach the other bank?",
+      "hint": "The engine arrow plus the river arrow must point straight across. Draw the three arrows: they make a triangle with a right angle.",
+      "answer": {
+        "kind": "numeric",
+        "value": 12,
+        "abs_tol": 0.05,
+        "unit": "km/h"
+      },
+      "misconceptions": [
+        {
+          "tag": "speeds-subtracted",
+          "repair": "The speeds were subtracted as if the river flowed straight against the ferry. It flows sideways: draw the arrows and look for the right angle.",
+          "answers": [
+            8
+          ]
+        },
+        {
+          "tag": "speeds-added",
+          "repair": "The speeds were added as if the river pushed the ferry towards the other bank. It pushes sideways only.",
+          "answers": [
+            18
+          ]
+        },
+        {
+          "tag": "engine-only",
+          "repair": "That is the whole engine arrow. Part of it is spent on holding against the river, and only the rest leads across.",
+          "answers": [
+            13
+          ]
+        },
+        {
+          "tag": "wrong-hypotenuse",
+          "repair": "Here the engine arrow was taken as one side of the right angle. The ferry goes straight, so the engine arrow is the longest side of the triangle.",
+          "answers": [
+            13.9
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A ferry must go straight to the pier exactly opposite. Its engine drives it at 17 km/h through the water, and the river flows at 8 km/h. It points a little upstream. How fast does it approach the other bank?",
+          "hint": "The engine arrow plus the river arrow must point straight across. Draw the three arrows: they make a triangle with a right angle.",
+          "answer": {
+            "kind": "numeric",
+            "value": 15,
+            "abs_tol": 0.05,
+            "unit": "km/h"
+          },
+          "misconceptions": [
+            {
+              "tag": "speeds-subtracted",
+              "repair": "The speeds were subtracted as if the river flowed straight against the ferry. It flows sideways: draw the arrows and look for the right angle.",
+              "answers": [
+                9
+              ]
+            },
+            {
+              "tag": "speeds-added",
+              "repair": "The speeds were added as if the river pushed the ferry towards the other bank. It pushes sideways only.",
+              "answers": [
+                25
+              ]
+            },
+            {
+              "tag": "engine-only",
+              "repair": "That is the whole engine arrow. Part of it is spent on holding against the river, and only the rest leads across.",
+              "answers": [
+                17
+              ]
+            },
+            {
+              "tag": "wrong-hypotenuse",
+              "repair": "Here the engine arrow was taken as one side of the right angle. The ferry goes straight, so the engine arrow is the longest side of the triangle.",
+              "answers": [
+                18.8
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A ferry must go straight to the pier exactly opposite. Its engine drives it at 25 km/h through the water, and the river flows at 7 km/h. It points a little upstream. How fast does it approach the other bank?",
+          "hint": "The engine arrow plus the river arrow must point straight across. Draw the three arrows: they make a triangle with a right angle.",
+          "answer": {
+            "kind": "numeric",
+            "value": 24,
+            "abs_tol": 0.05,
+            "unit": "km/h"
+          },
+          "misconceptions": [
+            {
+              "tag": "speeds-subtracted",
+              "repair": "The speeds were subtracted as if the river flowed straight against the ferry. It flows sideways: draw the arrows and look for the right angle.",
+              "answers": [
+                18
+              ]
+            },
+            {
+              "tag": "speeds-added",
+              "repair": "The speeds were added as if the river pushed the ferry towards the other bank. It pushes sideways only.",
+              "answers": [
+                32
+              ]
+            },
+            {
+              "tag": "engine-only",
+              "repair": "That is the whole engine arrow. Part of it is spent on holding against the river, and only the rest leads across.",
+              "answers": [
+                25
+              ]
+            },
+            {
+              "tag": "wrong-hypotenuse",
+              "repair": "Here the engine arrow was taken as one side of the right angle. The ferry goes straight, so the engine arrow is the longest side of the triangle.",
+              "answers": [
+                26.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-many",
+      "title": "How many steps",
+      "requires": [
+        "two-tugs"
+      ],
+      "prompt": "Let a = (2, −1) and b = (7, 1). For which number k is b + k·a equal to (1, 4)?",
+      "hint": "Compare one coordinate at a time: what must k times a add to b? Check your k in the other coordinate.",
+      "answer": {
+        "kind": "numeric",
+        "value": -3,
+        "abs_tol": 0.001
+      },
+      "misconceptions": [
+        {
+          "tag": "sign",
+          "repair": "Check this number: b plus that many steps a moves away from the target. In which direction along a do you have to go?",
+          "answers": [
+            3
+          ]
+        },
+        {
+          "tag": "not-divided",
+          "repair": "This is how much the first coordinate has to change. One step a changes it by less or more than 1: how many steps is that?",
+          "answers": [
+            -6
+          ]
+        },
+        {
+          "tag": "start-forgotten",
+          "repair": "The step b was left out: the steps a begin where b ends, not at the origin.",
+          "answers": [
+            0.5
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Let a = (2, 3) and b = (10, 5). For which number k is b + k·a equal to (2, −7)?",
+          "hint": "Compare one coordinate at a time: what must k times a add to b? Check your k in the other coordinate.",
+          "answer": {
+            "kind": "numeric",
+            "value": -4,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "sign",
+              "repair": "Check this number: b plus that many steps a moves away from the target. In which direction along a do you have to go?",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "not-divided",
+              "repair": "This is how much the first coordinate has to change. One step a changes it by less or more than 1: how many steps is that?",
+              "answers": [
+                -8
+              ]
+            },
+            {
+              "tag": "start-forgotten",
+              "repair": "The step b was left out: the steps a begin where b ends, not at the origin.",
+              "answers": [
+                1.0
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Let a = (−2, 1) and b = (3, −4). For which number k is b + k·a equal to (9, −7)?",
+          "hint": "Compare one coordinate at a time: what must k times a add to b? Check your k in the other coordinate.",
+          "answer": {
+            "kind": "numeric",
+            "value": -3,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "sign",
+              "repair": "Check this number: b plus that many steps a moves away from the target. In which direction along a do you have to go?",
+              "answers": [
+                3
+              ]
+            },
+            {
+              "tag": "not-divided",
+              "repair": "This is how much the first coordinate has to change. One step a changes it by less or more than 1: how many steps is that?",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "start-forgotten",
+              "repair": "The step b was left out: the steps a begin where b ends, not at the origin.",
+              "answers": [
+                -4.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-line",
+      "title": "Find the slip",
+      "requires": [
+        "how-many"
+      ],
+      "prompt": "A student checks whether a = (3, −2) and b = (4, 6) are at a right angle.\n1) a·b = 3 · 4 + (−2) · 6\n2) = 12 + 12\n3) = 24\n4) 24 is not 0, so there is no right angle.\nWhich is the first wrong line?",
+      "hint": "The dot product multiplies first with first and second with second, and adds. A right angle means the result is zero.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "1",
+            "text": "Line 1"
+          },
+          {
+            "key": "2",
+            "text": "Line 2"
+          },
+          {
+            "key": "3",
+            "text": "Line 3"
+          },
+          {
+            "key": "4",
+            "text": "Line 4"
+          }
+        ],
+        "correct": "2"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-1",
+          "repair": "This line is right: check each product and its sign. The mistake comes later.",
+          "answers": [
+            "1"
+          ]
+        },
+        {
+          "tag": "line-3",
+          "repair": "This line follows correctly from the one above it. The mistake is earlier: look for the first place.",
+          "answers": [
+            "3"
+          ]
+        },
+        {
+          "tag": "line-4",
+          "repair": "This line follows correctly from the one above it. The mistake is earlier: look for the first place.",
+          "answers": [
+            "4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A student checks whether a = (2, 5) and b = (10, −4) are at a right angle.\n1) a·b = 2 · (−4) + 5 · 10\n2) = −8 + 50\n3) = 42\n4) 42 is not 0, so there is no right angle.\nWhich is the first wrong line?",
+          "hint": "The dot product multiplies first with first and second with second, and adds. A right angle means the result is zero.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "1"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-2",
+              "repair": "This line follows correctly from the one above it. The mistake is earlier: look for the first place.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "This line follows correctly from the one above it. The mistake is earlier: look for the first place.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "This line follows correctly from the one above it. The mistake is earlier: look for the first place.",
+              "answers": [
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A student checks whether a = (4, 1) and b = (−2, 8) are at a right angle.\n1) a·b = 4 · (−2) + 1 · 8\n2) = −8 + 8\n3) = 0\n4) The product is 0, so one of the arrows has length 0.\nWhich is the first wrong line?",
+          "hint": "The dot product multiplies first with first and second with second, and adds. A right angle means the result is zero.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "4"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "This line is right: check each product and its sign. The mistake comes later.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "This line is right: check each product and its sign. The mistake comes later.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "This line is right: check each product and its sign. The mistake comes later.",
+              "answers": [
+                "3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "right-angle",
+      "title": "Make a right angle",
+      "requires": [
+        "wrong-line"
+      ],
+      "prompt": "For which number t is the arrow (3, t) at a right angle to the arrow (4, 6)?",
+      "hint": "At a right angle the dot product is zero. Write it out with t and solve.",
+      "answer": {
+        "kind": "numeric",
+        "value": -2,
+        "abs_tol": 0.001
+      },
+      "misconceptions": [
+        {
+          "tag": "sign",
+          "repair": "With this t the two products have the same sign and add up instead of cancelling. Put it back into the dot product.",
+          "answers": [
+            2
+          ]
+        },
+        {
+          "tag": "parallel",
+          "repair": "Equal ratios put the two arrows on one line. For a right angle the dot product has to be zero.",
+          "answers": [
+            4.5
+          ]
+        },
+        {
+          "tag": "not-divided",
+          "repair": "This is what the term with t must be equal to. Divide by the number that stands next to t.",
+          "answers": [
+            -12
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "For which number t is the arrow (t, 4) at a right angle to the arrow (2, 3)?",
+          "hint": "At a right angle the dot product is zero. Write it out with t and solve.",
+          "answer": {
+            "kind": "numeric",
+            "value": -6,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "sign",
+              "repair": "With this t the two products have the same sign and add up instead of cancelling. Put it back into the dot product.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "parallel",
+              "repair": "Equal ratios put the two arrows on one line. For a right angle the dot product has to be zero.",
+              "answers": [
+                2.667,
+                2.67
+              ]
+            },
+            {
+              "tag": "not-divided",
+              "repair": "This is what the term with t must be equal to. Divide by the number that stands next to t.",
+              "answers": [
+                -12
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "For which number t is the arrow (t, 6) at a right angle to the arrow (8, −4)?",
+          "hint": "At a right angle the dot product is zero. Write it out with t and solve.",
+          "answer": {
+            "kind": "numeric",
+            "value": 3,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "sign",
+              "repair": "With this t the two products have the same sign and add up instead of cancelling. Put it back into the dot product.",
+              "answers": [
+                -3
+              ]
+            },
+            {
+              "tag": "parallel",
+              "repair": "Equal ratios put the two arrows on one line. For a right angle the dot product has to be zero.",
+              "answers": [
+                -12
+              ]
+            },
+            {
+              "tag": "not-divided",
+              "repair": "This is what the term with t must be equal to. Divide by the number that stands next to t.",
+              "answers": [
+                24
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taste",
+      "title": "A matter of taste",
+      "requires": [
+        "wrong-line"
+      ],
+      "prompt": "A film app describes a film by two numbers from −5 to 5, (action, romance), and a viewer’s taste the same way. A film’s score is the dot product of the two. Maya’s taste is (4, −2): she likes action and dislikes romance. Which film scores highest?",
+      "hint": "The score is the dot product: multiply action by action and romance by romance, then add. A minus times a minus is a plus.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "longest",
+            "text": "Film A: (5, 5)"
+          },
+          {
+            "key": "best",
+            "text": "Film B: (3, −4)"
+          },
+          {
+            "key": "alike",
+            "text": "Film C: (4, −1)"
+          },
+          {
+            "key": "one",
+            "text": "Film D: (0, −5)"
+          }
+        ],
+        "correct": "best"
+      },
+      "misconceptions": [
+        {
+          "tag": "longest",
+          "repair": "This film has large numbers, but where the taste and the film disagree in sign the score goes down. Work out both products.",
+          "answers": [
+            "longest"
+          ]
+        },
+        {
+          "tag": "alike",
+          "repair": "Its numbers look the most like the taste, but the app does not compare them for likeness. It multiplies pair by pair and adds.",
+          "answers": [
+            "alike"
+          ]
+        },
+        {
+          "tag": "one",
+          "repair": "Only one of the two numbers was looked at. The score takes both: multiply pair by pair and add.",
+          "answers": [
+            "one"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A film app describes a film by two numbers from −5 to 5, (action, romance), and a viewer’s taste the same way. A film’s score is the dot product of the two. Leo’s taste is (−2, 4): he dislikes action and likes romance. Which film scores highest?",
+          "hint": "The score is the dot product: multiply action by action and romance by romance, then add. A minus times a minus is a plus.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "alike",
+                "text": "Film A: (−2, 4)"
+              },
+              {
+                "key": "one",
+                "text": "Film B: (0, 5)"
+              },
+              {
+                "key": "best",
+                "text": "Film C: (−4, 4)"
+              },
+              {
+                "key": "longest",
+                "text": "Film D: (5, 5)"
+              }
+            ],
+            "correct": "best"
+          },
+          "misconceptions": [
+            {
+              "tag": "alike",
+              "repair": "Its numbers look the most like the taste, but the app does not compare them for likeness. It multiplies pair by pair and adds.",
+              "answers": [
+                "alike"
+              ]
+            },
+            {
+              "tag": "one",
+              "repair": "Only one of the two numbers was looked at. The score takes both: multiply pair by pair and add.",
+              "answers": [
+                "one"
+              ]
+            },
+            {
+              "tag": "longest",
+              "repair": "This film has large numbers, but where the taste and the film disagree in sign the score goes down. Work out both products.",
+              "answers": [
+                "longest"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A film app describes a film by two numbers from −5 to 5, (action, romance), and a viewer’s taste the same way. A film’s score is the dot product of the two. Nina’s taste is (5, 1): she wants action above all. Which film scores highest?",
+          "hint": "The score is the dot product: multiply action by action and romance by romance, then add. A minus times a minus is a plus.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "one",
+                "text": "Film A: (5, −4)"
+              },
+              {
+                "key": "alike",
+                "text": "Film B: (5, −1)"
+              },
+              {
+                "key": "longest",
+                "text": "Film C: (3, 3)"
+              },
+              {
+                "key": "best",
+                "text": "Film D: (4, 5)"
+              }
+            ],
+            "correct": "best"
+          },
+          "misconceptions": [
+            {
+              "tag": "one",
+              "repair": "Only one of the two numbers was looked at. The score takes both: multiply pair by pair and add.",
+              "answers": [
+                "one"
+              ]
+            },
+            {
+              "tag": "alike",
+              "repair": "Its numbers look the most like the taste, but the app does not compare them for likeness. It multiplies pair by pair and adds.",
+              "answers": [
+                "alike"
+              ]
+            },
+            {
+              "tag": "longest",
+              "repair": "Both numbers help here, but not equally: the taste multiplies action by much more than romance. Work out both products.",
+              "answers": [
+                "longest"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

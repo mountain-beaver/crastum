@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-generated-save"
+description = "Enables the generated_save command without any pre-configured scope."
+commands.allow = ["generated_save"]
+
+[[permission]]
+identifier = "deny-generated-save"
+description = "Denies the generated_save command without any pre-configured scope."
+commands.deny = ["generated_save"]

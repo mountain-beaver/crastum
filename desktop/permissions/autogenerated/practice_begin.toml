@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-practice-begin"
+description = "Enables the practice_begin command without any pre-configured scope."
+commands.allow = ["practice_begin"]
+
+[[permission]]
+identifier = "deny-practice-begin"
+description = "Denies the practice_begin command without any pre-configured scope."
+commands.deny = ["practice_begin"]

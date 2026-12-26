@@ -1,0 +1,151 @@
+{
+  "schema": 2,
+  "id": "draft.photosynthesis",
+  "rev": 1,
+  "locale": "en",
+  "title": "Photosynthesis basics",
+  "goals": [
+    "count-glucose",
+    "oxygen-count"
+  ],
+  "sources": [
+    {
+      "id": "textbook",
+      "title": "Biology textbook, chapter 8",
+      "excerpts": [
+        {
+          "id": "eq",
+          "text": "6 CO2 + 6 H2O -> C6H12O6 + 6 O2",
+          "location": {
+            "pages": [
+              112,
+              113
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "inputs",
+      "title": "What goes in",
+      "prompt": "Which of these does a leaf take in for photosynthesis?",
+      "hint": "Think of what the plant absorbs from air and soil.",
+      "answer": {
+        "kind": "multi_select",
+        "options": [
+          {
+            "key": "co2",
+            "text": "Carbon dioxide"
+          },
+          {
+            "key": "h2o",
+            "text": "Water"
+          },
+          {
+            "key": "o2",
+            "text": "Oxygen"
+          }
+        ],
+        "correct": [
+          "co2",
+          "h2o"
+        ]
+      },
+      "misconceptions": [
+        {
+          "tag": "oxygen-in",
+          "repair": "Oxygen is released, not taken in, during photosynthesis.",
+          "answers": [
+            [
+              "co2",
+              "o2"
+            ]
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "excerpt": "eq"
+        }
+      ]
+    },
+    {
+      "id": "count-glucose",
+      "title": "Molecules of CO2",
+      "prompt": "Write the number of CO2 molecules needed for n glucose molecules, as shown in the graph.",
+      "hint": "Count the carbon atoms in C6H12O6.",
+      "requires": [
+        "inputs"
+      ],
+      "answer": {
+        "kind": "expression",
+        "expr": "6n",
+        "vars": {
+          "n": [
+            1,
+            10
+          ]
+        }
+      },
+      "misconceptions": [
+        {
+          "tag": "one-to-one",
+          "repair": "Each glucose has six carbon atoms, each from one CO2.",
+          "answers": [
+            "n"
+          ]
+        }
+      ],
+      "scene": {
+        "kind": "function_plot",
+        "expr": "6*x",
+        "x": [
+          0,
+          5
+        ],
+        "y": [
+          0,
+          30
+        ],
+        "table": {
+          "caption": "CO2 needed for n glucose molecules",
+          "columns": [
+            "n",
+            "CO2"
+          ],
+          "rows": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              12
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "oxygen-count",
+      "title": "Molecules of O2",
+      "prompt": "How many O2 molecules are released when one glucose molecule is made?",
+      "hint": "The equation shows as many O2 as CO2.",
+      "answer": {
+        "kind": "integer",
+        "value": 6
+      },
+      "misconceptions": [
+        {
+          "tag": "one-oxygen",
+          "repair": "Six O2 molecules are released, one for each CO2 used.",
+          "answers": [
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

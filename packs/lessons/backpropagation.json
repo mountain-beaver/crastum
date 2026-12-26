@@ -1,0 +1,832 @@
+{
+  "schema": 2,
+  "id": "atlas.backpropagation",
+  "rev": 1,
+  "locale": "en",
+  "title": "Backpropagation",
+  "goals": [
+    "extra-runs",
+    "wrong-line",
+    "fork",
+    "closed-bend",
+    "long-chain"
+  ],
+  "tasks": [
+    {
+      "id": "extra-runs",
+      "title": "The price of nudging",
+      "prompt": "A network has 500 knobs, and you find every slope by nudging the knobs one at a time. How many runs of the network are enough for one example?",
+      "hint": "A slope is found from two losses: after the nudge and before it. Ask which of the two has to be worked out anew for each knob.",
+      "answer": {
+        "kind": "numeric",
+        "value": 501,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "no-base",
+          "repair": "These are the runs with a nudge. Each is compared with the loss before the nudge, and that loss has to be found too.",
+          "answers": [
+            500
+          ]
+        },
+        {
+          "tag": "two-each",
+          "repair": "The run without nudges is the same for all the knobs: it is made once and used again.",
+          "answers": [
+            1000
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A network has 80 knobs, and you find every slope by nudging the knobs one at a time. How many runs of the network are enough for one example?",
+          "hint": "A slope is found from two losses: after the nudge and before it. Ask which of the two has to be worked out anew for each knob.",
+          "answer": {
+            "kind": "numeric",
+            "value": 81,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "no-base",
+              "repair": "These are the runs with a nudge. Each is compared with the loss before the nudge, and that loss has to be found too.",
+              "answers": [
+                80
+              ]
+            },
+            {
+              "tag": "two-each",
+              "repair": "The run without nudges is the same for all the knobs: it is made once and used again.",
+              "answers": [
+                160
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A network has 2000 knobs, and you find every slope by nudging the knobs one at a time. How many runs of the network are enough for one example?",
+          "hint": "A slope is found from two losses: after the nudge and before it. Ask which of the two has to be worked out anew for each knob.",
+          "answer": {
+            "kind": "numeric",
+            "value": 2001,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "no-base",
+              "repair": "These are the runs with a nudge. Each is compared with the loss before the nudge, and that loss has to be found too.",
+              "answers": [
+                2000
+              ]
+            },
+            {
+              "tag": "two-each",
+              "repair": "The run without nudges is the same for all the knobs: it is made once and used again.",
+              "answers": [
+                4000
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "title": "Slopes along a chain",
+      "prompt": "A chain: p = 3·u, then q = p + 5, then L = q². Find the slope of L with respect to u at u = 1.",
+      "hint": "Run the numbers forward first. Then take the slope of each link and multiply them from the end.",
+      "answer": {
+        "kind": "numeric",
+        "value": 48,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "last-only",
+          "repair": "This is the slope by q. Two links stand between u and q, and a small change of u is enlarged on the way.",
+          "answers": [
+            16
+          ]
+        },
+        {
+          "tag": "added",
+          "repair": "Local slopes along a chain multiply: each link enlarges what the link before it has already enlarged.",
+          "answers": [
+            20,
+            19
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A chain: p = 4·u, then q = p − 3, then L = q². Find the slope of L with respect to u at u = 2.",
+          "hint": "Run the numbers forward first. Then take the slope of each link and multiply them from the end.",
+          "answer": {
+            "kind": "numeric",
+            "value": 40,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "last-only",
+              "repair": "This is the slope by q. Two links stand between u and q, and a small change of u is enlarged on the way.",
+              "answers": [
+                10
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "Local slopes along a chain multiply: each link enlarges what the link before it has already enlarged.",
+              "answers": [
+                15,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A chain: p = 5·u, then q = p + 2, then L = q². Find the slope of L with respect to u at u = 1.",
+          "hint": "Run the numbers forward first. Then take the slope of each link and multiply them from the end.",
+          "answer": {
+            "kind": "numeric",
+            "value": 70,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "last-only",
+              "repair": "This is the slope by q. Two links stand between u and q, and a small change of u is enlarged on the way.",
+              "answers": [
+                14
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "Local slopes along a chain multiply: each link enlarges what the link before it has already enlarged.",
+              "answers": [
+                20,
+                19
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weight-slope",
+      "title": "The slope of a weight",
+      "requires": [
+        "chain"
+      ],
+      "prompt": "A link computes y = w·h with w = 0.5 and h = 7. The slope of the loss with respect to y is 4. What is the slope with respect to w?",
+      "hint": "Move w a little and see how many times as much y moves. That number multiplies the slope that arrived.",
+      "answer": {
+        "kind": "numeric",
+        "value": 28,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "times-weight",
+          "repair": "You multiplied by the weight itself. When w moves, y moves as many times as much as the number standing next to w.",
+          "answers": [
+            2
+          ]
+        },
+        {
+          "tag": "passed-on",
+          "repair": "This is the slope that arrived at y. It still has to pass through the multiplication.",
+          "answers": [
+            4
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A link computes y = w·h with w = 3 and h = −2. The slope of the loss with respect to y is 5. What is the slope with respect to w?",
+          "hint": "Move w a little and see how many times as much y moves. That number multiplies the slope that arrived.",
+          "answer": {
+            "kind": "numeric",
+            "value": -10,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "times-weight",
+              "repair": "You multiplied by the weight itself. When w moves, y moves as many times as much as the number standing next to w.",
+              "answers": [
+                15
+              ]
+            },
+            {
+              "tag": "passed-on",
+              "repair": "This is the slope that arrived at y. It still has to pass through the multiplication.",
+              "answers": [
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A link computes y = w·h with w = −4 and h = 1.5. The slope of the loss with respect to y is 6. What is the slope with respect to w?",
+          "hint": "Move w a little and see how many times as much y moves. That number multiplies the slope that arrived.",
+          "answer": {
+            "kind": "numeric",
+            "value": 9,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "times-weight",
+              "repair": "You multiplied by the weight itself. When w moves, y moves as many times as much as the number standing next to w.",
+              "answers": [
+                -24
+              ]
+            },
+            {
+              "tag": "passed-on",
+              "repair": "This is the slope that arrived at y. It still has to pass through the multiplication.",
+              "answers": [
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-line",
+      "title": "Find the mistake",
+      "requires": [
+        "weight-slope"
+      ],
+      "prompt": "y = w₂·h, h = ReLU(a), a = w₁·x + b, L = (y − 17)². Here x = 3, w₁ = 2, b = −1, w₂ = 4, so a = 5, h = 5, y = 20. In which line is the first mistake?\n1. slope by y: 2 · 3 = 6\n2. slope by w₂: 6 · 5 = 30\n3. slope by h: 6 · 4 = 24\n4. slope by a: 24 · 1 = 24\n5. slope by w₁: 24 · 2 = 48",
+      "hint": "Check the lines from the top. For each one ask what moves when the thing named in it moves, and how many times as much.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "1",
+            "text": "Line 1"
+          },
+          {
+            "key": "2",
+            "text": "Line 2"
+          },
+          {
+            "key": "3",
+            "text": "Line 3"
+          },
+          {
+            "key": "4",
+            "text": "Line 4"
+          },
+          {
+            "key": "5",
+            "text": "Line 5"
+          }
+        ],
+        "correct": "5"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-1",
+          "repair": "Line 1 is right: the slope of a square is twice what is squared.",
+          "answers": [
+            "1"
+          ]
+        },
+        {
+          "tag": "line-2",
+          "repair": "Line 2 is right: when w₂ moves, y moves h times as much.",
+          "answers": [
+            "2"
+          ]
+        },
+        {
+          "tag": "line-3",
+          "repair": "Line 3 is right: when h moves, y moves w₂ times as much.",
+          "answers": [
+            "3"
+          ]
+        },
+        {
+          "tag": "line-4",
+          "repair": "Line 4 is right: a is above zero, so the bend passes the slope on unchanged.",
+          "answers": [
+            "4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "y = w₂·h, h = ReLU(a), a = w₁·x + b, L = (y − 18)². Here x = 2, w₁ = 3, b = −2, w₂ = 5, so a = 4, h = 4, y = 20. In which line is the first mistake?\n1. slope by y: 2 · 2 = 4\n2. slope by w₂: 4 · 5 = 20\n3. slope by h: 4 · 5 = 20\n4. slope by a: 20 · 1 = 20\n5. slope by w₁: 20 · 2 = 40",
+          "hint": "Check the lines from the top. For each one ask what moves when the thing named in it moves, and how many times as much.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              },
+              {
+                "key": "5",
+                "text": "Line 5"
+              }
+            ],
+            "correct": "2"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: the slope of a square is twice what is squared.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 is right: when h moves, y moves w₂ times as much.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "Line 4 is right: a is above zero, so the bend passes the slope on unchanged.",
+              "answers": [
+                "4"
+              ]
+            },
+            {
+              "tag": "line-5",
+              "repair": "Line 5 is right: when w₁ moves, a moves x times as much.",
+              "answers": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "y = w₂·h, h = ReLU(a), a = w₁·x + b, L = (y − 13)². Here x = 4, w₁ = 2, b = −5, w₂ = 6, so a = 3, h = 3, y = 18. In which line is the first mistake?\n1. slope by y: 2 · 5 = 10\n2. slope by w₂: 10 · 3 = 30\n3. slope by h: 10 · 3 = 30\n4. slope by a: 30 · 1 = 30\n5. slope by w₁: 30 · 4 = 120",
+          "hint": "Check the lines from the top. For each one ask what moves when the thing named in it moves, and how many times as much.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              },
+              {
+                "key": "5",
+                "text": "Line 5"
+              }
+            ],
+            "correct": "3"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: the slope of a square is twice what is squared.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Line 2 is right: when w₂ moves, y moves h times as much.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "This line takes the number from above and multiplies it correctly. The mistake came earlier.",
+              "answers": [
+                "4"
+              ]
+            },
+            {
+              "tag": "line-5",
+              "repair": "This line takes the number from above and multiplies it correctly. The mistake came earlier.",
+              "answers": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "y = w₂·h, h = ReLU(a), a = w₁·x + b, L = (y − 2)². Here x = 5, w₁ = 2, b = −8, w₂ = 3, so a = 2, h = 2, y = 6. In which line is the first mistake?\n1. slope by y: 2 · 4 = 8\n2. slope by w₂: 8 · 2 = 16\n3. slope by h: 8 · 3 = 24\n4. slope by a: 24 · 2 = 48\n5. slope by w₁: 48 · 5 = 240",
+          "hint": "Check the lines from the top. For each one ask what moves when the thing named in it moves, and how many times as much.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "1",
+                "text": "Line 1"
+              },
+              {
+                "key": "2",
+                "text": "Line 2"
+              },
+              {
+                "key": "3",
+                "text": "Line 3"
+              },
+              {
+                "key": "4",
+                "text": "Line 4"
+              },
+              {
+                "key": "5",
+                "text": "Line 5"
+              }
+            ],
+            "correct": "4"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "Line 1 is right: the slope of a square is twice what is squared.",
+              "answers": [
+                "1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Line 2 is right: when w₂ moves, y moves h times as much.",
+              "answers": [
+                "2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "Line 3 is right: when h moves, y moves w₂ times as much.",
+              "answers": [
+                "3"
+              ]
+            },
+            {
+              "tag": "line-5",
+              "repair": "This line takes the number from above and multiplies it correctly. The mistake came earlier.",
+              "answers": [
+                "5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fork",
+      "title": "Two roads",
+      "requires": [
+        "weight-slope"
+      ],
+      "prompt": "The number h goes into p = 3·h and into q = −h, and then y = p + q. The slope of the loss with respect to y is 5. What is the slope with respect to h?",
+      "hint": "Follow each road from y back to h, keeping the signs, and then see what the two bring together.",
+      "answer": {
+        "kind": "numeric",
+        "value": 10,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "one-road",
+          "repair": "This is what comes back along the road through p alone. When h moves, q moves too.",
+          "answers": [
+            15
+          ]
+        },
+        {
+          "tag": "sizes-added",
+          "repair": "The two roads pull in opposite directions, so their shares are added with their signs.",
+          "answers": [
+            20,
+            -20
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The number h goes into p = −5·h and into q = 2·h, and then y = p + q. The slope of the loss with respect to y is 4. What is the slope with respect to h?",
+          "hint": "Follow each road from y back to h, keeping the signs, and then see what the two bring together.",
+          "answer": {
+            "kind": "numeric",
+            "value": -12,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "one-road",
+              "repair": "This is what comes back along the road through p alone. When h moves, q moves too.",
+              "answers": [
+                -20
+              ]
+            },
+            {
+              "tag": "sizes-added",
+              "repair": "The two roads pull in opposite directions, so their shares are added with their signs.",
+              "answers": [
+                28,
+                -28
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The number h goes into p = 2·h and into q = −6·h, and then y = p + q. The slope of the loss with respect to y is 3. What is the slope with respect to h?",
+          "hint": "Follow each road from y back to h, keeping the signs, and then see what the two bring together.",
+          "answer": {
+            "kind": "numeric",
+            "value": -12,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "one-road",
+              "repair": "This is what comes back along the road through p alone. When h moves, q moves too.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "sizes-added",
+              "repair": "The two roads pull in opposite directions, so their shares are added with their signs.",
+              "answers": [
+                24,
+                -24
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "closed-bend",
+      "title": "One step on one example",
+      "requires": [
+        "weight-slope"
+      ],
+      "prompt": "One example: a = w·x + b, y = ReLU(a), loss (y − 5)². Now x = 2, w = −3, b = 1. One step of gradient descent is made on this example. What happens to w?",
+      "hint": "Find a, then the slope by w along the chain. A step goes against the slope.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "grows",
+            "text": "w grows"
+          },
+          {
+            "key": "shrinks",
+            "text": "w shrinks"
+          },
+          {
+            "key": "stays",
+            "text": "w stays as it is"
+          }
+        ],
+        "correct": "stays"
+      },
+      "misconceptions": [
+        {
+          "tag": "says-grows",
+          "repair": "The loss is large, but work out a and see what the bend lets through on the way back.",
+          "answers": [
+            "grows"
+          ]
+        },
+        {
+          "tag": "says-shrinks",
+          "repair": "The loss is large, but work out a and see what the bend lets through on the way back.",
+          "answers": [
+            "shrinks"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "One example: a = w·x + b, y = ReLU(a), loss (y − 5)². Now x = 2, w = 1, b = 1. One step of gradient descent is made on this example. What happens to w?",
+          "hint": "Find a, then the slope by w along the chain. A step goes against the slope.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "grows",
+                "text": "w grows"
+              },
+              {
+                "key": "shrinks",
+                "text": "w shrinks"
+              },
+              {
+                "key": "stays",
+                "text": "w stays as it is"
+              }
+            ],
+            "correct": "grows"
+          },
+          "misconceptions": [
+            {
+              "tag": "says-shrinks",
+              "repair": "Watch both signs: of the miss y − 5 and of x. Descent moves the knob against the slope.",
+              "answers": [
+                "shrinks"
+              ]
+            },
+            {
+              "tag": "says-stays",
+              "repair": "Work out a first: here it is above zero, the bend lets the slope through, and the answer differs from the one wanted.",
+              "answers": [
+                "stays"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "One example: a = w·x + b, y = ReLU(a), loss (y − 5)². Now x = 3, w = 4, b = −2. One step of gradient descent is made on this example. What happens to w?",
+          "hint": "Find a, then the slope by w along the chain. A step goes against the slope.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "grows",
+                "text": "w grows"
+              },
+              {
+                "key": "shrinks",
+                "text": "w shrinks"
+              },
+              {
+                "key": "stays",
+                "text": "w stays as it is"
+              }
+            ],
+            "correct": "shrinks"
+          },
+          "misconceptions": [
+            {
+              "tag": "says-grows",
+              "repair": "Watch both signs: of the miss y − 5 and of x. Descent moves the knob against the slope.",
+              "answers": [
+                "grows"
+              ]
+            },
+            {
+              "tag": "says-stays",
+              "repair": "Work out a first: here it is above zero, the bend lets the slope through, and the answer differs from the one wanted.",
+              "answers": [
+                "stays"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "One example: a = w·x + b, y = ReLU(a), loss (y − 5)². Now x = −2, w = −3, b = 1. One step of gradient descent is made on this example. What happens to w?",
+          "hint": "Find a, then the slope by w along the chain. A step goes against the slope.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "grows",
+                "text": "w grows"
+              },
+              {
+                "key": "shrinks",
+                "text": "w shrinks"
+              },
+              {
+                "key": "stays",
+                "text": "w stays as it is"
+              }
+            ],
+            "correct": "grows"
+          },
+          "misconceptions": [
+            {
+              "tag": "says-shrinks",
+              "repair": "Watch both signs: of the miss y − 5 and of x. Descent moves the knob against the slope.",
+              "answers": [
+                "shrinks"
+              ]
+            },
+            {
+              "tag": "says-stays",
+              "repair": "Work out a first: here it is above zero, the bend lets the slope through, and the answer differs from the one wanted.",
+              "answers": [
+                "stays"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-chain",
+      "title": "Through many links",
+      "requires": [
+        "chain"
+      ],
+      "prompt": "Six links in a row each have the local slope 0.5. The slope at the end of the chain is 64. What slope arrives at the start?",
+      "hint": "Every link multiplies what arrived from the link after it.",
+      "answer": {
+        "kind": "numeric",
+        "value": 1,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "once",
+          "repair": "This is the slope after one link. Every link of the chain multiplies it again.",
+          "answers": [
+            32
+          ]
+        },
+        {
+          "tag": "times-count",
+          "repair": "The number of links is not one more factor. The local slope itself is a factor, once for every link.",
+          "answers": [
+            192
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Four links in a row each have the local slope 3. The slope at the end of the chain is 2. What slope arrives at the start?",
+          "hint": "Every link multiplies what arrived from the link after it.",
+          "answer": {
+            "kind": "numeric",
+            "value": 162,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "once",
+              "repair": "This is the slope after one link. Every link of the chain multiplies it again.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "times-count",
+              "repair": "The number of links is not one more factor. The local slope itself is a factor, once for every link.",
+              "answers": [
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Five links in a row each have the local slope 0.1. The slope at the end of the chain is 300000. What slope arrives at the start?",
+          "hint": "Every link multiplies what arrived from the link after it.",
+          "answer": {
+            "kind": "numeric",
+            "value": 3,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "once",
+              "repair": "This is the slope after one link. Every link of the chain multiplies it again.",
+              "answers": [
+                30000
+              ]
+            },
+            {
+              "tag": "times-count",
+              "repair": "The number of links is not one more factor. The local slope itself is a factor, once for every link.",
+              "answers": [
+                150000
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema": 2,
+  "id": "atlas.ohm",
+  "rev": 1,
+  "locale": "en",
+  "title": "Ohm's law",
+  "goals": ["resistance", "double-voltage", "ohm-expr"],
+  "tasks": [
+    {
+      "id": "set-current",
+      "title": "Set a current",
+      "prompt": "The resistor has 4 Ω. Set the voltage so that a current of 3 A flows.",
+      "hint": "Each ampere through 4 Ω needs 4 volts.",
+      "scene": {
+        "kind": "ohm",
+        "params": [0],
+        "table": {
+          "caption": "Current through the 4 Ω resistor",
+          "columns": ["voltage (V)", "current (A)"],
+          "rows": [[0, 0], [4, 1], [8, 2], [16, 4]]
+        }
+      },
+      "answer": { "kind": "scene", "goal": [12] },
+      "misconceptions": [
+        {
+          "tag": "current-equals-voltage",
+          "repair": "Voltage and current are different quantities: the voltage needed is the current times the resistance.",
+          "answers": [[3]]
+        }
+      ]
+    },
+    {
+      "id": "current",
+      "requires": ["set-current"],
+      "title": "Compute a current",
+      "prompt": "A voltage of 12 V is applied across a 4 Ω resistor. What current flows?",
+      "hint": "Current is voltage divided by resistance.",
+      "answer": { "kind": "numeric", "value": 3, "abs_tol": 0.001, "unit": "A" },
+      "misconceptions": [
+        {
+          "tag": "multiply-instead-of-divide",
+          "repair": "I = U / R: divide the voltage by the resistance.",
+          "answers": [48]
+        }
+      ]
+    },
+    {
+      "id": "resistance",
+      "requires": ["current"],
+      "title": "Compute a resistance",
+      "prompt": "A 9 V battery drives a current of 0.5 A through a resistor. What is its resistance?",
+      "hint": "Rearrange U = I · R for R.",
+      "answer": { "kind": "numeric", "value": 18, "abs_tol": 0.001, "unit": "Ω" },
+      "misconceptions": [
+        {
+          "tag": "multiply-instead-of-divide",
+          "repair": "R = U / I: divide the voltage by the current.",
+          "answers": [4.5]
+        }
+      ]
+    },
+    {
+      "id": "double-voltage",
+      "requires": ["set-current"],
+      "title": "Double the voltage",
+      "prompt": "The resistance stays the same and the voltage doubles. What happens to the current?",
+      "hint": "With a fixed resistance, current is proportional to voltage.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "doubles", "text": "It doubles" },
+          { "key": "halves", "text": "It halves" },
+          { "key": "same", "text": "It stays the same" }
+        ],
+        "correct": "doubles"
+      },
+      "misconceptions": [
+        {
+          "tag": "inverse-proportion",
+          "repair": "With R fixed, I = U / R grows in step with U.",
+          "answers": ["halves"]
+        }
+      ]
+    },
+    {
+      "id": "ohm-expr",
+      "requires": ["current"],
+      "title": "Write the law",
+      "prompt": "Write the current I in amperes as an expression in the voltage U for a 4 Ω resistor.",
+      "hint": "Current is voltage divided by resistance.",
+      "answer": { "kind": "expression", "expr": "U/4", "vars": { "U": [0, 16] } },
+      "misconceptions": [
+        {
+          "tag": "multiply-instead-of-divide",
+          "repair": "Divide the voltage by the resistance instead of multiplying.",
+          "answers": ["4*U"]
+        }
+      ]
+    }
+  ]
+}

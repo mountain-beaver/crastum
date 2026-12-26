@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-thread-export-markdown"
+description = "Enables the thread_export_markdown command without any pre-configured scope."
+commands.allow = ["thread_export_markdown"]
+
+[[permission]]
+identifier = "deny-thread-export-markdown"
+description = "Denies the thread_export_markdown command without any pre-configured scope."
+commands.deny = ["thread_export_markdown"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-chat-redraw"
+description = "Enables the chat_redraw command without any pre-configured scope."
+commands.allow = ["chat_redraw"]
+
+[[permission]]
+identifier = "deny-chat-redraw"
+description = "Denies the chat_redraw command without any pre-configured scope."
+commands.deny = ["chat_redraw"]

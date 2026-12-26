@@ -1,0 +1,1176 @@
+{
+  "schema": 2,
+  "id": "atlas.functions",
+  "rev": 1,
+  "locale": "en",
+  "title": "What a function is",
+  "goals": [
+    "other-town",
+    "first-wrong",
+    "undo-rule"
+  ],
+  "tasks": [
+    {
+      "id": "value",
+      "title": "What the machine gives",
+      "prompt": "A machine takes a number x and gives back 10 − x². What does it give for the input −3?",
+      "hint": "Put the number in place of x. A square is worked out before a subtraction.",
+      "answer": {
+        "kind": "numeric",
+        "value": 1,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "minus-squared",
+          "repair": "A negative number times a negative number is positive. Work out the square first, then take it away.",
+          "answers": [
+            19
+          ]
+        },
+        {
+          "tag": "square-as-double",
+          "repair": "Squaring is not doubling: x² is the number multiplied by itself.",
+          "answers": [
+            16
+          ]
+        },
+        {
+          "tag": "square-of-all",
+          "repair": "The square belongs to x alone. Square the input first and only then subtract.",
+          "answers": [
+            169
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A machine takes a number x and gives back 20 − x². What does it give for the input −4?",
+          "hint": "Put the number in place of x. A square is worked out before a subtraction.",
+          "answer": {
+            "kind": "numeric",
+            "value": 4,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "minus-squared",
+              "repair": "A negative number times a negative number is positive. Work out the square first, then take it away.",
+              "answers": [
+                36
+              ]
+            },
+            {
+              "tag": "square-as-double",
+              "repair": "Squaring is not doubling: x² is the number multiplied by itself.",
+              "answers": [
+                28
+              ]
+            },
+            {
+              "tag": "square-of-all",
+              "repair": "The square belongs to x alone. Square the input first and only then subtract.",
+              "answers": [
+                576
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A machine takes a number x and gives back 30 − x². What does it give for the input −5?",
+          "hint": "Put the number in place of x. A square is worked out before a subtraction.",
+          "answer": {
+            "kind": "numeric",
+            "value": 5,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "minus-squared",
+              "repair": "A negative number times a negative number is positive. Work out the square first, then take it away.",
+              "answers": [
+                55
+              ]
+            },
+            {
+              "tag": "square-as-double",
+              "repair": "Squaring is not doubling: x² is the number multiplied by itself.",
+              "answers": [
+                40
+              ]
+            },
+            {
+              "tag": "square-of-all",
+              "repair": "The square belongs to x alone. Square the input first and only then subtract.",
+              "answers": [
+                1225
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A machine takes a number x and gives back 8 − x². What does it give for the input −3?",
+          "hint": "Put the number in place of x. A square is worked out before a subtraction.",
+          "answer": {
+            "kind": "numeric",
+            "value": -1,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "minus-squared",
+              "repair": "A negative number times a negative number is positive. Work out the square first, then take it away.",
+              "answers": [
+                17
+              ]
+            },
+            {
+              "tag": "square-as-double",
+              "repair": "Squaring is not doubling: x² is the number multiplied by itself.",
+              "answers": [
+                14
+              ]
+            },
+            {
+              "tag": "square-of-all",
+              "repair": "The square belongs to x alone. Square the input first and only then subtract.",
+              "answers": [
+                121
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peak",
+      "title": "Where the top goes",
+      "requires": [
+        "value"
+      ],
+      "prompt": "The highest point of the graph of f stands above x = 1. Above which x stands the highest point of the graph of g(x) = f(x − 3)?",
+      "hint": "Find the x for which the input of f inside the bracket is the one that gives the top.",
+      "answer": {
+        "kind": "integer",
+        "value": 4
+      },
+      "misconceptions": [
+        {
+          "tag": "wrong-way",
+          "repair": "Put your number into x − 3 and see what f is given. The top is reached only when f is given 1.",
+          "answers": [
+            -2
+          ]
+        },
+        {
+          "tag": "unchanged",
+          "repair": "g does not give f the number x itself but x − 3, so the top cannot stay where it was.",
+          "answers": [
+            1
+          ]
+        },
+        {
+          "tag": "only-shift",
+          "repair": "This is how far the graph moves. The question is where the top ends up, so count from where it was.",
+          "answers": [
+            3
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The highest point of the graph of f stands above x = 5. Above which x stands the highest point of the graph of g(x) = f(x + 2)?",
+          "hint": "Find the x for which the input of f inside the bracket is the one that gives the top.",
+          "answer": {
+            "kind": "integer",
+            "value": 3
+          },
+          "misconceptions": [
+            {
+              "tag": "wrong-way",
+              "repair": "Put your number into x + 2 and see what f is given. The top is reached only when f is given 5.",
+              "answers": [
+                7
+              ]
+            },
+            {
+              "tag": "unchanged",
+              "repair": "g does not give f the number x itself but x + 2, so the top cannot stay where it was.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "only-shift",
+              "repair": "This is how far the graph moves. The question is where the top ends up, so count from where it was.",
+              "answers": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The highest point of the graph of f stands above x = −1. Above which x stands the highest point of the graph of g(x) = f(x − 4)?",
+          "hint": "Find the x for which the input of f inside the bracket is the one that gives the top.",
+          "answer": {
+            "kind": "integer",
+            "value": 3
+          },
+          "misconceptions": [
+            {
+              "tag": "wrong-way",
+              "repair": "Put your number into x − 4 and see what f is given. The top is reached only when f is given −1.",
+              "answers": [
+                -5
+              ]
+            },
+            {
+              "tag": "unchanged",
+              "repair": "g does not give f the number x itself but x − 4, so the top cannot stay where it was.",
+              "answers": [
+                -1
+              ]
+            },
+            {
+              "tag": "only-shift",
+              "repair": "This is how far the graph moves. The question is where the top ends up, so count from where it was.",
+              "answers": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The highest point of the graph of f stands above x = −2. Above which x stands the highest point of the graph of g(x) = f(x + 3)?",
+          "hint": "Find the x for which the input of f inside the bracket is the one that gives the top.",
+          "answer": {
+            "kind": "integer",
+            "value": -5
+          },
+          "misconceptions": [
+            {
+              "tag": "wrong-way",
+              "repair": "Put your number into x + 3 and see what f is given. The top is reached only when f is given −2.",
+              "answers": [
+                1
+              ]
+            },
+            {
+              "tag": "unchanged",
+              "repair": "g does not give f the number x itself but x + 3, so the top cannot stay where it was.",
+              "answers": [
+                -2
+              ]
+            },
+            {
+              "tag": "only-shift",
+              "repair": "This is how far the graph moves. The question is where the top ends up, so count from where it was.",
+              "answers": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-town",
+      "title": "The same day in another town",
+      "requires": [
+        "peak"
+      ],
+      "prompt": "In one town the temperature t hours after midnight is f(t). In another town the day goes the same way, but everything happens 2 hours later and it is 3 degrees warmer. What is the temperature there t hours after midnight?",
+      "hint": "Ask at which hour the first town had what the second one has at hour t: that hour goes inside. Degrees change the finished answer.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "f(t + 2) + 3"
+          },
+          {
+            "key": "b",
+            "text": "f(t − 2) + 3"
+          },
+          {
+            "key": "c",
+            "text": "f(t − 2) − 3"
+          },
+          {
+            "key": "d",
+            "text": "f(t − 3) + 2"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "inside-sign",
+          "repair": "Check one moment. Take what the first town has at 12 and ask at what hour the second town has it. Your formula has to give it at that hour.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "outer-sign",
+          "repair": "The hours are right. Now look at the degrees: warmer makes every answer of f larger, colder makes it smaller.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "swapped",
+          "repair": "The two numbers have changed places. Hours change the input, degrees change the answer.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "In one town the temperature t hours after midnight is f(t). In another town the day goes the same way, but everything happens 1 hour later and it is 5 degrees colder. What is the temperature there t hours after midnight?",
+          "hint": "Ask at which hour the first town had what the second one has at hour t: that hour goes inside. Degrees change the finished answer.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "f(t − 1) − 5"
+              },
+              {
+                "key": "b",
+                "text": "f(t + 1) − 5"
+              },
+              {
+                "key": "c",
+                "text": "f(t − 1) + 5"
+              },
+              {
+                "key": "d",
+                "text": "f(t − 5) − 1"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "inside-sign",
+              "repair": "Check one moment. Take what the first town has at 12 and ask at what hour the second town has it. Your formula has to give it at that hour.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "outer-sign",
+              "repair": "The hours are right. Now look at the degrees: warmer makes every answer of f larger, colder makes it smaller.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "swapped",
+              "repair": "The two numbers have changed places. Hours change the input, degrees change the answer.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "In one town the temperature t hours after midnight is f(t). In another town the day goes the same way, but everything happens 3 hours earlier and it is 2 degrees warmer. What is the temperature there t hours after midnight?",
+          "hint": "Ask at which hour the first town had what the second one has at hour t: that hour goes inside. Degrees change the finished answer.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "f(t − 3) + 2"
+              },
+              {
+                "key": "b",
+                "text": "f(t + 3) − 2"
+              },
+              {
+                "key": "c",
+                "text": "f(t + 3) + 2"
+              },
+              {
+                "key": "d",
+                "text": "f(t + 2) + 3"
+              }
+            ],
+            "correct": "c"
+          },
+          "misconceptions": [
+            {
+              "tag": "inside-sign",
+              "repair": "Check one moment. Take what the first town has at 12 and ask at what hour the second town has it. Your formula has to give it at that hour.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "outer-sign",
+              "repair": "The hours are right. Now look at the degrees: warmer makes every answer of f larger, colder makes it smaller.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "swapped",
+              "repair": "The two numbers have changed places. Hours change the input, degrees change the answer.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "In one town the temperature t hours after midnight is f(t). In another town the day goes the same way, but everything happens 4 hours earlier and it is 6 degrees colder. What is the temperature there t hours after midnight?",
+          "hint": "Ask at which hour the first town had what the second one has at hour t: that hour goes inside. Degrees change the finished answer.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "f(t − 4) − 6"
+              },
+              {
+                "key": "b",
+                "text": "f(t + 4) + 6"
+              },
+              {
+                "key": "c",
+                "text": "f(t + 6) − 4"
+              },
+              {
+                "key": "d",
+                "text": "f(t + 4) − 6"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "inside-sign",
+              "repair": "Check one moment. Take what the first town has at 12 and ask at what hour the second town has it. Your formula has to give it at that hour.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "outer-sign",
+              "repair": "The hours are right. Now look at the degrees: warmer makes every answer of f larger, colder makes it smaller.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "swapped",
+              "repair": "The two numbers have changed places. Hours change the input, degrees change the answer.",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-function",
+      "title": "Function or not",
+      "requires": [
+        "value"
+      ],
+      "prompt": "Two pupils in a class are equally tall. Which of these rules is not a function?",
+      "hint": "A function gives each input exactly one output. Look for an input that would have two.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "height",
+            "text": "given a pupil, name their height today"
+          },
+          {
+            "key": "birthday",
+            "text": "given a pupil, name their date of birth"
+          },
+          {
+            "key": "by-height",
+            "text": "given a height, name the pupil of that height"
+          },
+          {
+            "key": "letters",
+            "text": "given a pupil, count the letters of their first name"
+          }
+        ],
+        "correct": "by-height"
+      },
+      "misconceptions": [
+        {
+          "tag": "one-answer-height",
+          "repair": "One pupil has one height today. That two pupils share an answer does not break a function.",
+          "answers": [
+            "height"
+          ]
+        },
+        {
+          "tag": "one-answer-birthday",
+          "repair": "Nobody has two dates of birth. Several pupils may well share one date.",
+          "answers": [
+            "birthday"
+          ]
+        },
+        {
+          "tag": "one-answer-letters",
+          "repair": "A first name has one length. Many pupils may get the same number, that is allowed.",
+          "answers": [
+            "letters"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Every car in a car park has one colour, and two of them are red. Which of these rules is not a function?",
+          "hint": "A function gives each input exactly one output. Look for an input that would have two.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "by-colour",
+                "text": "given a colour, name the car of that colour"
+              },
+              {
+                "key": "colour",
+                "text": "given a car, name its colour"
+              },
+              {
+                "key": "plate",
+                "text": "given a car, name its number plate"
+              },
+              {
+                "key": "seats",
+                "text": "given a car, count its seats"
+              }
+            ],
+            "correct": "by-colour"
+          },
+          "misconceptions": [
+            {
+              "tag": "one-answer-colour",
+              "repair": "A car here has one colour. That two cars share an answer does not break a function.",
+              "answers": [
+                "colour"
+              ]
+            },
+            {
+              "tag": "one-answer-plate",
+              "repair": "A car has one plate, so for each input there is one answer.",
+              "answers": [
+                "plate"
+              ]
+            },
+            {
+              "tag": "one-answer-seats",
+              "repair": "Many cars have 5 seats, but one car never has two different numbers of seats.",
+              "answers": [
+                "seats"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Two books in a library have 300 pages each. Which of these rules is not a function?",
+          "hint": "A function gives each input exactly one output. Look for an input that would have two.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "pages",
+                "text": "given a book, count its pages"
+              },
+              {
+                "key": "letters",
+                "text": "given a book, count the words in its title"
+              },
+              {
+                "key": "by-pages",
+                "text": "given a number of pages, name the book of that length"
+              },
+              {
+                "key": "first",
+                "text": "given a book, name the first character of its title"
+              }
+            ],
+            "correct": "by-pages"
+          },
+          "misconceptions": [
+            {
+              "tag": "one-answer-pages",
+              "repair": "One book has one number of pages. Two books with the same number are allowed.",
+              "answers": [
+                "pages"
+              ]
+            },
+            {
+              "tag": "one-answer-letters",
+              "repair": "A title has one number of words. Equal answers for different books are fine.",
+              "answers": [
+                "letters"
+              ]
+            },
+            {
+              "tag": "one-answer-first",
+              "repair": "A title starts with one character. Many books may share it.",
+              "answers": [
+                "first"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Every dish on a menu has one price, and two dishes cost the same. Which of these rules is not a function?",
+          "hint": "A function gives each input exactly one output. Look for an input that would have two.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "price",
+                "text": "given a dish, name its price"
+              },
+              {
+                "key": "words",
+                "text": "given a dish, count the words in its name"
+              },
+              {
+                "key": "first",
+                "text": "given a dish, name the first letter of its name"
+              },
+              {
+                "key": "by-price",
+                "text": "given a price, name the dish that costs so much"
+              }
+            ],
+            "correct": "by-price"
+          },
+          "misconceptions": [
+            {
+              "tag": "one-answer-price",
+              "repair": "A dish has one price on a menu. That two dishes share it does not matter.",
+              "answers": [
+                "price"
+              ]
+            },
+            {
+              "tag": "one-answer-words",
+              "repair": "A name has one number of words, however many dishes get the same number.",
+              "answers": [
+                "words"
+              ]
+            },
+            {
+              "tag": "one-answer-first",
+              "repair": "A name starts with one letter, so the answer is single.",
+              "answers": [
+                "first"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-wrong",
+      "title": "The first wrong line",
+      "requires": [
+        "not-function"
+      ],
+      "prompt": "Kim reasons about a rule. Which line is the first wrong one?\n1. The rule is f(x) = x².\n2. f(3) = 9 and f(−3) = 9.\n3. So one input has two answers.\n4. So f is not a function.",
+      "hint": "A function may not give two answers to one input. Two inputs with one answer are allowed. Read every line against this.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "l1",
+            "text": "Line 1"
+          },
+          {
+            "key": "l2",
+            "text": "Line 2"
+          },
+          {
+            "key": "l3",
+            "text": "Line 3"
+          },
+          {
+            "key": "l4",
+            "text": "Line 4"
+          }
+        ],
+        "correct": "l3"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-1",
+          "repair": "This line only names the rule, there is nothing to be wrong. Look at what is concluded later.",
+          "answers": [
+            "l1"
+          ]
+        },
+        {
+          "tag": "line-2",
+          "repair": "Check both: the square of 3 and the square of −3 are 9. This is true.",
+          "answers": [
+            "l2"
+          ]
+        },
+        {
+          "tag": "line-4",
+          "repair": "This conclusion follows honestly from the line above. The mistake came earlier: count the inputs and the answers.",
+          "answers": [
+            "l4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Kim reasons about a rule. Which line is the first wrong one?\n1. The rule is f(x) = |x|.\n2. Since |4| = 4 and |−4| = 4, the input 4 has the answers 4 and −4.\n3. So one input has two answers.\n4. So f is not a function.",
+          "hint": "A function may not give two answers to one input. Two inputs with one answer are allowed. Read every line against this.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l2"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "This line only names the rule. Read on.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "It repeats what was claimed just above. Is that claim itself true?",
+              "answers": [
+                "l3"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "This would follow if the earlier lines were true. Find where the truth was lost.",
+              "answers": [
+                "l4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Kim reasons about a rule. Which line is the first wrong one?\n1. The rule is f(x) = x² − 4.\n2. f(2) = 0 and f(−2) = 0.\n3. So 0 is the answer to two inputs.\n4. A function may not give one answer twice, so f is not a function.",
+          "hint": "A function may not give two answers to one input. Two inputs with one answer are allowed. Read every line against this.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l4"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "This line only names the rule. Read on.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Work out both: 4 − 4 is 0 each time. This is true.",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "line-3",
+              "repair": "It says only what the line above shows: two different inputs, one answer.",
+              "answers": [
+                "l3"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Kim reasons about a rule. Which line is the first wrong one?\n1. The rule is f(x) = x⁴.\n2. f(1) = 1 and f(−1) = 1.\n3. So the inputs 1 and −1 are in fact one input.\n4. So this input has two answers.",
+          "hint": "A function may not give two answers to one input. Two inputs with one answer are allowed. Read every line against this.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l3"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-1",
+              "repair": "This line only names the rule. Read on.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "line-2",
+              "repair": "Multiply four times in a row: both numbers give 1. This is true.",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "line-4",
+              "repair": "This leans on the line above. Is that one true?",
+              "answers": [
+                "l4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undo-number",
+      "title": "Back to the input",
+      "requires": [
+        "value"
+      ],
+      "prompt": "A machine multiplies its input by 3 and then adds 12. It gave 45. What was the input?",
+      "hint": "Undo the last step first, then the one before it, each by the opposite action.",
+      "answer": {
+        "kind": "numeric",
+        "value": 11,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "forward",
+          "repair": "This runs the machine forwards once more. Here the answer is given and the input is wanted.",
+          "answers": [
+            147
+          ]
+        },
+        {
+          "tag": "order",
+          "repair": "The steps are undone from the last one. Which step did the machine take last?",
+          "answers": [
+            3
+          ]
+        },
+        {
+          "tag": "one-step",
+          "repair": "One step is undone. The number still carries the other one.",
+          "answers": [
+            33
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A machine multiplies its input by 4 and then adds 8. It gave 40. What was the input?",
+          "hint": "Undo the last step first, then the one before it, each by the opposite action.",
+          "answer": {
+            "kind": "numeric",
+            "value": 8,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "forward",
+              "repair": "This runs the machine forwards once more. Here the answer is given and the input is wanted.",
+              "answers": [
+                168
+              ]
+            },
+            {
+              "tag": "order",
+              "repair": "The steps are undone from the last one. Which step did the machine take last?",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "one-step",
+              "repair": "One step is undone. The number still carries the other one.",
+              "answers": [
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A machine multiplies its input by 5 and then adds 15. It gave 50. What was the input?",
+          "hint": "Undo the last step first, then the one before it, each by the opposite action.",
+          "answer": {
+            "kind": "numeric",
+            "value": 7,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "forward",
+              "repair": "This runs the machine forwards once more. Here the answer is given and the input is wanted.",
+              "answers": [
+                265
+              ]
+            },
+            {
+              "tag": "order",
+              "repair": "The steps are undone from the last one. Which step did the machine take last?",
+              "answers": [
+                -5
+              ]
+            },
+            {
+              "tag": "one-step",
+              "repair": "One step is undone. The number still carries the other one.",
+              "answers": [
+                35
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A machine multiplies its input by 3 and then subtracts 6. It gave 21. What was the input?",
+          "hint": "Undo the last step first, then the one before it, each by the opposite action.",
+          "answer": {
+            "kind": "numeric",
+            "value": 9,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "forward",
+              "repair": "This runs the machine forwards once more. Here the answer is given and the input is wanted.",
+              "answers": [
+                57
+              ]
+            },
+            {
+              "tag": "order",
+              "repair": "The steps are undone from the last one. Which step did the machine take last?",
+              "answers": [
+                13
+              ]
+            },
+            {
+              "tag": "one-step",
+              "repair": "One step is undone. The number still carries the other one.",
+              "answers": [
+                27
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undo-rule",
+      "title": "Write the way back",
+      "requires": [
+        "undo-number"
+      ],
+      "prompt": "A machine computes f(x) = 2x − 6. Write the machine that undoes it: an expression in y that returns the input.",
+      "hint": "Undo the last step first, then the one before it, each by the opposite action.",
+      "answer": {
+        "kind": "expression",
+        "expr": "(y+6)/2",
+        "vars": {
+          "y": [
+            -20,
+            20
+          ]
+        }
+      },
+      "misconceptions": [
+        {
+          "tag": "order",
+          "repair": "The last step of the machine has to be undone first, before anything else touches y.",
+          "answers": [
+            "y/2+6"
+          ]
+        },
+        {
+          "tag": "sign",
+          "repair": "One action is repeated instead of undone. Each step needs its opposite.",
+          "answers": [
+            "(y-6)/2"
+          ]
+        },
+        {
+          "tag": "forward",
+          "repair": "The steps go the wrong way: feed an output of f into your expression and see whether the input comes back.",
+          "answers": [
+            "2y+6"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A machine computes f(x) = 5x + 10. Write the machine that undoes it: an expression in y that returns the input.",
+          "hint": "Undo the last step first, then the one before it, each by the opposite action.",
+          "answer": {
+            "kind": "expression",
+            "expr": "(y-10)/5",
+            "vars": {
+              "y": [
+                -20,
+                20
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "order",
+              "repair": "The last step of the machine has to be undone first, before anything else touches y.",
+              "answers": [
+                "y/5-10"
+              ]
+            },
+            {
+              "tag": "sign",
+              "repair": "One action is repeated instead of undone. Each step needs its opposite.",
+              "answers": [
+                "(y+10)/5"
+              ]
+            },
+            {
+              "tag": "forward",
+              "repair": "The steps go the wrong way: feed an output of f into your expression and see whether the input comes back.",
+              "answers": [
+                "5y-10"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A machine computes f(x) = x/3 + 4. Write the machine that undoes it: an expression in y that returns the input.",
+          "hint": "Undo the last step first, then the one before it, each by the opposite action.",
+          "answer": {
+            "kind": "expression",
+            "expr": "3(y-4)",
+            "vars": {
+              "y": [
+                -20,
+                20
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "order",
+              "repair": "The last step of the machine has to be undone first, before anything else touches y.",
+              "answers": [
+                "3y-4"
+              ]
+            },
+            {
+              "tag": "sign",
+              "repair": "One action is repeated instead of undone. Each step needs its opposite.",
+              "answers": [
+                "3(y+4)"
+              ]
+            },
+            {
+              "tag": "forward",
+              "repair": "The steps go the wrong way: feed an output of f into your expression and see whether the input comes back.",
+              "answers": [
+                "y/3-4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A machine computes f(x) = 4x − 1. Write the machine that undoes it: an expression in y that returns the input.",
+          "hint": "Undo the last step first, then the one before it, each by the opposite action.",
+          "answer": {
+            "kind": "expression",
+            "expr": "(y+1)/4",
+            "vars": {
+              "y": [
+                -20,
+                20
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "order",
+              "repair": "The last step of the machine has to be undone first, before anything else touches y.",
+              "answers": [
+                "y/4+1"
+              ]
+            },
+            {
+              "tag": "sign",
+              "repair": "One action is repeated instead of undone. Each step needs its opposite.",
+              "answers": [
+                "(y-1)/4"
+              ]
+            },
+            {
+              "tag": "forward",
+              "repair": "The steps go the wrong way: feed an output of f into your expression and see whether the input comes back.",
+              "answers": [
+                "4y+1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

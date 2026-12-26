@@ -1,0 +1,64 @@
+/* The drawings of this lesson are made of text and boxes. The controls lie over their foot. */
+.rc-board {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-6) var(--space-6) 88px;
+}
+
+.rc-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-count strong {
+  margin-left: var(--space-1);
+  color: var(--link-2);
+  font-size: 28px;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-heading);
+}
+
+.rc-small {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text-strong);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rc-small[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rc-board button:focus-visible,
+.rc-small:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1099px) {
+  .rc-board {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--page-gutter) 54px;
+  }
+
+  .rc-count strong {
+    font-size: 22px;
+  }
+}

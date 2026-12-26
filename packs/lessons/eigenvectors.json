@@ -1,0 +1,880 @@
+{
+  "schema": 2,
+  "id": "atlas.eigenvectors",
+  "rev": 2,
+  "locale": "en",
+  "title": "Eigenvectors",
+  "goals": [
+    "two-towns",
+    "no-line"
+  ],
+  "tasks": [
+    {
+      "id": "spot",
+      "title": "Which arrow stays",
+      "prompt": "A matrix with the top row 4, 2 and the bottom row 1, 3 acts on the plane. Which of these arrows is its eigenvector?",
+      "hint": "The matrix turns an eigenvector into the same arrow times a number. Apply the matrix to each one.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "column",
+            "text": "(4, 1)"
+          },
+          {
+            "key": "even",
+            "text": "(1, 1)"
+          },
+          {
+            "key": "right",
+            "text": "(2, 1)"
+          },
+          {
+            "key": "axis",
+            "text": "(1, 0)"
+          }
+        ],
+        "correct": "right"
+      },
+      "misconceptions": [
+        {
+          "tag": "a-column",
+          "repair": "This is a column: where one unit arrow lands. Apply the matrix to it and see whether it stays on its line.",
+          "answers": [
+            "column"
+          ]
+        },
+        {
+          "tag": "other-guess",
+          "repair": "Multiply it out. Both coordinates of the result must be the same number of times larger than those of the arrow.",
+          "answers": [
+            "even"
+          ]
+        },
+        {
+          "tag": "not-on-line",
+          "repair": "Apply the matrix to this arrow. The result is not a multiple of it: it was turned.",
+          "answers": [
+            "axis"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A matrix with the top row 2, 3 and the bottom row 1, 4 acts on the plane. Which of these arrows is its eigenvector?",
+          "hint": "The matrix turns an eigenvector into the same arrow times a number. Apply the matrix to each one.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "right",
+                "text": "(1, 1)"
+              },
+              {
+                "key": "column",
+                "text": "(2, 1)"
+              },
+              {
+                "key": "axis",
+                "text": "(1, 0)"
+              },
+              {
+                "key": "even",
+                "text": "(1, 3)"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "a-column",
+              "repair": "This is a column: where one unit arrow lands. Apply the matrix to it and see whether it stays on its line.",
+              "answers": [
+                "column"
+              ]
+            },
+            {
+              "tag": "not-on-line",
+              "repair": "Apply the matrix to this arrow. The result is not a multiple of it: it was turned.",
+              "answers": [
+                "axis"
+              ]
+            },
+            {
+              "tag": "other-guess",
+              "repair": "Multiply it out. Both coordinates of the result must be the same number of times larger than those of the arrow.",
+              "answers": [
+                "even"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A matrix with the top row 5, 1 and the bottom row 2, 4 acts on the plane. Which of these arrows is its eigenvector?",
+          "hint": "The matrix turns an eigenvector into the same arrow times a number. Apply the matrix to each one.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "axis",
+                "text": "(0, 1)"
+              },
+              {
+                "key": "even",
+                "text": "(1, 2)"
+              },
+              {
+                "key": "column",
+                "text": "(5, 2)"
+              },
+              {
+                "key": "right",
+                "text": "(1, −2)"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "not-on-line",
+              "repair": "Apply the matrix to this arrow. The result is not a multiple of it: it was turned.",
+              "answers": [
+                "axis"
+              ]
+            },
+            {
+              "tag": "other-guess",
+              "repair": "Multiply it out. Both coordinates of the result must be the same number of times larger than those of the arrow.",
+              "answers": [
+                "even"
+              ]
+            },
+            {
+              "tag": "a-column",
+              "repair": "This is a column: where one unit arrow lands. Apply the matrix to it and see whether it stays on its line.",
+              "answers": [
+                "column"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "factor",
+      "title": "How many times",
+      "requires": [
+        "spot"
+      ],
+      "prompt": "A move sends its eigenvector (3, −2) to (−6, 4). What is the eigenvalue?",
+      "hint": "The move multiplies its eigenvector by the eigenvalue. Compare the two arrows in length and in direction.",
+      "answer": {
+        "kind": "numeric",
+        "value": -2,
+        "abs_tol": 0.001
+      },
+      "misconceptions": [
+        {
+          "tag": "sign",
+          "repair": "The new arrow points the opposite way. A turn back is written into the number itself.",
+          "answers": [
+            2
+          ]
+        },
+        {
+          "tag": "upside-down",
+          "repair": "This number leads from the new arrow back to the old one. The eigenvalue goes the other way.",
+          "answers": [
+            -0.5
+          ]
+        },
+        {
+          "tag": "difference",
+          "repair": "This is how much one coordinate changed. An eigenvalue is how many times larger, not by how much.",
+          "answers": [
+            -9,
+            6
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A move sends its eigenvector (4, −6) to (−2, 3). What is the eigenvalue?",
+          "hint": "The move multiplies its eigenvector by the eigenvalue. Compare the two arrows in length and in direction.",
+          "answer": {
+            "kind": "numeric",
+            "value": -0.5,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "sign",
+              "repair": "The new arrow points the opposite way. A turn back is written into the number itself.",
+              "answers": [
+                0.5
+              ]
+            },
+            {
+              "tag": "upside-down",
+              "repair": "This number leads from the new arrow back to the old one. The eigenvalue goes the other way.",
+              "answers": [
+                -2
+              ]
+            },
+            {
+              "tag": "difference",
+              "repair": "This is how much one coordinate changed. An eigenvalue is how many times larger, not by how much.",
+              "answers": [
+                -6,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A move sends its eigenvector (2, 1) to (8, 4). What is the eigenvalue?",
+          "hint": "The move multiplies its eigenvector by the eigenvalue. Compare the two arrows in length and in direction.",
+          "answer": {
+            "kind": "numeric",
+            "value": 4,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "upside-down",
+              "repair": "This number leads from the new arrow back to the old one. The eigenvalue goes the other way.",
+              "answers": [
+                0.25
+              ]
+            },
+            {
+              "tag": "difference",
+              "repair": "This is how much one coordinate changed. An eigenvalue is how many times larger, not by how much.",
+              "answers": [
+                6,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "larger",
+      "title": "The larger one",
+      "requires": [
+        "factor"
+      ],
+      "prompt": "Find the larger eigenvalue of the matrix with the top row 4, 1 and the bottom row 2, 3.",
+      "hint": "Set the determinant of A − λE to zero: (a − λ)(d − λ) − bc = 0, and solve for λ.",
+      "answer": {
+        "kind": "numeric",
+        "value": 5,
+        "abs_tol": 0.001
+      },
+      "misconceptions": [
+        {
+          "tag": "smaller",
+          "repair": "This is a root of the equation, but not the larger one. There are two.",
+          "answers": [
+            2
+          ]
+        },
+        {
+          "tag": "diagonal",
+          "repair": "A number of the matrix is not yet an eigenvalue. Write the determinant with λ taken from both diagonal places.",
+          "answers": [
+            4
+          ]
+        },
+        {
+          "tag": "trace",
+          "repair": "This is the sum of the two roots. Solve the equation to get them one by one.",
+          "answers": [
+            7
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Find the larger eigenvalue of the matrix with the top row 1, 2 and the bottom row 3, 2.",
+          "hint": "Set the determinant of A − λE to zero: (a − λ)(d − λ) − bc = 0, and solve for λ.",
+          "answer": {
+            "kind": "numeric",
+            "value": 4,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "smaller",
+              "repair": "This is a root of the equation, but not the larger one. There are two.",
+              "answers": [
+                -1
+              ]
+            },
+            {
+              "tag": "diagonal",
+              "repair": "A number of the matrix is not yet an eigenvalue. Write the determinant with λ taken from both diagonal places.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "trace",
+              "repair": "This is the sum of the two roots. Solve the equation to get them one by one.",
+              "answers": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Find the larger eigenvalue of the matrix with the top row 5, 2 and the bottom row 2, 2.",
+          "hint": "Set the determinant of A − λE to zero: (a − λ)(d − λ) − bc = 0, and solve for λ.",
+          "answer": {
+            "kind": "numeric",
+            "value": 6,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "smaller",
+              "repair": "This is a root of the equation, but not the larger one. There are two.",
+              "answers": [
+                1
+              ]
+            },
+            {
+              "tag": "diagonal",
+              "repair": "A number of the matrix is not yet an eigenvalue. Write the determinant with λ taken from both diagonal places.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "trace",
+              "repair": "This is the sum of the two roots. Solve the equation to get them one by one.",
+              "answers": [
+                7
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrow-for",
+      "title": "The arrow of a value",
+      "requires": [
+        "larger"
+      ],
+      "prompt": "The matrix with the top row 3, 1 and the bottom row 2, 2 has the eigenvalue 4. Which arrow is the eigenvector for it?",
+      "hint": "Solve (A − λE)v = 0: subtract λ from both diagonal numbers and find an arrow that the result sends to zero.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "signs",
+            "text": "(1, −1)"
+          },
+          {
+            "key": "right",
+            "text": "(1, 1)"
+          },
+          {
+            "key": "column",
+            "text": "(3, 2)"
+          },
+          {
+            "key": "other",
+            "text": "(1, −2)"
+          }
+        ],
+        "correct": "right"
+      },
+      "misconceptions": [
+        {
+          "tag": "signs",
+          "repair": "Put this arrow into the matrix: the result is not that many times the arrow. Watch the signs when you solve.",
+          "answers": [
+            "signs"
+          ]
+        },
+        {
+          "tag": "a-column",
+          "repair": "This is a column of the matrix. Solve (A − λE)v = 0 with the given λ instead.",
+          "answers": [
+            "column"
+          ]
+        },
+        {
+          "tag": "other-value",
+          "repair": "This arrow does keep its line, but it is stretched by a different number. It belongs to the other eigenvalue.",
+          "answers": [
+            "other"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The matrix with the top row 4, 2 and the bottom row 1, 3 has the eigenvalue 2. Which arrow is the eigenvector for it?",
+          "hint": "Solve (A − λE)v = 0: subtract λ from both diagonal numbers and find an arrow that the result sends to zero.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "column",
+                "text": "(4, 1)"
+              },
+              {
+                "key": "other",
+                "text": "(2, 1)"
+              },
+              {
+                "key": "signs",
+                "text": "(1, 1)"
+              },
+              {
+                "key": "right",
+                "text": "(1, −1)"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "a-column",
+              "repair": "This is a column of the matrix. Solve (A − λE)v = 0 with the given λ instead.",
+              "answers": [
+                "column"
+              ]
+            },
+            {
+              "tag": "other-value",
+              "repair": "This arrow does keep its line, but it is stretched by a different number. It belongs to the other eigenvalue.",
+              "answers": [
+                "other"
+              ]
+            },
+            {
+              "tag": "signs",
+              "repair": "Put this arrow into the matrix: the result is not that many times the arrow. Watch the signs when you solve.",
+              "answers": [
+                "signs"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The matrix with the top row 1, 2 and the bottom row 4, 3 has the eigenvalue 5. Which arrow is the eigenvector for it?",
+          "hint": "Solve (A − λE)v = 0: subtract λ from both diagonal numbers and find an arrow that the result sends to zero.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "right",
+                "text": "(1, 2)"
+              },
+              {
+                "key": "signs",
+                "text": "(1, −2)"
+              },
+              {
+                "key": "other",
+                "text": "(1, −1)"
+              },
+              {
+                "key": "column",
+                "text": "(2, 3)"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "signs",
+              "repair": "Put this arrow into the matrix: the result is not that many times the arrow. Watch the signs when you solve.",
+              "answers": [
+                "signs"
+              ]
+            },
+            {
+              "tag": "other-value",
+              "repair": "This arrow does keep its line, but it is stretched by a different number. It belongs to the other eigenvalue.",
+              "answers": [
+                "other"
+              ]
+            },
+            {
+              "tag": "a-column",
+              "repair": "This is a column of the matrix. Solve (A − λE)v = 0 with the given λ instead.",
+              "answers": [
+                "column"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grow",
+      "title": "Again and again",
+      "requires": [
+        "arrow-for"
+      ],
+      "prompt": "An eigenvector of a matrix has the eigenvalue 3 and the length 2. The matrix is applied to it 4 times. How long is the arrow now?",
+      "hint": "On an eigenline every move multiplies by the same number, so n moves multiply by that number n times over.",
+      "answer": {
+        "kind": "numeric",
+        "value": 162,
+        "abs_tol": 0.001
+      },
+      "misconceptions": [
+        {
+          "tag": "times-not-power",
+          "repair": "The factor was taken once and multiplied by the number of moves. Each move multiplies what the previous one gave.",
+          "answers": [
+            24
+          ]
+        },
+        {
+          "tag": "start-lost",
+          "repair": "This is how many times the arrow grew. It did not start with the length 1.",
+          "answers": [
+            81
+          ]
+        },
+        {
+          "tag": "added",
+          "repair": "Here something was added at every move. A move multiplies.",
+          "answers": [
+            14
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "An eigenvector of a matrix has the eigenvalue 2 and the length 5. The matrix is applied to it 6 times. How long is the arrow now?",
+          "hint": "On an eigenline every move multiplies by the same number, so n moves multiply by that number n times over.",
+          "answer": {
+            "kind": "numeric",
+            "value": 320,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "times-not-power",
+              "repair": "The factor was taken once and multiplied by the number of moves. Each move multiplies what the previous one gave.",
+              "answers": [
+                60
+              ]
+            },
+            {
+              "tag": "start-lost",
+              "repair": "This is how many times the arrow grew. It did not start with the length 1.",
+              "answers": [
+                64
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "Here something was added at every move. A move multiplies.",
+              "answers": [
+                17
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "An eigenvector of a matrix has the eigenvalue −2 and the length 3. The matrix is applied to it 5 times. How long is the arrow now?",
+          "hint": "On an eigenline every move multiplies by the same number, so n moves multiply by that number n times over.",
+          "answer": {
+            "kind": "numeric",
+            "value": 96,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "times-not-power",
+              "repair": "The factor was taken once and multiplied by the number of moves. Each move multiplies what the previous one gave.",
+              "answers": [
+                30
+              ]
+            },
+            {
+              "tag": "start-lost",
+              "repair": "This is how many times the arrow grew. It did not start with the length 1.",
+              "answers": [
+                32
+              ]
+            },
+            {
+              "tag": "negative-length",
+              "repair": "The minus turns the arrow back, but a length is never negative.",
+              "answers": [
+                -96
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-towns",
+      "title": "Two towns",
+      "requires": [
+        "grow"
+      ],
+      "prompt": "Every year 30% of the people of town A move to town B, and 10% of the people of B move to A. Nobody else comes or leaves. After very many years, what percentage of all of them live in A?",
+      "hint": "After many years the numbers stop changing: as many leave A as arrive. That state is an eigenvector with the eigenvalue 1.",
+      "answer": {
+        "kind": "numeric",
+        "value": 25,
+        "abs_tol": 0.001
+      },
+      "misconceptions": [
+        {
+          "tag": "towns-swapped",
+          "repair": "This is the share of the other town. Which town loses the larger part of its people every year?",
+          "answers": [
+            75
+          ]
+        },
+        {
+          "tag": "halves",
+          "repair": "Equal halves would last only if both towns lost the same part of their people. They do not.",
+          "answers": [
+            50
+          ]
+        },
+        {
+          "tag": "one-year",
+          "repair": "This is what stays in A after one year when everybody began there. The question is about very many years.",
+          "answers": [
+            70
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Every year 20% of the people of town A move to town B, and 30% of the people of B move to A. Nobody else comes or leaves. After very many years, what percentage of all of them live in A?",
+          "hint": "After many years the numbers stop changing: as many leave A as arrive. That state is an eigenvector with the eigenvalue 1.",
+          "answer": {
+            "kind": "numeric",
+            "value": 60,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "towns-swapped",
+              "repair": "This is the share of the other town. Which town loses the larger part of its people every year?",
+              "answers": [
+                40
+              ]
+            },
+            {
+              "tag": "halves",
+              "repair": "Equal halves would last only if both towns lost the same part of their people. They do not.",
+              "answers": [
+                50
+              ]
+            },
+            {
+              "tag": "one-year",
+              "repair": "This is what stays in A after one year when everybody began there. The question is about very many years.",
+              "answers": [
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Every year 10% of the people of town A move to town B, and 40% of the people of B move to A. Nobody else comes or leaves. After very many years, what percentage of all of them live in A?",
+          "hint": "After many years the numbers stop changing: as many leave A as arrive. That state is an eigenvector with the eigenvalue 1.",
+          "answer": {
+            "kind": "numeric",
+            "value": 80,
+            "abs_tol": 0.001
+          },
+          "misconceptions": [
+            {
+              "tag": "towns-swapped",
+              "repair": "This is the share of the other town. Which town loses the larger part of its people every year?",
+              "answers": [
+                20
+              ]
+            },
+            {
+              "tag": "halves",
+              "repair": "Equal halves would last only if both towns lost the same part of their people. They do not.",
+              "answers": [
+                50
+              ]
+            },
+            {
+              "tag": "one-year",
+              "repair": "This is what stays in A after one year when everybody began there. The question is about very many years.",
+              "answers": [
+                90
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-line",
+      "title": "No line kept",
+      "requires": [
+        "arrow-for"
+      ],
+      "prompt": "Which of these matrices has no eigenvector among real arrows?",
+      "hint": "A real eigenvector needs a real λ with (a − λ)(d − λ) − bc = 0. Write this out for each matrix and watch the sign of bc.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "ones",
+            "text": "Top row 1, 1; bottom row 1, 1"
+          },
+          {
+            "key": "minus",
+            "text": "Top row 1, −1; bottom row −1, 1"
+          },
+          {
+            "key": "shear",
+            "text": "Top row 1, 1; bottom row 0, 1"
+          },
+          {
+            "key": "right",
+            "text": "Top row 1, −1; bottom row 1, 1"
+          }
+        ],
+        "correct": "right"
+      },
+      "misconceptions": [
+        {
+          "tag": "ones-has-roots",
+          "repair": "Here bc is positive, so the equation is (1 − λ)² − 1 = 0. Does a real λ solve it?",
+          "answers": [
+            "ones"
+          ]
+        },
+        {
+          "tag": "two-minuses",
+          "repair": "Two minuses in the matrix, but look at their product bc: which sign does it have in the equation?",
+          "answers": [
+            "minus"
+          ]
+        },
+        {
+          "tag": "shear-has-one",
+          "repair": "Here bc is zero, and the equation is (1 − λ)² = 0. One root is enough for one line.",
+          "answers": [
+            "shear"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Only one of these matrices keeps no real arrow on its line. Which one?",
+          "hint": "A real eigenvector needs a real λ with (a − λ)(d − λ) − bc = 0. Write this out for each matrix and watch the sign of bc.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "sym",
+                "text": "Top row 2, 1; bottom row 1, 2"
+              },
+              {
+                "key": "right",
+                "text": "Top row 2, −3; bottom row 3, 2"
+              },
+              {
+                "key": "same",
+                "text": "Top row 3, 0; bottom row 0, 3"
+              },
+              {
+                "key": "shear",
+                "text": "Top row 1, 0; bottom row 2, 1"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "sym-has-roots",
+              "repair": "Here bc is positive, so the equation is (2 − λ)² − 1 = 0. Does a real λ solve it?",
+              "answers": [
+                "sym"
+              ]
+            },
+            {
+              "tag": "every-arrow",
+              "repair": "Apply this matrix to any arrow and compare the result with the arrow.",
+              "answers": [
+                "same"
+              ]
+            },
+            {
+              "tag": "corner-zero",
+              "repair": "Here bc is zero, and the equation is (1 − λ)² = 0. One root is enough for one line.",
+              "answers": [
+                "shear"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Find the matrix that has no eigenvector among real arrows.",
+          "hint": "A real eigenvector needs a real λ with (a − λ)(d − λ) − bc = 0. Write this out for each matrix and watch the sign of bc.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "far",
+                "text": "Top row 1, 2; bottom row 2, 1"
+              },
+              {
+                "key": "swap",
+                "text": "Top row 0, 1; bottom row 1, 0"
+              },
+              {
+                "key": "stair",
+                "text": "Top row 2, 0; bottom row 5, 3"
+              },
+              {
+                "key": "right",
+                "text": "Top row 1, −2; bottom row 2, 1"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "far-has-roots",
+              "repair": "Here bc is positive, so the equation is (1 − λ)² − 4 = 0. Does a real λ solve it?",
+              "answers": [
+                "far"
+              ]
+            },
+            {
+              "tag": "zeros-swap",
+              "repair": "Zeros on the diagonal decide nothing. Where does this matrix send the arrow (1, 1)?",
+              "answers": [
+                "swap"
+              ]
+            },
+            {
+              "tag": "stair-has-roots",
+              "repair": "Here bc is zero, so the equation is (2 − λ)(3 − λ) = 0. Does it have real roots?",
+              "answers": [
+                "stair"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

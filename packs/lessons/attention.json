@@ -1,0 +1,983 @@
+{
+  "schema": 2,
+  "id": "atlas.attention",
+  "rev": 1,
+  "locale": "en",
+  "title": "Attention",
+  "goals": [
+    "why-mask",
+    "heat-map"
+  ],
+  "tasks": [
+    {
+      "id": "bank",
+      "title": "One word, two meanings",
+      "prompt": "The word “bank” stands in two sentences: “They sat on the bank of the river” and “The bank raised its rates”. The model starts with the same list of numbers for it in both. How can the two end up different?",
+      "hint": "Attention builds the new numbers of a word out of shares of what the words around it hand over.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "dictionary",
+            "text": "The model keeps two ready lists for the word and picks the right one first"
+          },
+          {
+            "key": "around",
+            "text": "Each takes in content from the words around it, and those differ"
+          },
+          {
+            "key": "replaced",
+            "text": "The word is swapped for the neighbour that fits it best"
+          },
+          {
+            "key": "more",
+            "text": "Its shares add up to more than one where the meaning is richer"
+          }
+        ],
+        "correct": "around"
+      },
+      "misconceptions": [
+        {
+          "tag": "two-ready-lists",
+          "repair": "Both sentences start from one and the same list for this word. Think about what happens to that list on the way through attention.",
+          "answers": [
+            "dictionary"
+          ]
+        },
+        {
+          "tag": "word-replaced",
+          "repair": "No word is swapped for another: it stays in its place, and only its numbers change. Where do the changes come from?",
+          "answers": [
+            "replaced"
+          ]
+        },
+        {
+          "tag": "shares-over-one",
+          "repair": "The shares of a word always add up to one, whatever the sentence. Look for what the shares are applied to.",
+          "answers": [
+            "more"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The word “crane” stands in two sentences: “The crane lifted the beam” and “The crane stood in the marsh”. The model starts with the same list of numbers for it in both. How can the two end up different?",
+          "hint": "Attention builds the new numbers of a word out of shares of what the words around it hand over.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "around",
+                "text": "Each takes in content from the words around it, and those differ"
+              },
+              {
+                "key": "more",
+                "text": "Its shares add up to more than one where the meaning is richer"
+              },
+              {
+                "key": "dictionary",
+                "text": "The model keeps two ready lists for the word and picks the right one first"
+              },
+              {
+                "key": "replaced",
+                "text": "The word is swapped for the neighbour that fits it best"
+              }
+            ],
+            "correct": "around"
+          },
+          "misconceptions": [
+            {
+              "tag": "two-ready-lists",
+              "repair": "Both sentences start from one and the same list for this word. Think about what happens to that list on the way through attention.",
+              "answers": [
+                "dictionary"
+              ]
+            },
+            {
+              "tag": "word-replaced",
+              "repair": "No word is swapped for another: it stays in its place, and only its numbers change. Where do the changes come from?",
+              "answers": [
+                "replaced"
+              ]
+            },
+            {
+              "tag": "shares-over-one",
+              "repair": "The shares of a word always add up to one, whatever the sentence. Look for what the shares are applied to.",
+              "answers": [
+                "more"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The word “pitch” stands in two sentences: “The violin was off pitch” and “The pitch was too muddy to play on”. The model starts with the same list of numbers for it in both. How can the two end up different?",
+          "hint": "Attention builds the new numbers of a word out of shares of what the words around it hand over.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "replaced",
+                "text": "The word is swapped for the neighbour that fits it best"
+              },
+              {
+                "key": "dictionary",
+                "text": "The model keeps two ready lists for the word and picks the right one first"
+              },
+              {
+                "key": "around",
+                "text": "Each takes in content from the words around it, and those differ"
+              },
+              {
+                "key": "more",
+                "text": "Its shares add up to more than one where the meaning is richer"
+              }
+            ],
+            "correct": "around"
+          },
+          "misconceptions": [
+            {
+              "tag": "two-ready-lists",
+              "repair": "Both sentences start from one and the same list for this word. Think about what happens to that list on the way through attention.",
+              "answers": [
+                "dictionary"
+              ]
+            },
+            {
+              "tag": "word-replaced",
+              "repair": "No word is swapped for another: it stays in its place, and only its numbers change. Where do the changes come from?",
+              "answers": [
+                "replaced"
+              ]
+            },
+            {
+              "tag": "shares-over-one",
+              "repair": "The shares of a word always add up to one, whatever the sentence. Look for what the shares are applied to.",
+              "answers": [
+                "more"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "title": "Mix the contents",
+      "requires": [
+        "bank"
+      ],
+      "prompt": "A word takes 0.75 of the content of “river” and 0.25 of the content of “money”. On the trait “water” the content of “river” has 8 and that of “money” has 0. How much “water” is in what the word takes?",
+      "hint": "Count each content with its share: multiply each number by the share of its word, then add.",
+      "answer": {
+        "kind": "numeric",
+        "value": 6,
+        "abs_tol": 0.01
+      },
+      "misconceptions": [
+        {
+          "tag": "only-the-largest",
+          "repair": "This keeps only the word with the largest share. Attention does not choose one word: every share counts.",
+          "answers": [
+            8
+          ]
+        },
+        {
+          "tag": "plain-average",
+          "repair": "This is the plain average, as if all shares were equal. Use the shares that are given.",
+          "answers": [
+            4
+          ]
+        },
+        {
+          "tag": "shares-swapped",
+          "repair": "The shares are the wrong way round: match each share with the word it belongs to.",
+          "answers": [
+            2
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A word takes 0.6 of the content of “forest” and 0.4 of the content of “city”. On the trait “green” the content of “forest” has 10 and that of “city” has 5. How much “green” is in what the word takes?",
+          "hint": "Count each content with its share: multiply each number by the share of its word, then add.",
+          "answer": {
+            "kind": "numeric",
+            "value": 8,
+            "abs_tol": 0.01
+          },
+          "misconceptions": [
+            {
+              "tag": "only-the-largest",
+              "repair": "This keeps only the word with the largest share. Attention does not choose one word: every share counts.",
+              "answers": [
+                10
+              ]
+            },
+            {
+              "tag": "plain-average",
+              "repair": "This is the plain average, as if all shares were equal. Use the shares that are given.",
+              "answers": [
+                7.5
+              ]
+            },
+            {
+              "tag": "shares-swapped",
+              "repair": "The shares are the wrong way round: match each share with the word it belongs to.",
+              "answers": [
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A word takes 0.5 of the content of “tea”, 0.3 of the content of “oven” and 0.2 of the content of “soup”. On the trait “heat” these contents have 2, 10 and 6. How much “heat” is in what the word takes?",
+          "hint": "Count each content with its share: multiply each number by the share of its word, then add.",
+          "answer": {
+            "kind": "numeric",
+            "value": 5.2,
+            "abs_tol": 0.01
+          },
+          "misconceptions": [
+            {
+              "tag": "only-the-largest",
+              "repair": "This keeps only the word with the largest share. Attention does not choose one word: every share counts.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "plain-average",
+              "repair": "This is the plain average, as if all shares were equal. Use the shares that are given.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "no-shares",
+              "repair": "These are the three contents added whole. Each one counts only with its share.",
+              "answers": [
+                18
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "longer",
+      "title": "A longer question",
+      "requires": [
+        "mix"
+      ],
+      "prompt": "For the question of a word, three labels score 2, 1 and 0. The question arrow is made twice as long, in the same direction. What happens to the shares?",
+      "hint": "Each score is a dot product with the question, so it changes with the length of the arrow. Softmax then compares e to each score.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "same",
+            "text": "Nothing: the arrow points the same way"
+          },
+          {
+            "key": "double",
+            "text": "Every share changes by the same factor as the length"
+          },
+          {
+            "key": "sharper",
+            "text": "The largest share grows and the smallest shrinks"
+          },
+          {
+            "key": "flatter",
+            "text": "The largest share shrinks and the smallest grows"
+          }
+        ],
+        "correct": "sharper"
+      },
+      "misconceptions": [
+        {
+          "tag": "direction-only",
+          "repair": "The direction alone does not fix the shares. Work out what happens to each dot product when the arrow changes its length.",
+          "answers": [
+            "same"
+          ]
+        },
+        {
+          "tag": "shares-scale",
+          "repair": "Shares always add up to one, so they cannot all change by one factor. Find the new scores first.",
+          "answers": [
+            "double"
+          ]
+        },
+        {
+          "tag": "wrong-way-together",
+          "repair": "Find the new scores and see whether they came closer together or moved apart.",
+          "answers": [
+            "flatter"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "For the question of a word, three labels score 4, 2 and 0. The question arrow is made half as long, in the same direction. What happens to the shares?",
+          "hint": "Each score is a dot product with the question, so it changes with the length of the arrow. Softmax then compares e to each score.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "flatter",
+                "text": "The largest share shrinks and the smallest grows"
+              },
+              {
+                "key": "same",
+                "text": "Nothing: the arrow points the same way"
+              },
+              {
+                "key": "sharper",
+                "text": "The largest share grows and the smallest shrinks"
+              },
+              {
+                "key": "double",
+                "text": "Every share changes by the same factor as the length"
+              }
+            ],
+            "correct": "flatter"
+          },
+          "misconceptions": [
+            {
+              "tag": "direction-only",
+              "repair": "The direction alone does not fix the shares. Work out what happens to each dot product when the arrow changes its length.",
+              "answers": [
+                "same"
+              ]
+            },
+            {
+              "tag": "wrong-way-apart",
+              "repair": "Find the new scores and see whether they moved apart or came closer together.",
+              "answers": [
+                "sharper"
+              ]
+            },
+            {
+              "tag": "shares-scale",
+              "repair": "Shares always add up to one, so they cannot all change by one factor. Find the new scores first.",
+              "answers": [
+                "double"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "For the question of a word, three labels score 1, 0 and −1. The question arrow is made three times as long, in the same direction. What happens to the shares?",
+          "hint": "Each score is a dot product with the question, so it changes with the length of the arrow. Softmax then compares e to each score.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "double",
+                "text": "Every share changes by the same factor as the length"
+              },
+              {
+                "key": "sharper",
+                "text": "The largest share grows and the smallest shrinks"
+              },
+              {
+                "key": "flatter",
+                "text": "The largest share shrinks and the smallest grows"
+              },
+              {
+                "key": "same",
+                "text": "Nothing: the arrow points the same way"
+              }
+            ],
+            "correct": "sharper"
+          },
+          "misconceptions": [
+            {
+              "tag": "shares-scale",
+              "repair": "Shares always add up to one, so they cannot all change by one factor. Find the new scores first.",
+              "answers": [
+                "double"
+              ]
+            },
+            {
+              "tag": "wrong-way-together",
+              "repair": "Find the new scores and see whether they came closer together or moved apart.",
+              "answers": [
+                "flatter"
+              ]
+            },
+            {
+              "tag": "direction-only",
+              "repair": "The direction alone does not fix the shares. Work out what happens to each dot product when the arrow changes its length.",
+              "answers": [
+                "same"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-line",
+      "title": "Find the slip",
+      "requires": [
+        "mix"
+      ],
+      "prompt": "Question q = (2, 1), labels k₁ = (1, 3) and k₂ = (2, −1).\nLine 1: s₁ = 2·1 + 1·3 = 5\nLine 2: s₂ = 2·2 + 1·(−1) = 5\nLine 3: the scores are equal, so each share is 0.5\nWhich is the first line with a mistake?",
+      "hint": "Redo every line in turn: first the scores, then the way softmax makes shares of them.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "l1",
+            "text": "Line 1"
+          },
+          {
+            "key": "l2",
+            "text": "Line 2"
+          },
+          {
+            "key": "l3",
+            "text": "Line 3"
+          },
+          {
+            "key": "none",
+            "text": "Every line is right"
+          }
+        ],
+        "correct": "l2"
+      },
+      "misconceptions": [
+        {
+          "tag": "blames-line-1",
+          "repair": "Work line 1 out yourself, minding the signs, and compare.",
+          "answers": [
+            "l1"
+          ]
+        },
+        {
+          "tag": "blames-line-3",
+          "repair": "Line 3 may follow from what is above it. Look for the first line that is wrong by itself, starting from the top.",
+          "answers": [
+            "l3"
+          ]
+        },
+        {
+          "tag": "all-taken-on-trust",
+          "repair": "One line does not hold. Redo each of them, including the step from scores to shares.",
+          "answers": [
+            "none"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Question q = (3, 2), labels k₁ = (2, −1) and k₂ = (0, 2).\nLine 1: s₁ = 3·2 + 2·(−1) = 8\nLine 2: s₂ = 3·0 + 2·2 = 4\nLine 3: the first share is e⁸ : (e⁸ + e⁴), about 0.98\nWhich is the first line with a mistake?",
+          "hint": "Redo every line in turn: first the scores, then the way softmax makes shares of them.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "none",
+                "text": "Every line is right"
+              }
+            ],
+            "correct": "l1"
+          },
+          "misconceptions": [
+            {
+              "tag": "blames-line-2",
+              "repair": "Work line 2 out yourself, minding the signs, and compare.",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "blames-line-3",
+              "repair": "Line 3 may follow from what is above it. Look for the first line that is wrong by itself, starting from the top.",
+              "answers": [
+                "l3"
+              ]
+            },
+            {
+              "tag": "all-taken-on-trust",
+              "repair": "One line does not hold. Redo each of them, including the step from scores to shares.",
+              "answers": [
+                "none"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Question q = (1, 2), labels k₁ = (4, 0) and k₂ = (0, 1).\nLine 1: s₁ = 1·4 + 2·0 = 4\nLine 2: s₂ = 1·0 + 2·1 = 2\nLine 3: the first share is 4 : (4 + 2), about 0.67\nWhich is the first line with a mistake?",
+          "hint": "Redo every line in turn: first the scores, then the way softmax makes shares of them.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "none",
+                "text": "Every line is right"
+              }
+            ],
+            "correct": "l3"
+          },
+          "misconceptions": [
+            {
+              "tag": "blames-line-1",
+              "repair": "Line 1 is a plain dot product. Work it out, then look further down.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "blames-line-2",
+              "repair": "Work line 2 out yourself, minding the signs, and compare.",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "all-taken-on-trust",
+              "repair": "One line does not hold. Redo each of them, including the step from scores to shares.",
+              "answers": [
+                "none"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "title": "What stays open",
+      "requires": [
+        "longer"
+      ],
+      "prompt": "A model writes and never looks ahead. Its text has 8 pieces, and each piece takes from itself and from the earlier ones. How many cells of the 8 by 8 table of shares stay open?",
+      "hint": "In each row only the word itself and those before it stay open. Count row by row.",
+      "answer": {
+        "kind": "integer",
+        "value": 36
+      },
+      "misconceptions": [
+        {
+          "tag": "future-counted",
+          "repair": "This counts the whole table, the later pieces too. Some cells are shut: which ones?",
+          "answers": [
+            64
+          ]
+        },
+        {
+          "tag": "itself-left-out",
+          "repair": "A piece also takes from itself. Those cells are open too.",
+          "answers": [
+            28
+          ]
+        },
+        {
+          "tag": "only-one-each",
+          "repair": "A piece sees more than itself: every earlier one is in view as well.",
+          "answers": [
+            8
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model writes and never looks ahead. Its text has 10 pieces, and each piece takes from itself and from the earlier ones. How many cells of the 10 by 10 table of shares stay open?",
+          "hint": "In each row only the word itself and those before it stay open. Count row by row.",
+          "answer": {
+            "kind": "integer",
+            "value": 55
+          },
+          "misconceptions": [
+            {
+              "tag": "future-counted",
+              "repair": "This counts the whole table, the later pieces too. Some cells are shut: which ones?",
+              "answers": [
+                100
+              ]
+            },
+            {
+              "tag": "itself-left-out",
+              "repair": "A piece also takes from itself. Those cells are open too.",
+              "answers": [
+                45
+              ]
+            },
+            {
+              "tag": "only-one-each",
+              "repair": "A piece sees more than itself: every earlier one is in view as well.",
+              "answers": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model writes and never looks ahead. In a text of 20 pieces, from how many pieces can the 7th one take, itself included?",
+          "hint": "In each row only the word itself and those before it stay open. Count row by row.",
+          "answer": {
+            "kind": "integer",
+            "value": 7
+          },
+          "misconceptions": [
+            {
+              "tag": "future-counted",
+              "repair": "The pieces after it are shut. Count only what is already there.",
+              "answers": [
+                20
+              ]
+            },
+            {
+              "tag": "itself-left-out",
+              "repair": "A piece also takes from itself.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "looks-forward",
+              "repair": "These are the pieces from the 7th to the end: the view goes the other way.",
+              "answers": [
+                14
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why-mask",
+      "title": "Why shut the future",
+      "requires": [
+        "count"
+      ],
+      "prompt": "A model learns to continue texts: at every place it must guess the next piece, and the whole text is given to it at once. Why are the later pieces shut off?",
+      "hint": "Think about what the model is asked to guess at a place, and what will be in view when it writes for real.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "never",
+            "text": "Later pieces never matter for what a word means"
+          },
+          {
+            "key": "right",
+            "text": "Otherwise it would read the answer and learn nothing about guessing"
+          },
+          {
+            "key": "sum",
+            "text": "Otherwise the shares of a row would not add up to one"
+          },
+          {
+            "key": "memory",
+            "text": "A table with the later cells would not fit in memory"
+          }
+        ],
+        "correct": "right"
+      },
+      "misconceptions": [
+        {
+          "tag": "later-never-matters",
+          "repair": "Later words often matter a great deal: think of “it”. The reason lies in what the model is asked to do while learning.",
+          "answers": [
+            "never"
+          ]
+        },
+        {
+          "tag": "shares-break",
+          "repair": "Shares are divided over whatever is open, so they add up to one either way. Look for another reason.",
+          "answers": [
+            "sum"
+          ]
+        },
+        {
+          "tag": "about-memory",
+          "repair": "Shutting cells is about what the model may see, not about room. What would it see at the place where it has to guess?",
+          "answers": [
+            "memory"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A student removed the mask during training. The model then guessed the next piece of the training texts almost without mistakes, but asked to write, it produced nonsense. Why?",
+          "hint": "Think about what the model is asked to guess at a place, and what will be in view when it writes for real.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "sum",
+                "text": "Without the mask the shares no longer add up to one"
+              },
+              {
+                "key": "never",
+                "text": "It had learned the training texts so well that it can only repeat them whole"
+              },
+              {
+                "key": "right",
+                "text": "It had learned to copy the next piece, which does not exist while writing"
+              },
+              {
+                "key": "memory",
+                "text": "Writing needs more memory than the student gave it"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "plain-overfitting",
+              "repair": "Think about where the right piece was while it was guessing in training.",
+              "answers": [
+                "never"
+              ]
+            },
+            {
+              "tag": "shares-break",
+              "repair": "Shares add up to one with or without a mask. Ask what was in view during training and is missing now.",
+              "answers": [
+                "sum"
+              ]
+            },
+            {
+              "tag": "about-memory",
+              "repair": "Nothing here is about room. Compare what was in view during training with what is in view while writing.",
+              "answers": [
+                "memory"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Two models learned on the same texts. One saw only earlier pieces, the other saw the whole text. Which would you ask to guess the next word of a letter that is still being typed, and why?",
+          "hint": "Think about what the model is asked to guess at a place, and what will be in view when it writes for real.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "right",
+                "text": "The first: it practised guessing with exactly what will be in view"
+              },
+              {
+                "key": "never",
+                "text": "The second: it saw more while learning, so it knows more"
+              },
+              {
+                "key": "sum",
+                "text": "Either: the mask does not change how a model guesses"
+              },
+              {
+                "key": "memory",
+                "text": "The second: it can wait until the letter is finished"
+              }
+            ],
+            "correct": "right"
+          },
+          "misconceptions": [
+            {
+              "tag": "more-is-better",
+              "repair": "What it saw more of was the answer itself. Ask what it can lean on when the answer is not there.",
+              "answers": [
+                "never"
+              ]
+            },
+            {
+              "tag": "mask-changes-nothing",
+              "repair": "The mask changes what each place could learn from. Picture both models with half a letter in front of them.",
+              "answers": [
+                "sum"
+              ]
+            },
+            {
+              "tag": "waits-for-the-end",
+              "repair": "The guess is needed now, while the letter is unfinished. Which model has practised that?",
+              "answers": [
+                "memory"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-map",
+      "title": "Reading a heat map",
+      "requires": [
+        "wrong-line"
+      ],
+      "prompt": "A program sorts letters from customers. A picture of one attention head shows a large share taken by the word “answer” from the word “refund”. What does the picture show?",
+      "hint": "A share says how much content one word took from another, in one head of one layer.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "cause",
+            "text": "The letter was sorted this way because of the word “refund”"
+          },
+          {
+            "key": "taken",
+            "text": "In this head a large part of what “answer” took came from “refund”"
+          },
+          {
+            "key": "grasp",
+            "text": "The model has understood what “refund” means to the writer"
+          },
+          {
+            "key": "others",
+            "text": "The other words had no part in the result"
+          }
+        ],
+        "correct": "taken"
+      },
+      "misconceptions": [
+        {
+          "tag": "share-as-reason",
+          "repair": "The picture shows one step inside one layer. The answer comes out after many more steps: does the picture follow them?",
+          "answers": [
+            "cause"
+          ]
+        },
+        {
+          "tag": "share-as-understanding",
+          "repair": "A large share is a number inside a computation. Say only what that number measures.",
+          "answers": [
+            "grasp"
+          ]
+        },
+        {
+          "tag": "rest-counts-for-nothing",
+          "repair": "Smaller shares are not zero, and there are other heads and layers. What can one picture rule out?",
+          "answers": [
+            "others"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model helps to decide on loans. A picture of one attention head shows a large share taken by the word “application” from the word “rent”. What does the picture show?",
+          "hint": "A share says how much content one word took from another, in one head of one layer.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "taken",
+                "text": "In this head a large part of what “application” took came from “rent”"
+              },
+              {
+                "key": "others",
+                "text": "The other words had no part in the result"
+              },
+              {
+                "key": "cause",
+                "text": "The loan was refused because of the word “rent”"
+              },
+              {
+                "key": "grasp",
+                "text": "The model has understood what “rent” means to the writer"
+              }
+            ],
+            "correct": "taken"
+          },
+          "misconceptions": [
+            {
+              "tag": "share-as-reason",
+              "repair": "The picture shows one step inside one layer. The answer comes out after many more steps: does the picture follow them?",
+              "answers": [
+                "cause"
+              ]
+            },
+            {
+              "tag": "share-as-understanding",
+              "repair": "A large share is a number inside a computation. Say only what that number measures.",
+              "answers": [
+                "grasp"
+              ]
+            },
+            {
+              "tag": "rest-counts-for-nothing",
+              "repair": "Smaller shares are not zero, and there are other heads and layers. What can one picture rule out?",
+              "answers": [
+                "others"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model reads notes of a doctor and marks the urgent ones. A picture of one attention head shows a large share taken by the word “patient” from the word “pain”. What does the picture show?",
+          "hint": "A share says how much content one word took from another, in one head of one layer.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "grasp",
+                "text": "The model has understood what “pain” means to the writer"
+              },
+              {
+                "key": "cause",
+                "text": "The note was marked urgent because of the word “pain”"
+              },
+              {
+                "key": "others",
+                "text": "The other words had no part in the result"
+              },
+              {
+                "key": "taken",
+                "text": "In this head a large part of what “patient” took came from “pain”"
+              }
+            ],
+            "correct": "taken"
+          },
+          "misconceptions": [
+            {
+              "tag": "share-as-reason",
+              "repair": "The picture shows one step inside one layer. The answer comes out after many more steps: does the picture follow them?",
+              "answers": [
+                "cause"
+              ]
+            },
+            {
+              "tag": "share-as-understanding",
+              "repair": "A large share is a number inside a computation. Say only what that number measures.",
+              "answers": [
+                "grasp"
+              ]
+            },
+            {
+              "tag": "rest-counts-for-nothing",
+              "repair": "Smaller shares are not zero, and there are other heads and layers. What can one picture rule out?",
+              "answers": [
+                "others"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

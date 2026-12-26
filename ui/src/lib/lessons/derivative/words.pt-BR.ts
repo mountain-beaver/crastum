@@ -1,0 +1,31 @@
+// Brazilian Portuguese words on the model.
+import type { Words } from './words'
+
+export const ptBR: Words = {
+  train: 'Distância percorrida pelo trem ao longo do tempo: uma curva cada vez mais íngreme.',
+  wave: 'Em cima, uma curva com um morro e um vale. Embaixo, a inclinação dela, desenhada conforme o ponto se move.',
+  corner: 'Duas retas que se encontram em um bico no zero.',
+  seconds: 'tempo, s',
+  metres: 'distância, m',
+  s: 's',
+  m: 'm',
+  speed: 'Sua reta',
+  slope: 'Inclinação',
+  perSecond: 'm/s',
+  yourLine: 'Reta que passa pelo ponto no segundo 2',
+  secondPoint: 'Segundo ponto',
+  tangent: 'tangente',
+  yourGuess: 'seu palpite',
+  zoom: 'Lupa',
+  times: (n) => `× ${n}`,
+  height: 'f(x)',
+  slopeCurve: 'inclinação f′(x)',
+  point: 'Ponto na curva',
+  left: 'à esquerda −1',
+  right: 'à direita 1',
+  saidLine: (slope) => `A reta tem inclinação de ${slope} metros por segundo.`,
+  saidSecant: (h, rise, slope) => `O segundo ponto está ${h} s depois e ${rise} m adiante. Inclinação ${slope}.`,
+  saidZoom: (times) => `Ampliação de ${times} vezes.`,
+  saidTrace: (x, slope) => `x = ${x}, inclinação ${slope}.`,
+  saidCorner: (side, slope) => `O segundo ponto está à ${side === 'left' ? 'esquerda' : 'direita'}. Inclinação ${slope}.`,
+}

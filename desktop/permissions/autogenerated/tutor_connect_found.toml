@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tutor-connect-found"
+description = "Enables the tutor_connect_found command without any pre-configured scope."
+commands.allow = ["tutor_connect_found"]
+
+[[permission]]
+identifier = "deny-tutor-connect-found"
+description = "Denies the tutor_connect_found command without any pre-configured scope."
+commands.deny = ["tutor_connect_found"]

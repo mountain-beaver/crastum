@@ -1,0 +1,1 @@
+{"prompt_version":"pack-draft/3","request":{"goal":"Compute currents and write the law for a 4 ohm resistor.","level":"beginner","locale":"en","pack_id":"example.ohm","source":{"location":{"pages":[41,42]},"text":"The current through a resistor is the voltage divided by the resistance: I = U / R.","title":"Physics notes, chapter 3"},"topic":"Ohm's law"},"task":"draft"}

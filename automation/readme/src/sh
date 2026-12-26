@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Runs a script of this folder in the project's dev shell.
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd); cd "$here/../../.."
+PYTHONDONTWRITEBYTECODE=1 exec nix develop -c bash -c 'cd "$1" && shift && "$@"' _ "$here" "$@"

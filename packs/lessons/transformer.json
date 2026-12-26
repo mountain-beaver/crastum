@@ -1,0 +1,857 @@
+{
+  "schema": 2,
+  "id": "atlas.transformer",
+  "rev": 1,
+  "locale": "en",
+  "title": "The transformer",
+  "goals": [
+    "fluent"
+  ],
+  "tasks": [
+    {
+      "id": "runs",
+      "title": "Count the runs",
+      "prompt": "To a question of 12 pieces a model writes an answer of 50 pieces. How many times does the network run to produce the pieces of the answer?",
+      "hint": "One run of the network gives shares for one next piece, chosen then and written down.",
+      "answer": {
+        "kind": "integer",
+        "value": 50
+      },
+      "misconceptions": [
+        {
+          "tag": "one-run-for-all",
+          "repair": "One run does not give a whole answer. What comes out of a single run?",
+          "answers": [
+            1
+          ]
+        },
+        {
+          "tag": "question-counted",
+          "repair": "The question is already written: no run is needed to produce it.",
+          "answers": [
+            62
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "To a question of 8 pieces a model writes an answer of 30 pieces. How many times does the network run to produce the pieces of the answer?",
+          "hint": "One run of the network gives shares for one next piece, chosen then and written down.",
+          "answer": {
+            "kind": "integer",
+            "value": 30
+          },
+          "misconceptions": [
+            {
+              "tag": "one-run-for-all",
+              "repair": "One run does not give a whole answer. What comes out of a single run?",
+              "answers": [
+                1
+              ]
+            },
+            {
+              "tag": "question-counted",
+              "repair": "The question is already written: no run is needed to produce it.",
+              "answers": [
+                38
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "To a question of 10 pieces a model writes an answer piece by piece. How many pieces go into the run that gives the 20th piece of the answer?",
+          "hint": "The input of a run is the whole text there is so far: the question and what has been written.",
+          "answer": {
+            "kind": "integer",
+            "value": 29
+          },
+          "misconceptions": [
+            {
+              "tag": "piece-being-made",
+              "repair": "The 20th piece is what this run gives, so it is not yet on the input.",
+              "answers": [
+                30
+              ]
+            },
+            {
+              "tag": "question-only",
+              "repair": "Each chosen piece is written down and goes in with the next run.",
+              "answers": [
+                10
+              ]
+            },
+            {
+              "tag": "question-forgotten",
+              "repair": "The question stays in the text too.",
+              "answers": [
+                19
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "picks",
+      "title": "Chosen by shares",
+      "requires": [
+        "runs"
+      ],
+      "prompt": "The shares for the next piece are: “rain” 0.7, “snow” 0.2, “hail” 0.1. The piece is chosen at random by these shares. In 1000 such choices, about how many times will it be “snow”?",
+      "hint": "Chosen at random by the shares, a piece comes up about as often as its share says.",
+      "answer": {
+        "kind": "numeric",
+        "value": 200,
+        "abs_tol": 5
+      },
+      "misconceptions": [
+        {
+          "tag": "always-the-largest",
+          "repair": "A model that picks by shares does not always take the largest one. How often does a share of this size win?",
+          "answers": [
+            0
+          ]
+        },
+        {
+          "tag": "all-equally",
+          "repair": "That would be so if the three were equally likely. Their shares differ.",
+          "answers": [
+            333
+          ]
+        },
+        {
+          "tag": "wrong-share",
+          "repair": "This is the count for another of the three. Check whose share you took.",
+          "answers": [
+            700
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The shares for the next piece are: “tea” 0.5, “juice” 0.3, “milk” 0.2. The piece is chosen at random by these shares. In 600 such choices, about how many times will it be “milk”?",
+          "hint": "Chosen at random by the shares, a piece comes up about as often as its share says.",
+          "answer": {
+            "kind": "numeric",
+            "value": 120,
+            "abs_tol": 5
+          },
+          "misconceptions": [
+            {
+              "tag": "always-the-largest",
+              "repair": "A model that picks by shares does not always take the largest one. How often does a share of this size win?",
+              "answers": [
+                0
+              ]
+            },
+            {
+              "tag": "all-equally",
+              "repair": "That would be so if the three were equally likely. Their shares differ.",
+              "answers": [
+                200
+              ]
+            },
+            {
+              "tag": "wrong-share",
+              "repair": "This is the count for another of the three. Check whose share you took.",
+              "answers": [
+                300
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The shares for the next piece are: “cat” 0.85, “dog” 0.1, “fox” 0.05. The piece is chosen at random by these shares. In 400 such choices, about how many times will it be “dog”?",
+          "hint": "Chosen at random by the shares, a piece comes up about as often as its share says.",
+          "answer": {
+            "kind": "numeric",
+            "value": 40,
+            "abs_tol": 5
+          },
+          "misconceptions": [
+            {
+              "tag": "always-the-largest",
+              "repair": "A model that picks by shares does not always take the largest one. How often does a share of this size win?",
+              "answers": [
+                0
+              ]
+            },
+            {
+              "tag": "all-equally",
+              "repair": "That would be so if the three were equally likely. Their shares differ.",
+              "answers": [
+                133
+              ]
+            },
+            {
+              "tag": "wrong-share",
+              "repair": "This is the count for another of the three. Check whose share you took.",
+              "answers": [
+                340
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "written",
+      "title": "Already written",
+      "requires": [
+        "runs"
+      ],
+      "prompt": "A chat model has written half of an answer, and in that half stands a wrong sum. Nobody stops it. What can it do about the sum?",
+      "hint": "Think what goes into a run and what comes out of it.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "rewrite",
+            "text": "On the next run it goes back and rewrites the wrong number"
+          },
+          {
+            "key": "add",
+            "text": "It can only add text: for instance notice the slip and correct itself further on"
+          },
+          {
+            "key": "fresh",
+            "text": "Nothing changes: each run starts from the question alone"
+          },
+          {
+            "key": "stop",
+            "text": "It stops by itself, as nothing can follow a wrong number"
+          }
+        ],
+        "correct": "add"
+      },
+      "misconceptions": [
+        {
+          "tag": "goes-back",
+          "repair": "A run gives shares for the next piece only. Can it touch a piece that is already there?",
+          "answers": [
+            "rewrite"
+          ]
+        },
+        {
+          "tag": "forgets-the-text",
+          "repair": "The loop writes each chosen piece down and runs again. What is on the input then?",
+          "answers": [
+            "fresh"
+          ]
+        },
+        {
+          "tag": "errors-halt-it",
+          "repair": "Nothing in the loop checks whether what is written is right. Which pieces get shares after it?",
+          "answers": [
+            "stop"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model is writing a recipe and has already put “salt” where “sugar” belongs. It goes on writing. What can it do about that word?",
+          "hint": "Think what goes into a run and what comes out of it.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "add",
+                "text": "It can only add text: for instance say further on that sugar was meant"
+              },
+              {
+                "key": "stop",
+                "text": "It stops by itself, as nothing can follow a wrong word"
+              },
+              {
+                "key": "rewrite",
+                "text": "On the next run it goes back and replaces the wrong word"
+              },
+              {
+                "key": "fresh",
+                "text": "Nothing changes: each run starts from the request alone"
+              }
+            ],
+            "correct": "add"
+          },
+          "misconceptions": [
+            {
+              "tag": "goes-back",
+              "repair": "A run gives shares for the next piece only. Can it touch a piece that is already there?",
+              "answers": [
+                "rewrite"
+              ]
+            },
+            {
+              "tag": "forgets-the-text",
+              "repair": "The loop writes each chosen piece down and runs again. What is on the input then?",
+              "answers": [
+                "fresh"
+              ]
+            },
+            {
+              "tag": "errors-halt-it",
+              "repair": "Nothing in the loop checks whether what is written is right. Which pieces get shares after it?",
+              "answers": [
+                "stop"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model writing a story gave the hero one name in the first line and now sees that another would suit better. What can it do while the story goes on?",
+          "hint": "Think what goes into a run and what comes out of it.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "fresh",
+                "text": "Nothing changes: each run starts from the request alone"
+              },
+              {
+                "key": "rewrite",
+                "text": "On the next run it goes back and changes the name in the first line"
+              },
+              {
+                "key": "stop",
+                "text": "It stops by itself, as the story cannot go on with a poor name"
+              },
+              {
+                "key": "add",
+                "text": "It can only add text: for instance let the hero take another name further on"
+              }
+            ],
+            "correct": "add"
+          },
+          "misconceptions": [
+            {
+              "tag": "goes-back",
+              "repair": "A run gives shares for the next piece only. Can it touch a piece that is already there?",
+              "answers": [
+                "rewrite"
+              ]
+            },
+            {
+              "tag": "forgets-the-text",
+              "repair": "The loop writes each chosen piece down and runs again. What is on the input then?",
+              "answers": [
+                "fresh"
+              ]
+            },
+            {
+              "tag": "errors-halt-it",
+              "repair": "Nothing in the loop checks whether what is written is right. Which pieces get shares after it?",
+              "answers": [
+                "stop"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same-numbers",
+      "title": "Which look alike",
+      "requires": [
+        "written"
+      ],
+      "prompt": "A model that reads match reports has one layer of attention and no numbers of places. In which pair does the last piece get the same new numbers in both texts?",
+      "hint": "Attention adds up what it takes, and the order of the terms of a sum does not matter. The last piece asks the question.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "word",
+            "text": "“Ann beat Bob, so” and “Ann beat Eve, so”"
+          },
+          {
+            "key": "order",
+            "text": "“Ann beat Bob, so” and “Bob beat Ann, so”"
+          },
+          {
+            "key": "last",
+            "text": "“Ann beat Bob, so” and “Ann beat Bob, but”"
+          },
+          {
+            "key": "extra",
+            "text": "“Ann beat Bob, so” and “Ann also beat Bob, so”"
+          }
+        ],
+        "correct": "order"
+      },
+      "misconceptions": [
+        {
+          "tag": "another-piece-ignored",
+          "repair": "One piece is different here, so there is a different term in the sum. Look for two texts made of the same pieces.",
+          "answers": [
+            "word"
+          ]
+        },
+        {
+          "tag": "last-piece-ignored",
+          "repair": "Here the texts end differently. The last piece is the one that asks and takes: what changes with it?",
+          "answers": [
+            "last"
+          ]
+        },
+        {
+          "tag": "length-ignored",
+          "repair": "One text has a piece more than the other, so the sum has a term more.",
+          "answers": [
+            "extra"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model that follows directions has one layer of attention and no numbers of places. In which pair does the last piece get the same new numbers in both texts?",
+          "hint": "Attention adds up what it takes, and the order of the terms of a sum does not matter. The last piece asks the question.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "order",
+                "text": "“first left then right and” and “first right then left and”"
+              },
+              {
+                "key": "last",
+                "text": "“first left then right and” and “first left then right or”"
+              },
+              {
+                "key": "word",
+                "text": "“first left then right and” and “first left then back and”"
+              },
+              {
+                "key": "extra",
+                "text": "“first left then right and” and “first left and then right and”"
+              }
+            ],
+            "correct": "order"
+          },
+          "misconceptions": [
+            {
+              "tag": "another-piece-ignored",
+              "repair": "One piece is different here, so there is a different term in the sum. Look for two texts made of the same pieces.",
+              "answers": [
+                "word"
+              ]
+            },
+            {
+              "tag": "last-piece-ignored",
+              "repair": "Here the texts end differently. The last piece is the one that asks and takes: what changes with it?",
+              "answers": [
+                "last"
+              ]
+            },
+            {
+              "tag": "length-ignored",
+              "repair": "One text has a piece more than the other, so the sum has a term more.",
+              "answers": [
+                "extra"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model that does sums has one layer of attention and no numbers of places. In which pair does the last piece get the same new numbers in both texts?",
+          "hint": "Attention adds up what it takes, and the order of the terms of a sum does not matter. The last piece asks the question.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "extra",
+                "text": "“ten divided by five is” and “ten divided by only five is”"
+              },
+              {
+                "key": "word",
+                "text": "“ten divided by five is” and “ten divided by two is”"
+              },
+              {
+                "key": "order",
+                "text": "“ten divided by five is” and “five divided by ten is”"
+              },
+              {
+                "key": "last",
+                "text": "“ten divided by five is” and “ten divided by five gives”"
+              }
+            ],
+            "correct": "order"
+          },
+          "misconceptions": [
+            {
+              "tag": "another-piece-ignored",
+              "repair": "One piece is different here, so there is a different term in the sum. Look for two texts made of the same pieces.",
+              "answers": [
+                "word"
+              ]
+            },
+            {
+              "tag": "last-piece-ignored",
+              "repair": "Here the texts end differently. The last piece is the one that asks and takes: what changes with it?",
+              "answers": [
+                "last"
+              ]
+            },
+            {
+              "tag": "length-ignored",
+              "repair": "One text has a piece more than the other, so the sum has a term more.",
+              "answers": [
+                "extra"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-layers",
+      "title": "After two layers",
+      "requires": [
+        "same-numbers"
+      ],
+      "prompt": "A piece has the numbers (2, −1). The first layer adds (0.5, 1.5), the second adds (−1, 0.5). What is the first number of the piece after the two layers?",
+      "hint": "Each layer adds its correction to the numbers that are already there.",
+      "answer": {
+        "kind": "numeric",
+        "value": 1.5,
+        "abs_tol": 0.01
+      },
+      "misconceptions": [
+        {
+          "tag": "last-layer-replaces",
+          "repair": "This is only what the last layer gave. A layer does not write over the numbers.",
+          "answers": [
+            -1
+          ]
+        },
+        {
+          "tag": "start-forgotten",
+          "repair": "Both additions are counted, but the numbers the piece began with are lost.",
+          "answers": [
+            -0.5
+          ]
+        },
+        {
+          "tag": "second-layer-missed",
+          "repair": "One layer is still to come after this.",
+          "answers": [
+            2.5
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A piece has the numbers (−3, 4). The first layer adds (2, −1), the second adds (0.5, 0.5). What is the second number of the piece after the two layers?",
+          "hint": "Each layer adds its correction to the numbers that are already there.",
+          "answer": {
+            "kind": "numeric",
+            "value": 3.5,
+            "abs_tol": 0.01
+          },
+          "misconceptions": [
+            {
+              "tag": "last-layer-replaces",
+              "repair": "This is only what the last layer gave. A layer does not write over the numbers.",
+              "answers": [
+                0.5
+              ]
+            },
+            {
+              "tag": "start-forgotten",
+              "repair": "Both additions are counted, but the numbers the piece began with are lost.",
+              "answers": [
+                -0.5
+              ]
+            },
+            {
+              "tag": "second-layer-missed",
+              "repair": "One layer is still to come after this.",
+              "answers": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A piece has the numbers (1, 1). The first layer adds (−2, 3), the second adds (4, −1). What is the first number of the piece after the two layers?",
+          "hint": "Each layer adds its correction to the numbers that are already there.",
+          "answer": {
+            "kind": "numeric",
+            "value": 3,
+            "abs_tol": 0.01
+          },
+          "misconceptions": [
+            {
+              "tag": "last-layer-replaces",
+              "repair": "This is only what the last layer gave. A layer does not write over the numbers.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "start-forgotten",
+              "repair": "Both additions are counted, but the numbers the piece began with are lost.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "second-layer-missed",
+              "repair": "One layer is still to come after this.",
+              "answers": [
+                -1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "many-pairs",
+      "title": "Pairs in a long text",
+      "requires": [
+        "two-layers"
+      ],
+      "prompt": "A model reads a text of 100 pieces, and every piece takes from itself and from all the earlier ones. How many such pairs are there?",
+      "hint": "Think of the table row by row: how many cells are in the first row, in the second, in the last? The first and the last row together make a good start for adding up.",
+      "answer": {
+        "kind": "integer",
+        "value": 5050
+      },
+      "misconceptions": [
+        {
+          "tag": "later-counted",
+          "repair": "This pairs every piece with every other, later ones too. A writing model does not look ahead.",
+          "answers": [
+            10000
+          ]
+        },
+        {
+          "tag": "itself-left-out",
+          "repair": "A piece also takes from itself.",
+          "answers": [
+            4950
+          ]
+        },
+        {
+          "tag": "one-each",
+          "repair": "One piece does not take from one piece only. Count what each row of the table holds.",
+          "answers": [
+            100
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model reads a text of 40 pieces, and every piece takes from itself and from all the earlier ones. How many such pairs are there?",
+          "hint": "Think of the table row by row: how many cells are in the first row, in the second, in the last? The first and the last row together make a good start for adding up.",
+          "answer": {
+            "kind": "integer",
+            "value": 820
+          },
+          "misconceptions": [
+            {
+              "tag": "later-counted",
+              "repair": "This pairs every piece with every other, later ones too. A writing model does not look ahead.",
+              "answers": [
+                1600
+              ]
+            },
+            {
+              "tag": "itself-left-out",
+              "repair": "A piece also takes from itself.",
+              "answers": [
+                780
+              ]
+            },
+            {
+              "tag": "one-each",
+              "repair": "One piece does not take from one piece only. Count what each row of the table holds.",
+              "answers": [
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A text grew from 1000 pieces to 2000. About how many times more pairs does attention now compare? Give a whole number.",
+          "hint": "Think of the table row by row: how many cells are in the first row, in the second, in the last? The first and the last row together make a good start for adding up.",
+          "answer": {
+            "kind": "integer",
+            "value": 4
+          },
+          "misconceptions": [
+            {
+              "tag": "grows-with-length",
+              "repair": "This is how the length grew. The pairs grow faster: work out n(n + 1)/2 for both.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "length-difference",
+              "repair": "This is how many pieces were added, not how many times the pairs grew.",
+              "answers": [
+                1000
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluent",
+      "title": "A confident answer",
+      "requires": [
+        "many-pairs",
+        "picks"
+      ],
+      "prompt": "A model continues “The capital of Australia is” and gives “Sydney” the largest share. The right answer is Canberra. What does that share tell you?",
+      "hint": "A share tells how well a piece continues the text for this model.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "broken",
+            "text": "The model is broken: a sound one would give the largest share to the right word"
+          },
+          {
+            "key": "fits",
+            "text": "After such words “Sydney” suits the model’s numbers best. Nobody checked the fact"
+          },
+          {
+            "key": "lie",
+            "text": "The model knows the answer is Canberra and chose to mislead"
+          },
+          {
+            "key": "checked",
+            "text": "The largest share means the model has checked this answer against the others"
+          }
+        ],
+        "correct": "fits"
+      },
+      "misconceptions": [
+        {
+          "tag": "only-a-broken-one-errs",
+          "repair": "A sound model can give a wrong word the largest share too. What were its numbers tuned to do?",
+          "answers": [
+            "broken"
+          ]
+        },
+        {
+          "tag": "it-means-to-lie",
+          "repair": "Nothing in the loop knows one answer and hands out another. What do the shares come from?",
+          "answers": [
+            "lie"
+          ]
+        },
+        {
+          "tag": "share-as-check",
+          "repair": "Think of the stages of the loop: is there one that looks the fact up?",
+          "answers": [
+            "checked"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model continues “The largest ocean on Earth is the” and gives “Atlantic” the largest share. The right answer is the Pacific. What does that share tell you?",
+          "hint": "A share tells how well a piece continues the text for this model.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "fits",
+                "text": "After such words “Atlantic” suits the model’s numbers best. Nobody checked the fact"
+              },
+              {
+                "key": "checked",
+                "text": "The largest share means the model has checked this answer against the others"
+              },
+              {
+                "key": "broken",
+                "text": "The model is broken: a sound one would give the largest share to the right word"
+              },
+              {
+                "key": "lie",
+                "text": "The model knows the answer is the Pacific and chose to mislead"
+              }
+            ],
+            "correct": "fits"
+          },
+          "misconceptions": [
+            {
+              "tag": "only-a-broken-one-errs",
+              "repair": "A sound model can give a wrong word the largest share too. What were its numbers tuned to do?",
+              "answers": [
+                "broken"
+              ]
+            },
+            {
+              "tag": "it-means-to-lie",
+              "repair": "Nothing in the loop knows one answer and hands out another. What do the shares come from?",
+              "answers": [
+                "lie"
+              ]
+            },
+            {
+              "tag": "share-as-check",
+              "repair": "Think of the stages of the loop: is there one that looks the fact up?",
+              "answers": [
+                "checked"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model continues “The number of legs a spider has is” and gives “six” the largest share. The right answer is eight. What does that share tell you?",
+          "hint": "A share tells how well a piece continues the text for this model.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "checked",
+                "text": "The largest share means the model has checked this answer against the others"
+              },
+              {
+                "key": "lie",
+                "text": "The model knows the answer is eight and chose to mislead"
+              },
+              {
+                "key": "fits",
+                "text": "After such words “six” suits the model’s numbers best. Nobody checked the fact"
+              },
+              {
+                "key": "broken",
+                "text": "The model is broken: a sound one would give the largest share to the right word"
+              }
+            ],
+            "correct": "fits"
+          },
+          "misconceptions": [
+            {
+              "tag": "only-a-broken-one-errs",
+              "repair": "A sound model can give a wrong word the largest share too. What were its numbers tuned to do?",
+              "answers": [
+                "broken"
+              ]
+            },
+            {
+              "tag": "it-means-to-lie",
+              "repair": "Nothing in the loop knows one answer and hands out another. What do the shares come from?",
+              "answers": [
+                "lie"
+              ]
+            },
+            {
+              "tag": "share-as-check",
+              "repair": "Think of the stages of the loop: is there one that looks the fact up?",
+              "answers": [
+                "checked"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

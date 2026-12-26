@@ -1,0 +1,453 @@
+/*
+ * Atlas design tokens. The only file in ui/src allowed to contain literal colours
+ * (enforced by src/lint/colours.test.ts). Components use var(--token) only.
+ *
+ * Themes: data-theme on <html> is set before first paint by public/theme-init.js.
+ *   dark (default, also without the attribute) · light (D-51) · auto (follows the system).
+ * The light values appear twice (light and auto under prefers-color-scheme: light);
+ * src/lint/contrast.test.ts fails if the two blocks differ.
+ *
+ * Breakpoints (media queries cannot read custom properties, so they are numbers in components):
+ *   < 960 px wide    sidebar becomes a drawer
+ *   < 800 px wide    sheets open from the bottom; lab controls stack
+ *   < 650 px wide    reduced horizontal margins
+ *   ≤ 480 px tall    landscape phone: compact 40 px header
+ */
+
+:root {
+  /* Type (docs/mvp-v2/DESIGN_SYSTEM.md §2). These are sizes only: the colour of navigation
+     text is --fg-nav (one name held both before, D-96). */
+  --font-sans: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --text-tiny: 11px;
+  --text-meta: 12px;
+  --text-nav: 14px;
+  --text-small: 14px;
+  --text-body: 15px;
+  --text-h3: 15px;
+  --text-h2: 18px;
+  --text-heading: 38px;
+  /* The one large phrase of Start and of AI & Tutor (D-127). */
+  --text-display: clamp(32px, 4.6vw, 46px);
+  /* Lesson (the GPT prototype): the tutor's action cue and the task prompt. */
+  --text-lead: 16px;
+  --text-task: 20px;
+  /* Long reading: tutor prose. */
+  --text-reading: 15px;
+  --leading-reading: 1.6;
+  --leading-tight: 1.27;
+  --leading-body: 1.6;
+  --tracking-body: 0em;
+  --tracking-nav: 0em;
+  --tracking-h2: -0.025em;
+  --tracking-heading: -0.03em;
+  --tracking-display: -0.04em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing (4 px grid). */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radius. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-pill: 999px;
+
+  /* Layout. */
+  --sidebar-w: 272px;
+  --drawer-w: min(340px, calc(100vw - 60px));
+  --header-h: 52px;
+  --content-max: 736px;
+  --start-max: 736px;
+  --page-max: 910px;
+  --page-gutter: 36px;
+  --sheet-w: min(440px, 92vw);
+  --dialog-w: min(420px, calc(100vw - 32px));
+  --control-h: 32px;
+  --control-h-sm: 28px;
+  --control-h-lg: 42px;
+  --hit: 32px;
+  --icon: 16px;
+  --icon-sm: 14px;
+  --border: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* Layers. Dialogs and sheets use the browser top layer above all of these. */
+  --z-base: 0;
+  --z-header: 10;
+  --z-sidebar: 20;
+  --z-veil: 30;
+  --z-drawer: 31;
+  --z-settings: 40;
+  --z-toast: 50;
+  --z-tooltip: 60;
+
+  /* Motion (D-50, D-112). fast: hover, press, icon swaps. base: a screen or tab changes, a badge or
+     tooltip appears. panel: sidebar, drawers, sheets, popovers and disclosures. Exits run at
+     about 60 % of the enter duration. */
+  --dur-fast: 120ms;
+  --dur-base: 160ms;
+  --dur-panel: 220ms;
+  --dur-fast-exit: 72ms;
+  --dur-base-exit: 100ms;
+  --dur-panel-exit: 140ms;
+  /* One calm pulse of the "thinking" mark. */
+  --dur-pulse: 1600ms;
+  /* Opacity fades: equal to the durations, but stay short (not zero) under reduced motion. */
+  --fade-fast: 120ms;
+  --fade-base: 160ms;
+  --fade-panel: 220ms;
+  --fade-fast-exit: 72ms;
+  --fade-base-exit: 100ms;
+  --fade-panel-exit: 140ms;
+  /* Crisp micro-interactions; a decelerating spring without overshoot for panels and cards. */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Tooltip delay on hover and focus. */
+  --delay-tooltip: 400ms;
+
+  /* Evidence categories of the knowledge map (D-63), from the status colours of the theme.
+     Every category also has its own glyph and label: colour is never the only signal. A
+     delayed transfer is the success colour filled, a first try the same colour outlined. */
+  --danger-soft: color-mix(in srgb, var(--danger) 9%, transparent);
+  --map-transfer: var(--success);
+  --map-transfer-bg: var(--tag-success-bg);
+  --map-first: var(--success);
+  --success-soft: color-mix(in oklab, var(--success) 18%, transparent);
+  --map-retries: var(--accent);
+  --map-assisted: var(--warning);
+  --map-not-yet: var(--danger);
+  /* No evidence: a control boundary (3:1 on every ground), not the 1.4:1 divider line. */
+  --map-unknown: var(--map-outline);
+}
+
+@media (pointer: coarse), (max-width: 649px) {
+  :root {
+    --hit: 44px;
+    --control-h: 44px;
+    --control-h-sm: 44px;
+    --control-h-lg: 44px;
+  }
+}
+
+@media (max-width: 649px) {
+  :root {
+    --page-gutter: 14px;
+  }
+}
+
+@media (max-height: 480px) {
+  :root {
+    --header-h: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-panel: 1ms;
+    --dur-fast-exit: 1ms;
+    --dur-base-exit: 1ms;
+    --dur-panel-exit: 1ms;
+    --fade-fast: 60ms;
+    --fade-base: 80ms;
+    --fade-panel: 80ms;
+    --fade-fast-exit: 50ms;
+    --fade-base-exit: 60ms;
+    --fade-panel-exit: 60ms;
+  }
+}
+
+/* Dark (default): Crastum (D-119). The sidebar is
+   one step above the canvas, cards two. Hairlines are the white overlays of the spec, flattened. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #050506;
+  --bg-sidebar: #0C0C0E;
+  --surface: #17171A;
+  --surface-raised: #232326;
+  --surface-sunken: #101012;
+  --bg-stage: #050506;
+  --line: #202022;
+  --line-strong: #323235;
+  --hover: #1E1E21;
+  --selected: #252528;
+  --pressed: #303033;
+  --map-outline: #737376;
+  --control-border: #737376;
+  --control-border-strong: #A1A1A1;
+  --text: #DEDEDE;
+  --text-strong: #F5F5F5;
+  --text-muted: #A1A1A1;
+  --fg-nav: #F5F5F5;
+  --accent: #6BA1FF;
+  --accent-text: #8CB6FF;
+  --accent-soft: #141F35;
+  --flare: #F2A65A;
+  --flare-soft: #2E2419;
+  --aqua: #4CC9B0;
+  --focus-ring: #E7E7E7;
+  --primary: #F5F5F5;
+  --primary-hover: #DDDDDD;
+  --on-primary: #0A0A0A;
+  --tooltip-bg: #29292D;
+  --tooltip-text: #F5F5F5;
+  /* The cross of the window under the pointer, as the systems draw it. */
+  --window-close: #C42B1C;
+  --on-window-close: #FFFFFF;
+  --success: #7FDCA6;
+  --danger: #FF9C85;
+  --warning: #FFB86B;
+  --tag-current-bg: #222A42;
+  --tag-current-text: #BCCBFF;
+  --tag-success-bg: #16261F;
+  --tag-success-text: #A3E6CC;
+  --tag-warning-bg: #2B2418;
+  --tag-warning-text: #F0CF8C;
+  --tag-neutral-bg: #242427;
+  --tag-neutral-text: #DEDEDE;
+  --switch-off: #49494D;
+  --switch-thumb: #0A0A0A;
+  --switch-thumb-off: #F5F5F5;
+  --progress-track: #303033;
+  --plot: #7C9CFF;
+  --projection: #4CC9B0;
+  /* Linked meaning (D-117): three links and the gender of a German noun (das stays plain). */
+  --link-1: #3FE0C5;
+  --link-2: #FFB03B;
+  --link-3: #B79CFF;
+  --gender-f: #FF8FB8;
+  --gender-m: #78B4FF;
+  --scrim: #0000008C;
+  --veil: #00000073;
+  --shadow-1: 0 1px 0 #FFFFFF0D inset, 0 16px 40px -12px #000000;
+  --shadow-2: 0 16px 48px #00000066, 0 0 0 1px #FFFFFF0D;
+  --scrollbar: #38383B;
+  --field-border: #77777A;
+  --hairline: #161618;
+  --mark: #4A3A1E;
+  --mark-now: #FFC46B;
+  --mark-ink: #17120A;
+  --subject-languages: #FF7F97;
+  --subject-mathematics: #62DCBF;
+  --subject-physics: #B79BFF;
+  --subject-computing: #FFBD7A;
+  --subject-ai: #EE8FE4;
+  --subject-chemistry: #7CC8FF;
+  --subject-biology: #9FD977;
+  --subject-history: #E2BD84;
+  --subject-economics: #8FB4FF;
+  --subject-other: #B4BAC6;
+  --selection-shadow: none;
+}
+
+/* Light: crisp paper. Soft panels on a white canvas, soft stone sidebar. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --bg-sidebar: #F7F7F8;
+  --surface: #FAFAFA;
+  --surface-raised: #EEEEF0;
+  --surface-sunken: #F5F5F6;
+  --bg-stage: #F7F7F8;
+  --line: #E6E6E7;
+  --line-strong: #DADADC;
+  --hover: #EEEEF0;
+  --selected: #FFFFFF;
+  --pressed: #E3E3E5;
+  --map-outline: #808084;
+  --control-border: #808084;
+  --control-border-strong: #626265;
+  --text: #262626;
+  --text-strong: #191919;
+  --text-muted: #67676A;
+  --fg-nav: #262626;
+  --accent: #1F5FE0;
+  --accent-text: #194EB8;
+  --accent-soft: #ECF2FD;
+  --flare: #984316;
+  --flare-soft: #FBEDE1;
+  --aqua: #076C60;
+  --focus-ring: #424244;
+  --primary: #1C1C1E;
+  --primary-hover: #363639;
+  --on-primary: #FFFFFF;
+  --tooltip-bg: #1C1C1E;
+  --tooltip-text: #FFFFFF;
+  --window-close: #C42B1C;
+  --on-window-close: #FFFFFF;
+  --success: #106D45;
+  --danger: #BB3518;
+  --warning: #994900;
+  --tag-current-bg: #E7ECFF;
+  --tag-current-text: #233FB5;
+  --tag-success-bg: #E2F3EA;
+  --tag-success-text: #17684A;
+  --tag-warning-bg: #FAEFD9;
+  --tag-warning-text: #754B00;
+  --tag-neutral-bg: #EEEEF0;
+  --tag-neutral-text: #414144;
+  --switch-off: #77777B;
+  --switch-thumb: #FFFFFF;
+  --switch-thumb-off: #FFFFFF;
+  --progress-track: #E1E1E4;
+  --plot: #3B63E6;
+  --projection: #0B7A68;
+  --link-1: #076C60;
+  --link-2: #8A4B00;
+  --link-3: #6A41CF;
+  --gender-f: #A8215F;
+  --gender-m: #1C59B8;
+  --scrim: #0B0C0E52;
+  --veil: #0B0C0E3D;
+  --shadow-1: 0 1px 2px #0000000D, 0 10px 30px -14px #00000022;
+  --shadow-2: 0 16px 48px #0F172A2E, 0 0 0 1px #0F172A14;
+  --scrollbar: #CACACD;
+  --field-border: #808084;
+  --hairline: #EFEFF0;
+  --mark: #FBE6BF;
+  --mark-now: #F2A93B;
+  --mark-ink: #1C1406;
+  --subject-languages: #B81B43;
+  --subject-mathematics: #096C59;
+  --subject-physics: #6540BD;
+  --subject-computing: #994B00;
+  --subject-ai: #98288F;
+  --subject-chemistry: #0D669A;
+  --subject-biology: #406B16;
+  --subject-history: #805310;
+  --subject-economics: #2758B6;
+  --subject-other: #555C67;
+  --selection-shadow: 0 0 0 1px #0000000F, 0 1px 2px #0000000D;
+}
+
+/* Auto: the light values when the system prefers light (dark otherwise, from :root). */
+@media (prefers-color-scheme: light) {
+  :root[data-theme='auto'] {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --bg-sidebar: #F7F7F8;
+    --surface: #FAFAFA;
+    --surface-raised: #EEEEF0;
+    --surface-sunken: #F5F5F6;
+    --bg-stage: #F7F7F8;
+    --line: #E6E6E7;
+    --line-strong: #DADADC;
+    --hover: #EEEEF0;
+    --selected: #FFFFFF;
+    --pressed: #E3E3E5;
+    --map-outline: #808084;
+    --control-border: #808084;
+    --control-border-strong: #626265;
+    --text: #262626;
+    --text-strong: #191919;
+    --text-muted: #67676A;
+    --fg-nav: #262626;
+    --accent: #1F5FE0;
+    --accent-text: #194EB8;
+    --accent-soft: #ECF2FD;
+    --flare: #984316;
+    --flare-soft: #FBEDE1;
+    --aqua: #076C60;
+    --focus-ring: #424244;
+    --primary: #1C1C1E;
+    --primary-hover: #363639;
+    --on-primary: #FFFFFF;
+    --tooltip-bg: #1C1C1E;
+    --tooltip-text: #FFFFFF;
+    --window-close: #C42B1C;
+    --on-window-close: #FFFFFF;
+    --success: #106D45;
+    --danger: #BB3518;
+    --warning: #994900;
+    --tag-current-bg: #E7ECFF;
+    --tag-current-text: #233FB5;
+    --tag-success-bg: #E2F3EA;
+    --tag-success-text: #17684A;
+    --tag-warning-bg: #FAEFD9;
+    --tag-warning-text: #754B00;
+    --tag-neutral-bg: #EEEEF0;
+    --tag-neutral-text: #414144;
+    --switch-off: #77777B;
+    --switch-thumb: #FFFFFF;
+    --switch-thumb-off: #FFFFFF;
+    --progress-track: #E1E1E4;
+    --plot: #3B63E6;
+    --projection: #0B7A68;
+    --link-1: #076C60;
+    --link-2: #8A4B00;
+    --link-3: #6A41CF;
+    --gender-f: #A8215F;
+    --gender-m: #1C59B8;
+    --scrim: #0B0C0E52;
+    --veil: #0B0C0E3D;
+    --shadow-1: 0 1px 2px #0000000D, 0 10px 30px -14px #00000022;
+    --shadow-2: 0 16px 48px #0F172A2E, 0 0 0 1px #0F172A14;
+    --scrollbar: #CACACD;
+    --field-border: #808084;
+    --hairline: #EFEFF0;
+    --mark: #FBE6BF;
+    --mark-now: #F2A93B;
+    --mark-ink: #1C1406;
+    --subject-languages: #B81B43;
+    --subject-mathematics: #096C59;
+    --subject-physics: #6540BD;
+    --subject-computing: #994B00;
+    --subject-ai: #98288F;
+    --subject-chemistry: #0D669A;
+    --subject-biology: #406B16;
+    --subject-history: #805310;
+    --subject-economics: #2758B6;
+    --subject-other: #555C67;
+    --selection-shadow: 0 0 0 1px #0000000F, 0 1px 2px #0000000D;
+  }
+}
+
+/* The Ferris wheel scene (Stage.svelte): its own sky and sea, on top of the shared tokens. */
+.room {
+  --wall:#111315;--rail:#0d0f11;--sheet:#1b1e21;--over:#24272b;--stroke:#303337;
+  --fg:#f3f2ee;--body:#dedfdf;--dim:#a1a6ad;--select:#282624;
+  --button-ink:#16171b;
+  --night:#0d1629;--dusk:#30395e;--twilight:#805773;--rose:#fa9475;--sunset:#ffd593;
+  --isle:#493d60;--hill:#282d4b;--port:#161f37;--deep:#0f1729;--glass:#e5eafa;
+  --cable:#abb5d5;--spoke:#8e94bb;--edge:#ffb499;--sun:#ffda8b;--cream:#fff2d6;--sea:#67ead7;
+  --airstream:#9db7ee;--wood:#2b263e;--wave:#89f1db;--graph:#aabcd9;--steel:#535f83;
+}
+:root[data-theme='light'] .room {
+  --wall:#fbfaf7;--rail:#f1f0eb;--sheet:#ffffff;--over:#ededea;--stroke:#dadbd7;
+  --fg:#21232a;--body:#373a42;--dim:#64666e;--select:#f6e5d7;
+}
+
+[data-place='languages'] { --subject: var(--subject-languages); }
+[data-place='mathematics'] { --subject: var(--subject-mathematics); }
+[data-place='physics'] { --subject: var(--subject-physics); }
+[data-place='computing'] { --subject: var(--subject-computing); }
+[data-place='ai'] { --subject: var(--subject-ai); }
+[data-place='chemistry'] { --subject: var(--subject-chemistry); }
+[data-place='biology'] { --subject: var(--subject-biology); }
+[data-place='history'] { --subject: var(--subject-history); }
+[data-place='economics'] { --subject: var(--subject-economics); }
+[data-place='other'] { --subject: var(--subject-other); }
+[data-place] {
+  --subject-soft: color-mix(in oklab, var(--subject) 14%, transparent);
+  --subject-layer: color-mix(in oklab, var(--subject) 15%, var(--surface));
+  --subject-half: color-mix(in oklab, var(--subject) 50%, var(--surface));
+}

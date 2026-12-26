@@ -1,0 +1,18 @@
+{"type": "system", "subtype": "init", "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "message_start", "message": {"id": "msg-1", "type": "message", "role": "assistant", "content": []}}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "First block. "}}, "session_id": "session-redacted"}
+{"type": "assistant", "message": {"id": "msg-1", "content": [{"type": "text", "text": "First block. "}]}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "content_block_stop", "index": 0}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "content_block_start", "index": 1, "content_block": {"type": "text", "text": ""}}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "Second bl"}}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "content_block_stop", "index": 1}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "message_stop"}, "abandoned_blocks": {"from_block_index": 1}, "session_id": "session-redacted"}
+{"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": "Resume from where it stops."}]}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "message_start", "message": {"id": "msg-2", "type": "message", "role": "assistant", "content": []}}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "Second block, whole."}}, "session_id": "session-redacted"}
+{"type": "assistant", "message": {"id": "msg-2", "content": [{"type": "text", "text": "Second block, whole."}]}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "content_block_stop", "index": 0}, "session_id": "session-redacted"}
+{"type": "stream_event", "event": {"type": "message_stop"}, "session_id": "session-redacted"}
+{"type": "result", "subtype": "success", "is_error": false, "stop_reason": "end_turn", "result": "Second block, whole.", "session_id": "session-redacted"}

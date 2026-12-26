@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-draft-ask"
+description = "Enables the draft_ask command without any pre-configured scope."
+commands.allow = ["draft_ask"]
+
+[[permission]]
+identifier = "deny-draft-ask"
+description = "Denies the draft_ask command without any pre-configured scope."
+commands.deny = ["draft_ask"]

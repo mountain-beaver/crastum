@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-solution-decline"
+description = "Enables the solution_decline command without any pre-configured scope."
+commands.allow = ["solution_decline"]
+
+[[permission]]
+identifier = "deny-solution-decline"
+description = "Denies the solution_decline command without any pre-configured scope."
+commands.deny = ["solution_decline"]

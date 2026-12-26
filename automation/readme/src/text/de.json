@@ -1,0 +1,15 @@
+{
+  "brand": "Crastum",
+  "b_line": ["Frag. Probier. Antworte.", "Morgen fragt er dich wieder."],
+  "demo": "Im Browser testen",
+  "download": "Download",
+  "a_left": ["Heute, 19:12", "Daneben."],
+  "a_right": ["Morgen, 08:05", "Gleiche Frage, neue Zahlen."],
+  "strip": [["23. Dez.", "falsch"], ["24. Dez.", "am Folgetag"], ["26. Dez.", "2 Tage"], ["5. Jan.", "10 Tage"], ["5. Feb.", "31 Tage"], ["2. Mai", "86 Tage"]],
+  "folder": "Analysis-Test",
+  "chat": {"question": "Warum braucht man bei doppeltem Tempo den vierfachen Bremsweg?", "before": "Die doppelte [[1:Geschwindigkeit]] zählt zweimal. Das Bremsen dauert doppelt so lange, und die ganze Zeit über bist du auch doppelt so schnell. Zwei mal zwei ist vier:", "after": "Der [[2:Bremsweg]] wächst also mit dem Quadrat der [[1:Geschwindigkeit]]: etwa 12 m aus 50 km/h, etwa 48 m aus 100 km/h auf trockener Straße.", "graph": "Bremsweg in Metern nach Geschwindigkeit in km/h", "model": "Mein Modell"},
+  "a_title": ["Ein KI-Tutor, der dich", "{morgen wieder fragt.}"],
+  "a_title_phone": ["Ein KI-Tutor,", "der dich {morgen}", "{wieder fragt.}"],
+  "c_title": ["Ein KI-Tutor, der {erst fragt.}"],
+  "c_title_phone": ["Ein KI-Tutor,", "der {erst fragt.}"]
+}

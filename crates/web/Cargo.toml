@@ -1,0 +1,33 @@
+[package]
+name = "atlas-web"
+description = "wasm-bindgen wrapper exposing atlas-core to the web demo."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# Every dependency is recorded with its reason in docs/dependencies.md.
+[dependencies]
+atlas-core.workspace = true
+# The local tutor only (no adapters: no network, no clock), stage 05ui.
+atlas-tutor = { workspace = true, default-features = false }
+wasm-bindgen.workspace = true
+serde.workspace = true
+serde_json = "1.0.157"
+
+[features]
+# Development slice of the tutor pedagogy work: bindings for the draft lesson of schema 3
+# (crates/web/src/draft.rs). Off in every build that ships.
+draft-lesson = []
+
+[lints]
+workspace = true

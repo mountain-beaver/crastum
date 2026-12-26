@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-attempt-submit"
+description = "Enables the attempt_submit command without any pre-configured scope."
+commands.allow = ["attempt_submit"]
+
+[[permission]]
+identifier = "deny-attempt-submit"
+description = "Denies the attempt_submit command without any pre-configured scope."
+commands.deny = ["attempt_submit"]

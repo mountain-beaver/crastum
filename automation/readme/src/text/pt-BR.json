@@ -1,0 +1,15 @@
+{
+  "brand": "Crastum",
+  "b_line": ["Pergunte. Mexa. Responda.", "Amanhã, pergunta de novo."],
+  "demo": "Testar no navegador",
+  "download": "Baixar",
+  "a_left": ["Hoje, 19:12", "Você erra."],
+  "a_right": ["Amanhã, 08:05", "De novo. Outros números."],
+  "strip": [["23 dez", "errou"], ["24 dez", "dia seguinte"], ["26 dez", "2 dias"], ["5 jan", "10 dias"], ["5 fev", "31 dias"], ["2 mai", "86 dias"]],
+  "folder": "Prova de cálculo",
+  "chat": {"question": "Por que o dobro da velocidade pede o quádruplo de distância para parar?", "before": "O dobro da [[1:velocidade]] conta duas vezes. Frear leva o dobro do tempo, e durante todo esse tempo você também anda duas vezes mais rápido. Dois vezes dois são quatro:", "after": "Por isso a [[2:distância de frenagem]] cresce com o quadrado da [[1:velocidade]]: cerca de 12 m a 50 km/h e 48 m a 100 km/h em pista seca.", "graph": "Frenagem em metros por velocidade em km/h", "model": "Meu modelo"},
+  "a_title": ["Tutor de IA que pergunta", "{de novo amanhã.}"],
+  "a_title_phone": ["Um tutor de IA", "que pergunta", "{de novo amanhã.}"],
+  "c_title": ["Tutor de IA que {pergunta antes.}"],
+  "c_title_phone": ["Um tutor de IA", "que {pergunta antes.}"]
+}

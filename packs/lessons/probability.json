@@ -1,0 +1,1084 @@
+{
+  "schema": 2,
+  "id": "atlas.probability",
+  "rev": 2,
+  "locale": "en",
+  "title": "Probability",
+  "goals": [
+    "diluted",
+    "independent",
+    "at-least"
+  ],
+  "tasks": [
+    {
+      "id": "estimate",
+      "title": "How many to expect",
+      "prompt": "A factory tests lamps from one batch. Of 400 tested lamps, 14 failed on the first day. The batch holds 10 000 lamps. How many of them would you expect to fail on their first day?",
+      "hint": "Find the share in the tries you already have, then take that share of the new number.",
+      "answer": {
+        "kind": "integer",
+        "value": 350
+      },
+      "misconceptions": [
+        {
+          "tag": "same-count",
+          "repair": "That is the count from the smaller series. The new series is larger, so the count grows with it, while the share stays.",
+          "answers": [
+            14
+          ]
+        },
+        {
+          "tag": "per-hundred",
+          "repair": "That treats the cases as if they came out of 100. Look at how many were really tested, and find the share first.",
+          "answers": [
+            1400
+          ]
+        },
+        {
+          "tag": "other-side",
+          "repair": "This counts the cases where it did not happen. Check which side the question asks about.",
+          "answers": [
+            9650
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Of 200 tested bolts from one batch, 7 had cracks. The batch holds 5000 bolts. How many cracked bolts would you expect in it?",
+          "hint": "Find the share in the tries you already have, then take that share of the new number.",
+          "answer": {
+            "kind": "integer",
+            "value": 175
+          },
+          "misconceptions": [
+            {
+              "tag": "same-count",
+              "repair": "That is the count from the smaller series. The new series is larger, so the count grows with it, while the share stays.",
+              "answers": [
+                7
+              ]
+            },
+            {
+              "tag": "per-hundred",
+              "repair": "That treats the cases as if they came out of 100. Look at how many were really tested, and find the share first.",
+              "answers": [
+                350
+              ]
+            },
+            {
+              "tag": "other-side",
+              "repair": "This counts the cases where it did not happen. Check which side the question asks about.",
+              "answers": [
+                4825
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A gardener sowed 80 seeds of one kind and 68 came up. Next spring she sows 500 seeds from the same bag in the same way. How many would you expect to come up?",
+          "hint": "Find the share in the tries you already have, then take that share of the new number.",
+          "answer": {
+            "kind": "integer",
+            "value": 425
+          },
+          "misconceptions": [
+            {
+              "tag": "same-count",
+              "repair": "That is the count from the smaller series. The new series is larger, so the count grows with it, while the share stays.",
+              "answers": [
+                68
+              ]
+            },
+            {
+              "tag": "per-hundred",
+              "repair": "That treats the cases as if they came out of 100. Look at how many were really tested, and find the share first.",
+              "answers": [
+                340
+              ]
+            },
+            {
+              "tag": "other-side",
+              "repair": "This counts the cases where it did not happen. Check which side the question asks about.",
+              "answers": [
+                75
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A machine threw a tack 500 times and it landed point up 310 times. It now throws the same tack 2000 times more. How many times would you expect the point up?",
+          "hint": "Find the share in the tries you already have, then take that share of the new number.",
+          "answer": {
+            "kind": "integer",
+            "value": 1240
+          },
+          "misconceptions": [
+            {
+              "tag": "same-count",
+              "repair": "That is the count from the smaller series. The new series is larger, so the count grows with it, while the share stays.",
+              "answers": [
+                310
+              ]
+            },
+            {
+              "tag": "per-hundred",
+              "repair": "That treats the cases as if they came out of 100. Look at how many were really tested, and find the share first.",
+              "answers": [
+                6200
+              ]
+            },
+            {
+              "tag": "other-side",
+              "repair": "This counts the cases where it did not happen. Check which side the question asks about.",
+              "answers": [
+                760
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payback",
+      "title": "Find the wrong line",
+      "requires": [
+        "estimate"
+      ],
+      "prompt": "A fair coin is tossed again and again. Find the first wrong line in Igor’s reasoning.\n1. The first 20 tosses gave 16 heads.\n2. The coin has no memory: each later toss is still heads with probability 0.5.\n3. In a long series the share of heads is still expected to come close to 0.5.\n4. For that, the later tosses have to give 12 more tails than heads.",
+      "hint": "The share is heads divided by all tosses. What becomes of a few extra heads when the tosses are very many?",
+      "answer": {
+        "kind": "choice",
+        "correct": "l4",
+        "options": [
+          {
+            "key": "l1",
+            "text": "Line 1"
+          },
+          {
+            "key": "l2",
+            "text": "Line 2"
+          },
+          {
+            "key": "l3",
+            "text": "Line 3"
+          },
+          {
+            "key": "l4",
+            "text": "Line 4"
+          }
+        ]
+      },
+      "misconceptions": [
+        {
+          "tag": "l1",
+          "repair": "This is a plain report of what happened. Look further down.",
+          "answers": [
+            "l1"
+          ]
+        },
+        {
+          "tag": "l2",
+          "repair": "This is exactly what independent tosses mean.",
+          "answers": [
+            "l2"
+          ]
+        },
+        {
+          "tag": "l3",
+          "repair": "Think of what the share divides by: that number keeps growing. Look further down.",
+          "answers": [
+            "l3"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A fair die is rolled 600 times. Find the first wrong line in Anna’s reasoning.\n1. A six has probability 1/6, so about 100 sixes are expected in 600 rolls.\n2. No six came in the first 30 rolls, so on each later roll a six is now likelier than 1/6.\n3. So in the other 570 rolls sixes will come more often than usual.\n4. In the end there will be close to 100 sixes anyway.",
+          "hint": "A coin or a die has no memory: what came before does not change the next try.",
+          "answer": {
+            "kind": "choice",
+            "correct": "l2",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "l1",
+              "repair": "This is an expectation made before any roll, and it is sound. Read further down.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "l3",
+              "repair": "This rests on a line above it. Find where the die is first given a reason to change.",
+              "answers": [
+                "l3"
+              ]
+            },
+            {
+              "tag": "l4",
+              "repair": "Whatever stands here follows an earlier step. Look for the first place where the reasoning goes wrong.",
+              "answers": [
+                "l4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A fair coin is tossed 1000 times. Find the first wrong line in Max’s reasoning.\n1. The coin is fair, so about half of all tosses are expected to be heads.\n2. The first 10 tosses gave 9 heads.\n3. To get back to a half, the coin now has to give tails more often than heads.\n4. So on toss 11 tails is more likely than heads.",
+          "hint": "A coin or a die has no memory: what came before does not change the next try.",
+          "answer": {
+            "kind": "choice",
+            "correct": "l3",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "l1",
+              "repair": "This is what a fair coin means in a long series, before any toss. Read further down.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "l2",
+              "repair": "This only reports what happened. A fair coin can give 9 heads in 10: rarely, but it can.",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "l4",
+              "repair": "Max draws this from something he said earlier. Look for the first place where the thought breaks.",
+              "answers": [
+                "l4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A coin gave 35 heads in 50 tosses. Find the first wrong line in Nina’s reasoning about it.\n1. A fair coin gives exactly 25 heads in every 50 tosses.\n2. So 35 heads is impossible for a fair coin.\n3. So this coin is certainly not fair.\n4. So toss 51 will surely be heads.",
+          "hint": "A coin or a die has no memory: what came before does not change the next try.",
+          "answer": {
+            "kind": "choice",
+            "correct": "l1",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "l2",
+              "repair": "This follows from what was said before. Start checking from the top.",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "l3",
+              "repair": "It stands on the lines above. Check the first claim about a fair coin.",
+              "answers": [
+                "l3"
+              ]
+            },
+            {
+              "tag": "l4",
+              "repair": "A sure result of one toss needs more than a suspicion. But the reasoning slips earlier.",
+              "answers": [
+                "l4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diluted",
+      "title": "The share after a lucky start",
+      "requires": [
+        "payback"
+      ],
+      "prompt": "A fair coin gave 9 heads in the first 10 tosses. Suppose the next 990 tosses split exactly in half. What is the share of heads over all 1000 tosses? Answer with a number from 0 to 1.",
+      "hint": "Add the heads of both parts and divide by all the tosses.",
+      "answer": {
+        "kind": "numeric",
+        "value": 0.504,
+        "abs_tol": 0.0005
+      },
+      "misconceptions": [
+        {
+          "tag": "paid-back",
+          "repair": "A half would mean the tails made up for the start. Here the later tosses split exactly in half, so the extra heads are still there.",
+          "answers": [
+            0.5
+          ]
+        },
+        {
+          "tag": "start-only",
+          "repair": "This is the share of the first tosses only. Count all the tosses, not just the beginning.",
+          "answers": [
+            0.9
+          ]
+        },
+        {
+          "tag": "later-only",
+          "repair": "The heads of the later tosses are there, but the heads from the start are missing.",
+          "answers": [
+            0.495
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A fair coin gave 8 heads in the first 10 tosses. Suppose the next 190 tosses split exactly in half. What is the share of heads over all 200 tosses? Answer with a number from 0 to 1.",
+          "hint": "Add the heads of both parts and divide by all the tosses.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.515,
+            "abs_tol": 0.0005
+          },
+          "misconceptions": [
+            {
+              "tag": "paid-back",
+              "repair": "A half would mean the tails made up for the start. Here the later tosses split exactly in half, so the extra heads are still there.",
+              "answers": [
+                0.5
+              ]
+            },
+            {
+              "tag": "start-only",
+              "repair": "This is the share of the first tosses only. Count all the tosses, not just the beginning.",
+              "answers": [
+                0.8
+              ]
+            },
+            {
+              "tag": "later-only",
+              "repair": "The heads of the later tosses are there, but the heads from the start are missing.",
+              "answers": [
+                0.475
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A fair coin gave 18 heads in the first 20 tosses. Suppose the next 980 tosses split exactly in half. What is the share of heads over all 1000 tosses? Answer with a number from 0 to 1.",
+          "hint": "Add the heads of both parts and divide by all the tosses.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.508,
+            "abs_tol": 0.0005
+          },
+          "misconceptions": [
+            {
+              "tag": "paid-back",
+              "repair": "A half would mean the tails made up for the start. Here the later tosses split exactly in half, so the extra heads are still there.",
+              "answers": [
+                0.5
+              ]
+            },
+            {
+              "tag": "start-only",
+              "repair": "This is the share of the first tosses only. Count all the tosses, not just the beginning.",
+              "answers": [
+                0.9
+              ]
+            },
+            {
+              "tag": "later-only",
+              "repair": "The heads of the later tosses are there, but the heads from the start are missing.",
+              "answers": [
+                0.49
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A fair coin gave 30 heads in the first 40 tosses. Suppose the next 360 tosses split exactly in half. What is the share of heads over all 400 tosses? Answer with a number from 0 to 1.",
+          "hint": "Add the heads of both parts and divide by all the tosses.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.525,
+            "abs_tol": 0.0005
+          },
+          "misconceptions": [
+            {
+              "tag": "paid-back",
+              "repair": "A half would mean the tails made up for the start. Here the later tosses split exactly in half, so the extra heads are still there.",
+              "answers": [
+                0.5
+              ]
+            },
+            {
+              "tag": "start-only",
+              "repair": "This is the share of the first tosses only. Count all the tosses, not just the beginning.",
+              "answers": [
+                0.75
+              ]
+            },
+            {
+              "tag": "later-only",
+              "repair": "The heads of the later tosses are there, but the heads from the start are missing.",
+              "answers": [
+                0.45
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pairs",
+      "title": "Count the pairs",
+      "requires": [
+        "estimate"
+      ],
+      "prompt": "Two fair dice are rolled: a red one and a white one. In how many of the 36 equally likely pairs do the two numbers differ by exactly 1?",
+      "hint": "Go through the first die from 1 to 6 and count the seconds that fit. Each ordered pair is one outcome.",
+      "answer": {
+        "kind": "integer",
+        "value": 10
+      },
+      "misconceptions": [
+        {
+          "tag": "unordered",
+          "repair": "That counts each pair of numbers once. The first die and the second die are different: 2 then 5 and 5 then 2 are two outcomes.",
+          "answers": [
+            5
+          ]
+        },
+        {
+          "tag": "per-face",
+          "repair": "That is one partner for every number on the first die. Some numbers have two partners at distance 1, not one.",
+          "answers": [
+            6
+          ]
+        },
+        {
+          "tag": "one-way",
+          "repair": "This gives every number on the first die two partners. Check the edges: is that so for 1 and for 6?",
+          "answers": [
+            12
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Two fair dice are rolled: a red one and a white one. In how many of the 36 equally likely pairs is the product of the numbers exactly 12?",
+          "hint": "Go through the first die from 1 to 6 and count the seconds that fit. Each ordered pair is one outcome.",
+          "answer": {
+            "kind": "integer",
+            "value": 4
+          },
+          "misconceptions": [
+            {
+              "tag": "unordered",
+              "repair": "That counts each pair of numbers once. The first die and the second die are different: 2 then 5 and 5 then 2 are two outcomes.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "as-sum",
+              "repair": "That would be the number of pairs with both numbers 6, a sum of 12. The question is about the product.",
+              "answers": [
+                1
+              ]
+            },
+            {
+              "tag": "all-factors",
+              "repair": "Each factor must be a face of a die: 1 and 12 cannot be rolled.",
+              "answers": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Two fair dice are rolled: a red one and a white one. In how many of the 36 equally likely pairs is the larger of the two numbers exactly 4? If both show 4, the larger number is 4.",
+          "hint": "Go through the first die from 1 to 6 and count the seconds that fit. Each ordered pair is one outcome.",
+          "answer": {
+            "kind": "integer",
+            "value": 7
+          },
+          "misconceptions": [
+            {
+              "tag": "double-twice",
+              "repair": "The pair where both dice show 4 is one outcome, not two.",
+              "answers": [
+                8
+              ]
+            },
+            {
+              "tag": "unordered",
+              "repair": "That counts each pair of numbers once. The first die and the second die are different: 2 then 5 and 5 then 2 are two outcomes.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "square",
+              "repair": "This counts all pairs with both numbers at most 4. The larger must be 4 itself.",
+              "answers": [
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Two fair dice are rolled: a red one and a white one. In how many of the 36 equally likely pairs do the two numbers differ by exactly 2?",
+          "hint": "Go through the first die from 1 to 6 and count the seconds that fit. Each ordered pair is one outcome.",
+          "answer": {
+            "kind": "integer",
+            "value": 8
+          },
+          "misconceptions": [
+            {
+              "tag": "unordered",
+              "repair": "That counts each pair of numbers once. The first die and the second die are different: 2 then 5 and 5 then 2 are two outcomes.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "per-face",
+              "repair": "That is one partner for every number on the first die. Some have two partners at distance 2, some one.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "all-pairs",
+              "repair": "This gives every number on the first die two partners. Check the edges: do the numbers near 1 and 6 have them?",
+              "answers": [
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "title": "Both on one day",
+      "requires": [
+        "pairs"
+      ],
+      "prompt": "A parcel is late with probability 0.2. Independently of that, the lift in the house is out of order with probability 0.1. What is the probability that on the same day the parcel is late and the lift is out of order? Answer with a number from 0 to 1.",
+      "hint": "For independent events, take the share of one and then that share of it for the other: multiply.",
+      "answer": {
+        "kind": "numeric",
+        "value": 0.02,
+        "abs_tol": 0.0005
+      },
+      "misconceptions": [
+        {
+          "tag": "added",
+          "repair": "Adding counts how often at least one of them comes, and more than that. For both at once, take a part of a part.",
+          "answers": [
+            0.3
+          ]
+        },
+        {
+          "tag": "neither",
+          "repair": "This is the share of days with neither of them. The question asks for both.",
+          "answers": [
+            0.72
+          ]
+        },
+        {
+          "tag": "one-only",
+          "repair": "This is the share with exactly one of the two. You need the cases where both happen together.",
+          "answers": [
+            0.26
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A bus is late with probability 0.5. Independently of that, a friend forgets the keys with probability 0.3. What is the probability that both happen on one morning? Answer with a number from 0 to 1.",
+          "hint": "For independent events, take the share of one and then that share of it for the other: multiply.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.15,
+            "abs_tol": 0.0005
+          },
+          "misconceptions": [
+            {
+              "tag": "added",
+              "repair": "Adding counts how often at least one of them comes, and more than that. For both at once, take a part of a part.",
+              "answers": [
+                0.8
+              ]
+            },
+            {
+              "tag": "neither",
+              "repair": "This is the share of days with neither of them. The question asks for both.",
+              "answers": [
+                0.35
+              ]
+            },
+            {
+              "tag": "one-only",
+              "repair": "This is the share with exactly one of the two. You need the cases where both happen together.",
+              "answers": [
+                0.5
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "An alarm clock does not ring with probability 0.4. Independently of that, a coffee machine fails with probability 0.2. What is the probability that both happen on one morning? Answer with a number from 0 to 1.",
+          "hint": "For independent events, take the share of one and then that share of it for the other: multiply.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.08,
+            "abs_tol": 0.0005
+          },
+          "misconceptions": [
+            {
+              "tag": "added",
+              "repair": "Adding counts how often at least one of them comes, and more than that. For both at once, take a part of a part.",
+              "answers": [
+                0.6
+              ]
+            },
+            {
+              "tag": "neither",
+              "repair": "This is the share of days with neither of them. The question asks for both.",
+              "answers": [
+                0.48
+              ]
+            },
+            {
+              "tag": "one-only",
+              "repair": "This is the share with exactly one of the two. You need the cases where both happen together.",
+              "answers": [
+                0.44
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Two archers shoot on their own. The first hits the target with probability 0.6, the second with probability 0.7. What is the probability that both hit? Answer with a number from 0 to 1.",
+          "hint": "For independent events, take the share of one and then that share of it for the other: multiply.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.42,
+            "abs_tol": 0.0005
+          },
+          "misconceptions": [
+            {
+              "tag": "added",
+              "repair": "Adding counts how often at least one of them comes, and more than that. For both at once, take a part of a part.",
+              "answers": [
+                1.3
+              ]
+            },
+            {
+              "tag": "neither",
+              "repair": "This is the share of days with neither of them. The question asks for both.",
+              "answers": [
+                0.12
+              ]
+            },
+            {
+              "tag": "one-only",
+              "repair": "This is the share with exactly one of the two. You need the cases where both happen together.",
+              "answers": [
+                0.46
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent",
+      "title": "When not to multiply",
+      "requires": [
+        "both"
+      ],
+      "prompt": "For which pair of events is it wrong to get the probability of both by multiplying their probabilities?",
+      "hint": "Ask whether learning that the first happened would change what you expect of the second.",
+      "answer": {
+        "kind": "choice",
+        "correct": "rain",
+        "options": [
+          {
+            "key": "coin",
+            "text": "Heads on a coin and a six on a die"
+          },
+          {
+            "key": "rain",
+            "text": "Rain in your town at noon and wet pavement there at noon"
+          },
+          {
+            "key": "dice",
+            "text": "A six on the red die and a six on the white die"
+          },
+          {
+            "key": "tosses",
+            "text": "Heads on this toss and heads on the next one"
+          }
+        ]
+      },
+      "misconceptions": [
+        {
+          "tag": "coin",
+          "repair": "The coin and the die do not touch: knowing one says nothing about the other.",
+          "answers": [
+            "coin"
+          ]
+        },
+        {
+          "tag": "dice",
+          "repair": "One die cannot tell the other what to show. Both sixes come in 1 of 36 pairs, which is the product.",
+          "answers": [
+            "dice"
+          ]
+        },
+        {
+          "tag": "tosses",
+          "repair": "A coin has no memory, so the next toss is the same whatever came now.",
+          "answers": [
+            "tosses"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "In which of these cases would multiplying the two probabilities give a wrong answer for both together?",
+          "hint": "Ask whether learning that the first happened would change what you expect of the second.",
+          "answer": {
+            "kind": "choice",
+            "correct": "kept",
+            "options": [
+              {
+                "key": "back",
+                "text": "Draw a card, put it back, shuffle, draw again: both cards are aces"
+              },
+              {
+                "key": "coindie",
+                "text": "A coin shows heads and a die shows an even number"
+              },
+              {
+                "key": "dice",
+                "text": "Two dice: the first shows 1 and the second shows 6"
+              },
+              {
+                "key": "kept",
+                "text": "Draw two cards one after another without putting the first back: both are aces"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "back",
+              "repair": "The first card goes back, so the deck is the same as before and the second draw knows nothing.",
+              "answers": [
+                "back"
+              ]
+            },
+            {
+              "tag": "coindie",
+              "repair": "The coin does not move the die, whatever side it lands on.",
+              "answers": [
+                "coindie"
+              ]
+            },
+            {
+              "tag": "dice",
+              "repair": "The dice roll on their own. Which number one shows changes nothing for the other.",
+              "answers": [
+                "dice"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Which two events cannot be treated as independent?",
+          "hint": "Ask whether learning that the first happened would change what you expect of the second.",
+          "answer": {
+            "kind": "choice",
+            "correct": "height",
+            "options": [
+              {
+                "key": "height",
+                "text": "A person picked from a large group is very tall, and the same person wears very large shoes"
+              },
+              {
+                "key": "coindie",
+                "text": "A coin shows heads and a die shows a 3"
+              },
+              {
+                "key": "wheels",
+                "text": "One wheel stops on red and another wheel stops on red"
+              },
+              {
+                "key": "parity",
+                "text": "One die shows an odd number and another die shows an even number"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "coindie",
+              "repair": "Coin and die do not touch each other, so the product is right.",
+              "answers": [
+                "coindie"
+              ]
+            },
+            {
+              "tag": "wheels",
+              "repair": "Two separate wheels do not share a memory.",
+              "answers": [
+                "wheels"
+              ]
+            },
+            {
+              "tag": "parity",
+              "repair": "One die has no effect on the parity of the other.",
+              "answers": [
+                "parity"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A student wants the chance of both events and multiplies the two probabilities. In which case is that a mistake?",
+          "hint": "Ask whether learning that the first happened would change what you expect of the second.",
+          "answer": {
+            "kind": "choice",
+            "correct": "july",
+            "options": [
+              {
+                "key": "spins",
+                "text": "The first spin of a wheel gives red and the second spin gives red"
+              },
+              {
+                "key": "dice",
+                "text": "Two different dice both show odd numbers"
+              },
+              {
+                "key": "july",
+                "text": "A randomly picked day falls in July, and it is a hot day in Paris"
+              },
+              {
+                "key": "cards",
+                "text": "A coin shows tails and a card drawn from a deck is a heart"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "spins",
+              "repair": "A wheel does not remember where it stopped before.",
+              "answers": [
+                "spins"
+              ]
+            },
+            {
+              "tag": "dice",
+              "repair": "The dice are separate, so one does not change the other.",
+              "answers": [
+                "dice"
+              ]
+            },
+            {
+              "tag": "cards",
+              "repair": "A coin and a deck have nothing to do with each other.",
+              "answers": [
+                "cards"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at-least",
+      "title": "At least one",
+      "requires": [
+        "both"
+      ],
+      "prompt": "3 alarm clocks work independently, and each rings on time with probability 0.9. What is the probability that at least one of them rings on time? Answer with a number from 0 to 1.",
+      "hint": "Work out the chance that not one of them works, and take it from 1.",
+      "answer": {
+        "kind": "numeric",
+        "value": 0.999,
+        "abs_tol": 0.0005
+      },
+      "misconceptions": [
+        {
+          "tag": "added",
+          "repair": "Adding counts the cases with two successes more than once. Think of the only case in which nothing works at all.",
+          "answers": [
+            2.7
+          ]
+        },
+        {
+          "tag": "all",
+          "repair": "This is how often every one of them works. At least one is a much easier demand.",
+          "answers": [
+            0.729
+          ]
+        },
+        {
+          "tag": "opposite",
+          "repair": "This is the chance that not one works. The question asks for the rest.",
+          "answers": [
+            0.001
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "3 lottery tickets from different draws each win with probability 0.2. What is the probability that at least one of them wins? Answer with a number from 0 to 1.",
+          "hint": "Work out the chance that not one of them works, and take it from 1.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.488,
+            "abs_tol": 0.0005
+          },
+          "misconceptions": [
+            {
+              "tag": "added",
+              "repair": "Adding counts the cases with two successes more than once. Think of the only case in which nothing works at all.",
+              "answers": [
+                0.6
+              ]
+            },
+            {
+              "tag": "all",
+              "repair": "This is how often every one of them works. At least one is a much easier demand.",
+              "answers": [
+                0.008
+              ]
+            },
+            {
+              "tag": "opposite",
+              "repair": "This is the chance that not one works. The question asks for the rest.",
+              "answers": [
+                0.512
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A player makes 2 independent throws at a basket, each goes in with probability 0.3. What is the probability that at least 1 throw goes in? Answer with a number from 0 to 1.",
+          "hint": "Work out the chance that not one of them works, and take it from 1.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.51,
+            "abs_tol": 0.0005
+          },
+          "misconceptions": [
+            {
+              "tag": "added",
+              "repair": "Adding counts the cases with two successes more than once. Think of the only case in which nothing works at all.",
+              "answers": [
+                0.6
+              ]
+            },
+            {
+              "tag": "all",
+              "repair": "This is how often every one of them works. At least one is a much easier demand.",
+              "answers": [
+                0.09
+              ]
+            },
+            {
+              "tag": "opposite",
+              "repair": "This is the chance that not one works. The question asks for the rest.",
+              "answers": [
+                0.49
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "4 independent sensors each notice smoke with probability 0.6. What is the probability that at least one of them notices it? Answer with a number from 0 to 1.",
+          "hint": "Work out the chance that not one of them works, and take it from 1.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.9744,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "added",
+              "repair": "Adding counts the cases with two successes more than once. Think of the only case in which nothing works at all.",
+              "answers": [
+                2.4
+              ]
+            },
+            {
+              "tag": "all",
+              "repair": "This is how often every one of them works. At least one is a much easier demand.",
+              "answers": [
+                0.1296
+              ]
+            },
+            {
+              "tag": "opposite",
+              "repair": "This is the chance that not one works. The question asks for the rest.",
+              "answers": [
+                0.0256
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

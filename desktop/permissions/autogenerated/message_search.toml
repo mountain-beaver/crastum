@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-message-search"
+description = "Enables the message_search command without any pre-configured scope."
+commands.allow = ["message_search"]
+
+[[permission]]
+identifier = "deny-message-search"
+description = "Denies the message_search command without any pre-configured scope."
+commands.deny = ["message_search"]

@@ -1,0 +1,874 @@
+{
+  "schema": 2,
+  "id": "atlas.linear-regression",
+  "rev": 1,
+  "locale": "en",
+  "title": "Linear regression",
+  "goals": [
+    "slip",
+    "zero",
+    "pull",
+    "beyond"
+  ],
+  "tasks": [
+    {
+      "id": "sum",
+      "title": "Add up the misses",
+      "prompt": "A model says y = 2x + 1. The data are three points: (1, 4), (2, 3), (3, 10). What is the sum of the squared misses?",
+      "hint": "A miss is the true value minus the value of the model. Square each miss first, then add.",
+      "answer": {
+        "kind": "numeric",
+        "value": 14,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "no-squares",
+          "repair": "The misses were added with their signs, so they cancel each other. Square each one before adding.",
+          "answers": [
+            2
+          ]
+        },
+        {
+          "tag": "lengths",
+          "repair": "These are the lengths of the misses added up. The question asks for squares: square each length first.",
+          "answers": [
+            6
+          ]
+        },
+        {
+          "tag": "square-of-sum",
+          "repair": "Here the misses were added first and the total was squared. The order is the other way round.",
+          "answers": [
+            4
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model says y = 3x − 1. The data are three points: (1, 6), (2, 4), (3, 10). What is the sum of the squared misses?",
+          "hint": "A miss is the true value minus the value of the model. Square each miss first, then add.",
+          "answer": {
+            "kind": "numeric",
+            "value": 21,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "no-squares",
+              "repair": "The misses were added with their signs, so they cancel each other. Square each one before adding.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "lengths",
+              "repair": "These are the lengths of the misses added up. The question asks for squares: square each length first.",
+              "answers": [
+                7
+              ]
+            },
+            {
+              "tag": "square-of-sum",
+              "repair": "Here the misses were added first and the total was squared. The order is the other way round.",
+              "answers": [
+                25
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model says y = x + 2. The data are three points: (1, 2), (2, 7), (3, 1). What is the sum of the squared misses?",
+          "hint": "A miss is the true value minus the value of the model. Square each miss first, then add.",
+          "answer": {
+            "kind": "numeric",
+            "value": 26,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "no-squares",
+              "repair": "The misses were added with their signs, so they cancel each other. Square each one before adding.",
+              "answers": [
+                -2
+              ]
+            },
+            {
+              "tag": "lengths",
+              "repair": "These are the lengths of the misses added up. The question asks for squares: square each length first.",
+              "answers": [
+                8
+              ]
+            },
+            {
+              "tag": "square-of-sum",
+              "repair": "Here the misses were added first and the total was squared. The order is the other way round.",
+              "answers": [
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slip",
+      "title": "Find the slip",
+      "requires": [
+        "sum"
+      ],
+      "prompt": "A model predicts a price by y = 4 · x + 6. For x = 5 the true price is 23. A student writes:\n1) prediction: 4 · 5 + 6 = 26\n2) miss: 23 − 26 = −3\n3) squared: −9\n4) added to the sum: −9\nWhich is the first wrong line?",
+      "hint": "Check the lines one by one: the prediction, the miss (true value minus prediction), its square, and what goes into the sum.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "l1",
+            "text": "Line 1"
+          },
+          {
+            "key": "l2",
+            "text": "Line 2"
+          },
+          {
+            "key": "l3",
+            "text": "Line 3"
+          },
+          {
+            "key": "l4",
+            "text": "Line 4"
+          }
+        ],
+        "correct": "l3"
+      },
+      "misconceptions": [
+        {
+          "tag": "line-l1",
+          "repair": "Line 1 is the model applied to x. Work it out once more yourself and compare.",
+          "answers": [
+            "l1"
+          ]
+        },
+        {
+          "tag": "line-l2",
+          "repair": "Line 2 takes the true value and subtracts the number from line 1. Is that what was written?",
+          "answers": [
+            "l2"
+          ]
+        },
+        {
+          "tag": "line-l4",
+          "repair": "Line 4 only says what goes into the sum. Compare it with line 3: which number do we add?",
+          "answers": [
+            "l4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model predicts a price by y = 3 · x + 7. For x = 5 the true price is 26. A student writes:\n1) prediction: 3 · 5 + 7 = 36\n2) miss: 26 − 36 = −10\n3) squared: 100\n4) added to the sum: 100\nWhich is the first wrong line?",
+          "hint": "Check the lines one by one: the prediction, the miss (true value minus prediction), its square, and what goes into the sum.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l1"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-l2",
+              "repair": "Line 2 takes the true value and subtracts the number from line 1. Is that what was written?",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "line-l3",
+              "repair": "Line 3 squares the number from line 2. Think about the sign a square can have.",
+              "answers": [
+                "l3"
+              ]
+            },
+            {
+              "tag": "line-l4",
+              "repair": "Line 4 only says what goes into the sum. Compare it with line 3: which number do we add?",
+              "answers": [
+                "l4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model predicts a price by y = 5 · x + 2. For x = 4 the true price is 25. A student writes:\n1) prediction: 5 · 4 + 2 = 22\n2) miss: 25 − 20 = 5\n3) squared: 25\n4) added to the sum: 25\nWhich is the first wrong line?",
+          "hint": "Check the lines one by one: the prediction, the miss (true value minus prediction), its square, and what goes into the sum.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l2"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-l1",
+              "repair": "Line 1 is the model applied to x. Work it out once more yourself and compare.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "line-l3",
+              "repair": "Line 3 squares the number from line 2. Think about the sign a square can have.",
+              "answers": [
+                "l3"
+              ]
+            },
+            {
+              "tag": "line-l4",
+              "repair": "Line 4 only says what goes into the sum. Compare it with line 3: which number do we add?",
+              "answers": [
+                "l4"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model predicts a price by y = 2 · x + 9. For x = 6 the true price is 17. A student writes:\n1) prediction: 2 · 6 + 9 = 21\n2) miss: 17 − 21 = −4\n3) squared: 16\n4) added to the sum: −4\nWhich is the first wrong line?",
+          "hint": "Check the lines one by one: the prediction, the miss (true value minus prediction), its square, and what goes into the sum.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "l1",
+                "text": "Line 1"
+              },
+              {
+                "key": "l2",
+                "text": "Line 2"
+              },
+              {
+                "key": "l3",
+                "text": "Line 3"
+              },
+              {
+                "key": "l4",
+                "text": "Line 4"
+              }
+            ],
+            "correct": "l4"
+          },
+          "misconceptions": [
+            {
+              "tag": "line-l1",
+              "repair": "Line 1 is the model applied to x. Work it out once more yourself and compare.",
+              "answers": [
+                "l1"
+              ]
+            },
+            {
+              "tag": "line-l2",
+              "repair": "Line 2 takes the true value and subtracts the number from line 1. Is that what was written?",
+              "answers": [
+                "l2"
+              ]
+            },
+            {
+              "tag": "line-l3",
+              "repair": "Line 3 squares the number from line 2. Think about the sign a square can have.",
+              "answers": [
+                "l3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meaning",
+      "title": "What a number says",
+      "prompt": "A line describes a burning candle: length in cm = −2 · t + 24, where t is the number of hours since it was lit. What does the number −2 say?",
+      "hint": "The number next to the variable is the slope: how much the answer changes when the variable grows by one.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "start",
+            "text": "At the start the candle was 2 cm long"
+          },
+          {
+            "key": "hour",
+            "text": "Each hour the candle gets 2 cm shorter"
+          },
+          {
+            "key": "out",
+            "text": "The candle burns out in 2 hours"
+          },
+          {
+            "key": "half",
+            "text": "Every 2 hours it gets 1 cm shorter"
+          }
+        ],
+        "correct": "hour"
+      },
+      "misconceptions": [
+        {
+          "tag": "read-start",
+          "repair": "The length at the start is the answer at t = 0. Which of the two numbers is left then?",
+          "answers": [
+            "start"
+          ]
+        },
+        {
+          "tag": "read-out",
+          "repair": "To burn out, the length has to reach zero. Check what the line gives at t = 2.",
+          "answers": [
+            "out"
+          ]
+        },
+        {
+          "tag": "read-half",
+          "repair": "The units are turned upside down. The slope is centimetres for one hour, not hours for one centimetre.",
+          "answers": [
+            "half"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A line describes a taxi fare: price = 30 · s + 90, where s is the distance in kilometres. What does the number 90 say?",
+          "hint": "The number without the variable is the intercept: the answer when the variable is zero.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "per",
+                "text": "Each kilometre adds 90 to the price"
+              },
+              {
+                "key": "far",
+                "text": "A ride of 90 kilometres costs nothing extra"
+              },
+              {
+                "key": "start",
+                "text": "A ride of zero kilometres would already cost 90"
+              },
+              {
+                "key": "one",
+                "text": "A ride of one kilometre costs 90"
+              }
+            ],
+            "correct": "start"
+          },
+          "misconceptions": [
+            {
+              "tag": "read-per",
+              "repair": "What each kilometre adds is multiplied by s. Is 90 multiplied by anything?",
+              "answers": [
+                "per"
+              ]
+            },
+            {
+              "tag": "read-far",
+              "repair": "90 stands where a price stands, not where a distance stands.",
+              "answers": [
+                "far"
+              ]
+            },
+            {
+              "tag": "read-one",
+              "repair": "Put s = 1 into the line: the kilometre adds its own share on top.",
+              "answers": [
+                "one"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A line describes a tank being filled: litres = 5 · t + 40, where t is the time in minutes. What does the number 5 say?",
+          "hint": "The number next to the variable is the slope: how much the answer changes when the variable grows by one.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "full",
+                "text": "The tank is full after 5 minutes"
+              },
+              {
+                "key": "start",
+                "text": "At the start there were 5 litres in the tank"
+              },
+              {
+                "key": "inverse",
+                "text": "One litre takes 5 minutes to pour in"
+              },
+              {
+                "key": "rate",
+                "text": "Each minute adds 5 litres"
+              }
+            ],
+            "correct": "rate"
+          },
+          "misconceptions": [
+            {
+              "tag": "read-full",
+              "repair": "The line knows nothing about the size of the tank. 5 is multiplied by the time.",
+              "answers": [
+                "full"
+              ]
+            },
+            {
+              "tag": "read-start",
+              "repair": "The amount at the start is the answer at t = 0. Which number is left then?",
+              "answers": [
+                "start"
+              ]
+            },
+            {
+              "tag": "read-inverse",
+              "repair": "The units are turned upside down: the slope is litres for one minute.",
+              "answers": [
+                "inverse"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero",
+      "title": "Back to zero",
+      "requires": [
+        "meaning"
+      ],
+      "prompt": "A line through delivery data says 30 minutes for 6 km and 42 minutes for 10 km. How many minutes does it say for 0 km?",
+      "hint": "First find how much one more kilometre adds. Then walk back from a known point to 0 km.",
+      "answer": {
+        "kind": "numeric",
+        "value": 12,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "slope",
+          "repair": "This is what one kilometre adds. The question is what remains when there are no kilometres at all.",
+          "answers": [
+            3
+          ]
+        },
+        {
+          "tag": "first",
+          "repair": "This is the time for the nearer address, and it still includes the road to it. Take the road away.",
+          "answers": [
+            30
+          ]
+        },
+        {
+          "tag": "difference",
+          "repair": "The difference of the two times was subtracted once. How many kilometres lie between the nearer address and zero?",
+          "answers": [
+            18
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A line through delivery data says 23 minutes for 2 km and 43 minutes for 7 km. How many minutes does it say for 0 km?",
+          "hint": "First find how much one more kilometre adds. Then walk back from a known point to 0 km.",
+          "answer": {
+            "kind": "numeric",
+            "value": 15,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "slope",
+              "repair": "This is what one kilometre adds. The question is what remains when there are no kilometres at all.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "first",
+              "repair": "This is the time for the nearer address, and it still includes the road to it. Take the road away.",
+              "answers": [
+                23
+              ]
+            },
+            {
+              "tag": "difference",
+              "repair": "The difference of the two times was subtracted once. How many kilometres lie between the nearer address and zero?",
+              "answers": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A line through delivery data says 50 minutes for 5 km and 90 minutes for 13 km. How many minutes does it say for 0 km?",
+          "hint": "First find how much one more kilometre adds. Then walk back from a known point to 0 km.",
+          "answer": {
+            "kind": "numeric",
+            "value": 25,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "slope",
+              "repair": "This is what one kilometre adds. The question is what remains when there are no kilometres at all.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "first",
+              "repair": "This is the time for the nearer address, and it still includes the road to it. Take the road away.",
+              "answers": [
+                50
+              ]
+            },
+            {
+              "tag": "difference",
+              "repair": "The difference of the two times was subtracted once. How many kilometres lie between the nearer address and zero?",
+              "answers": [
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "title": "Who turns the line",
+      "prompt": "Five children are aged 2, 3, 4, 5 and 11. One height was written down 5 cm too high. For which child does this mistake change the slope of the best line the most?",
+      "hint": "The best line turns around the average age. The farther a child's age is from the average, the stronger its pull on the slope.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "first",
+            "text": "For the child aged 2"
+          },
+          {
+            "key": "middle",
+            "text": "For the child aged 5"
+          },
+          {
+            "key": "last",
+            "text": "For the child aged 11"
+          },
+          {
+            "key": "same",
+            "text": "The turn is the same for all"
+          }
+        ],
+        "correct": "last"
+      },
+      "misconceptions": [
+        {
+          "tag": "near",
+          "repair": "A point turns the line harder the farther its age is from the average. Work out the average age first.",
+          "answers": [
+            "first"
+          ]
+        },
+        {
+          "tag": "centre",
+          "repair": "Count how far this age is from the average age. What can a slip right there do to the steepness?",
+          "answers": [
+            "middle"
+          ]
+        },
+        {
+          "tag": "equal",
+          "repair": "The same 5 cm lifts the line equally, but it turns it differently. Think of a seesaw: where you press matters.",
+          "answers": [
+            "same"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Five children are aged 2, 9, 10, 11 and 13. One height was written down 5 cm too high. For which child does this mistake change the slope of the best line the most?",
+          "hint": "The best line turns around the average age. The farther a child's age is from the average, the stronger its pull on the slope.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "first",
+                "text": "For the child aged 2"
+              },
+              {
+                "key": "middle",
+                "text": "For the child aged 9"
+              },
+              {
+                "key": "last",
+                "text": "For the child aged 13"
+              },
+              {
+                "key": "same",
+                "text": "The turn is the same for all"
+              }
+            ],
+            "correct": "first"
+          },
+          "misconceptions": [
+            {
+              "tag": "centre",
+              "repair": "Count how far this age is from the average age. What can a slip right there do to the steepness?",
+              "answers": [
+                "middle"
+              ]
+            },
+            {
+              "tag": "near-end",
+              "repair": "A point turns the line harder the farther its age is from the average. Work out the average age first.",
+              "answers": [
+                "last"
+              ]
+            },
+            {
+              "tag": "equal",
+              "repair": "The same 5 cm lifts the line equally, but it turns it differently. Think of a seesaw: where you press matters.",
+              "answers": [
+                "same"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Five children are aged 4, 5, 6, 7 and 13. One height was written down 5 cm too high. For which child does this mistake change the slope of the best line the most?",
+          "hint": "The best line turns around the average age. The farther a child's age is from the average, the stronger its pull on the slope.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "first",
+                "text": "For the child aged 4"
+              },
+              {
+                "key": "middle",
+                "text": "For the child aged 7"
+              },
+              {
+                "key": "last",
+                "text": "For the child aged 13"
+              },
+              {
+                "key": "same",
+                "text": "The turn is the same for all"
+              }
+            ],
+            "correct": "last"
+          },
+          "misconceptions": [
+            {
+              "tag": "near",
+              "repair": "A point turns the line harder the farther its age is from the average. Work out the average age first.",
+              "answers": [
+                "first"
+              ]
+            },
+            {
+              "tag": "centre",
+              "repair": "Count how far this age is from the average age. What can a slip right there do to the steepness?",
+              "answers": [
+                "middle"
+              ]
+            },
+            {
+              "tag": "equal",
+              "repair": "The same 5 cm lifts the line equally, but it turns it differently. Think of a seesaw: where you press matters.",
+              "answers": [
+                "same"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beyond",
+      "title": "Inside the data or past it",
+      "prompt": "A line that predicts the price of a flat from its area was fitted on flats of 30 to 70 m². Which question can you trust it with the most?",
+      "hint": "A line was checked only where there were data. Look for the question that lies inside that range.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "a",
+            "text": "The price of a flat of 100 m²"
+          },
+          {
+            "key": "b",
+            "text": "The price of a flat of 55 m²"
+          },
+          {
+            "key": "c",
+            "text": "The price of a flat of 300 m²"
+          },
+          {
+            "key": "d",
+            "text": "The price of a room of 5 m²"
+          }
+        ],
+        "correct": "b"
+      },
+      "misconceptions": [
+        {
+          "tag": "outside-a",
+          "repair": "That is larger than any flat the line has seen. Large flats may be priced by another rule.",
+          "answers": [
+            "a"
+          ]
+        },
+        {
+          "tag": "outside-c",
+          "repair": "Several times beyond the largest flat in the data. Nothing there was ever checked.",
+          "answers": [
+            "c"
+          ]
+        },
+        {
+          "tag": "outside-d",
+          "repair": "Small numbers can be outside the data too: the smallest flat there was far larger.",
+          "answers": [
+            "d"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A line that predicts ice cream sales from the temperature was fitted on days from 12 to 26 °C. Which question can you trust it with the most?",
+          "hint": "A line was checked only where there were data. Look for the question that lies inside that range.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "Sales on a day of 40 °C"
+              },
+              {
+                "key": "b",
+                "text": "Sales on a day of −15 °C"
+              },
+              {
+                "key": "c",
+                "text": "Sales on a day of 35 °C"
+              },
+              {
+                "key": "d",
+                "text": "Sales on a day of 18 °C"
+              }
+            ],
+            "correct": "d"
+          },
+          "misconceptions": [
+            {
+              "tag": "outside-a",
+              "repair": "In such heat people may stay at home. The data never went there.",
+              "answers": [
+                "a"
+              ]
+            },
+            {
+              "tag": "outside-b",
+              "repair": "Follow the line down there: it may even promise fewer than zero portions.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "outside-c",
+              "repair": "Closer than the others, and still beyond the warmest day in the data. Is there a question inside it?",
+              "answers": [
+                "c"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A line that predicts the distance a runner covers in half an hour was fitted on training weeks 1 to 8. Which question can you trust it with the most?",
+          "hint": "A line was checked only where there were data. Look for the question that lies inside that range.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "a",
+                "text": "The distance in week 6"
+              },
+              {
+                "key": "b",
+                "text": "The distance in week 30"
+              },
+              {
+                "key": "c",
+                "text": "The distance in week 100"
+              },
+              {
+                "key": "d",
+                "text": "The distance in week 12"
+              }
+            ],
+            "correct": "a"
+          },
+          "misconceptions": [
+            {
+              "tag": "outside-b",
+              "repair": "Progress rarely keeps one pace for so long, and the data stop much earlier.",
+              "answers": [
+                "b"
+              ]
+            },
+            {
+              "tag": "outside-c",
+              "repair": "Follow the line that far and see what a person would have to do. The data stop at week 8.",
+              "answers": [
+                "c"
+              ]
+            },
+            {
+              "tag": "outside-d",
+              "repair": "Not far past the end, and still past it. One question lies inside the data.",
+              "answers": [
+                "d"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

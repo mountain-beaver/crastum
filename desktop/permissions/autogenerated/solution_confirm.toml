@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-solution-confirm"
+description = "Enables the solution_confirm command without any pre-configured scope."
+commands.allow = ["solution_confirm"]
+
+[[permission]]
+identifier = "deny-solution-confirm"
+description = "Denies the solution_confirm command without any pre-configured scope."
+commands.deny = ["solution_confirm"]

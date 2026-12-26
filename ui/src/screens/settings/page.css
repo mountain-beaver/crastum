@@ -1,0 +1,62 @@
+/* The frame the settings groups share: Group.svelte and the model sections use the same one. */
+/* 24px between groups, also across a wrapper or a closed dialog. */
+* ~ .group,
+* ~ .m-section {
+  margin-top: var(--space-6);
+}
+
+.group-title {
+  margin: 0 0 var(--space-2);
+  padding: 0 2px;
+  color: var(--text-strong);
+  font-size: var(--text-nav);
+  font-weight: var(--weight-medium);
+}
+
+.group-box {
+  min-width: 0;
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+}
+
+.group-box > * + * {
+  border-top: var(--border) solid var(--line);
+}
+
+/* The row a search result points at: background only, no movement. */
+[data-setting] {
+  transition: background-color var(--fade-panel) var(--ease-out);
+}
+
+[data-setting][data-flash] {
+  background-color: var(--selected);
+}
+
+[data-setting]:focus-visible {
+  outline-offset: -2px;
+}
+
+.group-box > :first-child {
+  border-radius: calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px) 0 0;
+}
+
+.group-box > :last-child {
+  border-radius: 0 0 calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px);
+}
+
+.group-box > :only-child {
+  border-radius: calc(var(--radius-xl) - 1px);
+}
+
+/* The shared Row inside a group: the group's padding, no line of its own, no clipped words. */
+.group-box .row {
+  padding: 14px var(--space-4);
+  border-bottom: 0;
+}
+
+.group-box .row .title,
+.group-box .row .fact {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

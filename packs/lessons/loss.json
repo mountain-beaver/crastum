@@ -1,0 +1,672 @@
+{
+  "schema": 2,
+  "id": "atlas.loss",
+  "rev": 1,
+  "locale": "en",
+  "title": "The loss function",
+  "goals": [
+    "mean",
+    "median",
+    "choose",
+    "bottom"
+  ],
+  "tasks": [
+    {
+      "id": "sum",
+      "title": "One number for three misses",
+      "prompt": "A model predicts 10 in three cases. The true answers are 8, 11 and 15. What is the sum of the squared misses?",
+      "hint": "Find each miss, the distance from the prediction to the true answer. Square it, then add the squares.",
+      "answer": {
+        "kind": "numeric",
+        "value": 30,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "lengths",
+          "repair": "These are the lengths of the misses added up. Square each one before adding.",
+          "answers": [
+            8
+          ]
+        },
+        {
+          "tag": "signed",
+          "repair": "The misses were added with their signs, and some of them cancelled. A square is never below zero.",
+          "answers": [
+            4
+          ]
+        },
+        {
+          "tag": "square-of-sum",
+          "repair": "The misses were added first and the total squared. Square each miss on its own, then add.",
+          "answers": [
+            16
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model predicts 20 in three cases. The true answers are 14, 19 and 23. What is the sum of the squared misses?",
+          "hint": "Find each miss, the distance from the prediction to the true answer. Square it, then add the squares.",
+          "answer": {
+            "kind": "numeric",
+            "value": 46,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "lengths",
+              "repair": "These are the lengths of the misses added up. Square each one before adding.",
+              "answers": [
+                10
+              ]
+            },
+            {
+              "tag": "signed",
+              "repair": "The misses were added with their signs, and some of them cancelled. A square is never below zero.",
+              "answers": [
+                -4
+              ]
+            },
+            {
+              "tag": "square-of-sum",
+              "repair": "The misses were added first and the total squared. Square each miss on its own, then add.",
+              "answers": [
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model predicts 7 in three cases. The true answers are 4, 9 and 13. What is the sum of the squared misses?",
+          "hint": "Find each miss, the distance from the prediction to the true answer. Square it, then add the squares.",
+          "answer": {
+            "kind": "numeric",
+            "value": 49,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "lengths",
+              "repair": "These are the lengths of the misses added up. Square each one before adding.",
+              "answers": [
+                11
+              ]
+            },
+            {
+              "tag": "signed",
+              "repair": "The misses were added with their signs, and some of them cancelled. A square is never below zero.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "square-of-sum",
+              "repair": "The misses were added first and the total squared. Square each miss on its own, then add.",
+              "answers": [
+                25
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mean",
+      "title": "The best number by squares",
+      "requires": [
+        "sum"
+      ],
+      "prompt": "A model must give one number for every case. The true answers are 3, 5, 7 and 21. Which number gives the smallest sum of squared misses?",
+      "hint": "Which single number balances the misses on both sides? It is the one the squared loss leads to.",
+      "answer": {
+        "kind": "numeric",
+        "value": 9,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "median",
+          "repair": "This stands in the middle by order, which is what lengths of misses prefer. Squares also feel how far the far answer is.",
+          "answers": [
+            6
+          ]
+        },
+        {
+          "tag": "halfway",
+          "repair": "Halfway between the smallest and the largest looks only at two answers. Every answer pulls.",
+          "answers": [
+            12
+          ]
+        },
+        {
+          "tag": "total",
+          "repair": "This is the sum of the answers. One step is still missing.",
+          "answers": [
+            36
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model must give one number for every case. The true answers are 2, 4, 9 and 29. Which number gives the smallest sum of squared misses?",
+          "hint": "Which single number balances the misses on both sides? It is the one the squared loss leads to.",
+          "answer": {
+            "kind": "numeric",
+            "value": 11,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "median",
+              "repair": "This stands in the middle by order, which is what lengths of misses prefer. Squares also feel how far the far answer is.",
+              "answers": [
+                6.5
+              ]
+            },
+            {
+              "tag": "halfway",
+              "repair": "Halfway between the smallest and the largest looks only at two answers. Every answer pulls.",
+              "answers": [
+                15.5
+              ]
+            },
+            {
+              "tag": "total",
+              "repair": "This is the sum of the answers. One step is still missing.",
+              "answers": [
+                44
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model must give one number for every case. The true answers are 10, 12, 13, 14 and 41. Which number gives the smallest sum of squared misses?",
+          "hint": "Which single number balances the misses on both sides? It is the one the squared loss leads to.",
+          "answer": {
+            "kind": "numeric",
+            "value": 18,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "median",
+              "repair": "This stands in the middle by order, which is what lengths of misses prefer. Squares also feel how far the far answer is.",
+              "answers": [
+                13
+              ]
+            },
+            {
+              "tag": "halfway",
+              "repair": "Halfway between the smallest and the largest looks only at two answers. Every answer pulls.",
+              "answers": [
+                25.5
+              ]
+            },
+            {
+              "tag": "total",
+              "repair": "This is the sum of the answers. One step is still missing.",
+              "answers": [
+                90
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "median",
+      "title": "The best number by lengths",
+      "prompt": "A model must give one number. The true answers are 30, 4, 7, 5 and 6. Which number gives the smallest sum of the lengths of the misses?",
+      "hint": "For lengths of misses it pays to move while more answers lie ahead than behind. Put the answers in order first.",
+      "answer": {
+        "kind": "numeric",
+        "value": 6,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "unsorted",
+          "repair": "This one stands in the middle of the list as written. The middle by size is what counts.",
+          "answers": [
+            7
+          ]
+        },
+        {
+          "tag": "mean",
+          "repair": "This is the average, the choice of squared misses. Lengths do not care how far the far answer is.",
+          "answers": [
+            10.4
+          ]
+        },
+        {
+          "tag": "halfway",
+          "repair": "Halfway between the smallest and the largest leaves more answers on one side than on the other.",
+          "answers": [
+            17
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model must give one number. The true answers are 50, 9, 2, 8 and 11. Which number gives the smallest sum of the lengths of the misses?",
+          "hint": "For lengths of misses it pays to move while more answers lie ahead than behind. Put the answers in order first.",
+          "answer": {
+            "kind": "numeric",
+            "value": 9,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "unsorted",
+              "repair": "This one stands in the middle of the list as written. The middle by size is what counts.",
+              "answers": [
+                2
+              ]
+            },
+            {
+              "tag": "mean",
+              "repair": "This is the average, the choice of squared misses. Lengths do not care how far the far answer is.",
+              "answers": [
+                16
+              ]
+            },
+            {
+              "tag": "halfway",
+              "repair": "Halfway between the smallest and the largest leaves more answers on one side than on the other.",
+              "answers": [
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model must give one number. The true answers are 18, 3, 40, 15 and 14. Which number gives the smallest sum of the lengths of the misses?",
+          "hint": "For lengths of misses it pays to move while more answers lie ahead than behind. Put the answers in order first.",
+          "answer": {
+            "kind": "numeric",
+            "value": 15,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "unsorted",
+              "repair": "This one stands in the middle of the list as written. The middle by size is what counts.",
+              "answers": [
+                40
+              ]
+            },
+            {
+              "tag": "mean",
+              "repair": "This is the average, the choice of squared misses. Lengths do not care how far the far answer is.",
+              "answers": [
+                18
+              ]
+            },
+            {
+              "tag": "halfway",
+              "repair": "Halfway between the smallest and the largest leaves more answers on one side than on the other.",
+              "answers": [
+                21.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "title": "One answer changes",
+      "prompt": "The true answers are 2, 4, 5, 6 and 8. Then the 8 turns out to be 58. By how much does the best prediction by squared misses move?",
+      "hint": "The best prediction by squares is the average. See how much the sum changes, then share it among all the answers.",
+      "answer": {
+        "kind": "numeric",
+        "value": 10,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "whole",
+          "repair": "This is how far the one answer moved. The average shares that change among all the answers.",
+          "answers": [
+            50
+          ]
+        },
+        {
+          "tag": "still",
+          "repair": "Standing still is what the median does. The average feels every answer.",
+          "answers": [
+            0
+          ]
+        },
+        {
+          "tag": "new-value",
+          "repair": "This is where the new prediction stands. The question is how far it travelled.",
+          "answers": [
+            15
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "The true answers are 1, 3, 4, 5 and 7. Then the 7 turns out to be 37. By how much does the best prediction by squared misses move?",
+          "hint": "The best prediction by squares is the average. See how much the sum changes, then share it among all the answers.",
+          "answer": {
+            "kind": "numeric",
+            "value": 6,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "whole",
+              "repair": "This is how far the one answer moved. The average shares that change among all the answers.",
+              "answers": [
+                30
+              ]
+            },
+            {
+              "tag": "still",
+              "repair": "Standing still is what the median does. The average feels every answer.",
+              "answers": [
+                0
+              ]
+            },
+            {
+              "tag": "new-value",
+              "repair": "This is where the new prediction stands. The question is how far it travelled.",
+              "answers": [
+                10
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "The true answers are 6, 7, 9, 10 and 13. Then the 13 turns out to be 113. By how much does the best prediction by squared misses move?",
+          "hint": "The best prediction by squares is the average. See how much the sum changes, then share it among all the answers.",
+          "answer": {
+            "kind": "numeric",
+            "value": 20,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "whole",
+              "repair": "This is how far the one answer moved. The average shares that change among all the answers.",
+              "answers": [
+                100
+              ]
+            },
+            {
+              "tag": "still",
+              "repair": "Standing still is what the median does. The average feels every answer.",
+              "answers": [
+                0
+              ]
+            },
+            {
+              "tag": "new-value",
+              "repair": "This is where the new prediction stands. The question is how far it travelled.",
+              "answers": [
+                29
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "Which count to take",
+      "requires": [
+        "shift"
+      ],
+      "prompt": "A model learns the usual temperature of a room from 20 readings. One of them is a glitch of 500 degrees. Which loss fits, and why?",
+      "hint": "Ask what a far answer should do to the model: pull by its distance, or count like any other on its side.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "sq-punish",
+            "text": "Squares: they punish the glitch hard, so the model ignores it"
+          },
+          {
+            "key": "len",
+            "text": "Lengths: the glitch counts by its side, not by its distance"
+          },
+          {
+            "key": "both",
+            "text": "Either: one glitch among 20 readings changes nothing"
+          },
+          {
+            "key": "sq-mean",
+            "text": "Squares: the average always stays close to most readings"
+          }
+        ],
+        "correct": "len"
+      },
+      "misconceptions": [
+        {
+          "tag": "choose-sq-punish",
+          "repair": "A hard punishment works the other way round: to shrink that huge square, the model moves towards the glitch.",
+          "answers": [
+            "sq-punish"
+          ]
+        },
+        {
+          "tag": "choose-both",
+          "repair": "Work out how far the average of 20 readings moves when one of them is that far away.",
+          "answers": [
+            "both"
+          ]
+        },
+        {
+          "tag": "choose-sq-mean",
+          "repair": "Think of five close numbers, and one of them is taken far away. Where does the average end up?",
+          "answers": [
+            "sq-mean"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A courier service predicts delivery time. Being 30 minutes wrong once costs it far more than being 3 minutes wrong 10 times. Which loss fits, and why?",
+          "hint": "Ask what a far answer should do to the model: pull by its distance, or count like any other on its side.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "len-same",
+                "text": "Lengths: they make one big miss dearer than many small ones"
+              },
+              {
+                "key": "len-wild",
+                "text": "Lengths: a big miss should not pull the model at all"
+              },
+              {
+                "key": "sq",
+                "text": "Squares: a miss 10 times longer costs 100 times more"
+              },
+              {
+                "key": "sq-less",
+                "text": "Squares: they make all misses cost about the same"
+              }
+            ],
+            "correct": "sq"
+          },
+          "misconceptions": [
+            {
+              "tag": "choose-len-same",
+              "repair": "Add the lengths in both cases and compare the totals.",
+              "answers": [
+                "len-same"
+              ]
+            },
+            {
+              "tag": "choose-len-wild",
+              "repair": "Here the big miss is exactly what the service cares about. It is not an error of measurement.",
+              "answers": [
+                "len-wild"
+              ]
+            },
+            {
+              "tag": "choose-sq-less",
+              "repair": "Square 3 and square 30 and compare what comes out.",
+              "answers": [
+                "sq-less"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A site shows the typical salary in a town of 1000 people, one of whom earns as much as all the rest together. Which loss fits, and why?",
+          "hint": "Ask what a far answer should do to the model: pull by its distance, or count like any other on its side.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "len",
+                "text": "Lengths: the rich one counts as one person above the middle"
+              },
+              {
+                "key": "sq-fair",
+                "text": "Squares: every salary should count by its full size"
+              },
+              {
+                "key": "sq-rich",
+                "text": "Squares: they keep the rich one from moving the number"
+              },
+              {
+                "key": "len-ignore",
+                "text": "Lengths: they throw the rich one out of the data"
+              }
+            ],
+            "correct": "len"
+          },
+          "misconceptions": [
+            {
+              "tag": "choose-sq-fair",
+              "repair": "Then work out what that number says about an ordinary person in this town.",
+              "answers": [
+                "sq-fair"
+              ]
+            },
+            {
+              "tag": "choose-sq-rich",
+              "repair": "The farther an answer is, the more its square weighs. Which way does that push the number?",
+              "answers": [
+                "sq-rich"
+              ]
+            },
+            {
+              "tag": "choose-len-ignore",
+              "repair": "Lengths keep every person in the count. Think what exactly they stop noticing.",
+              "answers": [
+                "len-ignore"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bottom",
+      "title": "Where the bottom is",
+      "prompt": "A model has one knob w, and its loss is the sum of squared distances from w to several answers. The loss is 60 at w = 3 and also 60 at w = 11. At which w is the loss smallest?",
+      "hint": "With squared misses the curve is the same on both sides of its bottom. Where must the bottom be for two equal heights?",
+      "answer": {
+        "kind": "numeric",
+        "value": 7,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "sum",
+          "repair": "The two places were added. The bottom lies between them.",
+          "answers": [
+            14
+          ]
+        },
+        {
+          "tag": "gap",
+          "repair": "This is the distance between the two places, not a place on the axis.",
+          "answers": [
+            8
+          ]
+        },
+        {
+          "tag": "height",
+          "repair": "This is the height of the curve. The question asks where to set the knob.",
+          "answers": [
+            60
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A model has one knob w, and its loss is the sum of squared distances from w to several answers. The loss is 90 at w = −2 and also 90 at w = 8. At which w is the loss smallest?",
+          "hint": "With squared misses the curve is the same on both sides of its bottom. Where must the bottom be for two equal heights?",
+          "answer": {
+            "kind": "numeric",
+            "value": 3,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "sum",
+              "repair": "The two places were added. The bottom lies between them.",
+              "answers": [
+                6
+              ]
+            },
+            {
+              "tag": "gap",
+              "repair": "This is the distance between the two places, not a place on the axis.",
+              "answers": [
+                10
+              ]
+            },
+            {
+              "tag": "height",
+              "repair": "This is the height of the curve. The question asks where to set the knob.",
+              "answers": [
+                90
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A model has one knob w, and its loss is the sum of squared distances from w to several answers. The loss is 170 at w = 10 and also 170 at w = 24. At which w is the loss smallest?",
+          "hint": "With squared misses the curve is the same on both sides of its bottom. Where must the bottom be for two equal heights?",
+          "answer": {
+            "kind": "numeric",
+            "value": 17,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "sum",
+              "repair": "The two places were added. The bottom lies between them.",
+              "answers": [
+                34
+              ]
+            },
+            {
+              "tag": "gap",
+              "repair": "This is the distance between the two places, not a place on the axis.",
+              "answers": [
+                14
+              ]
+            },
+            {
+              "tag": "height",
+              "repair": "This is the height of the curve. The question asks where to set the knob.",
+              "answers": [
+                170
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

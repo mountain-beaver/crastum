@@ -1,0 +1,31 @@
+// Spanish words on the model. Functions take numbers already written in the language on screen.
+import type { Words } from './words'
+
+export const es: Words = {
+  train: 'Distancia que recorre el tren con el tiempo: una curva cada vez más empinada.',
+  wave: 'Arriba, una curva con una colina y un hoyo. Abajo, su pendiente, que se dibuja al mover el punto.',
+  corner: 'Dos rectas que se unen en un pico en cero.',
+  seconds: 'tiempo, s',
+  metres: 'distancia, m',
+  s: 's',
+  m: 'm',
+  speed: 'Tu recta',
+  slope: 'Pendiente',
+  perSecond: 'm/s',
+  yourLine: 'Recta por el punto del segundo 2',
+  secondPoint: 'Segundo punto',
+  tangent: 'tangente',
+  yourGuess: 'tu apuesta',
+  zoom: 'Lupa',
+  times: (n) => `× ${n}`,
+  height: 'f(x)',
+  slopeCurve: 'pendiente f′(x)',
+  point: 'Punto de la curva',
+  left: 'izquierda: −1',
+  right: 'derecha: 1',
+  saidLine: (slope) => `La recta tiene una pendiente de ${slope} metros por segundo.`,
+  saidSecant: (h, rise, slope) => `El segundo punto está ${h} s más tarde y ${rise} m más lejos. Pendiente ${slope}.`,
+  saidZoom: (times) => `Ampliado ${times} veces.`,
+  saidTrace: (x, slope) => `x = ${x}; pendiente ${slope}.`,
+  saidCorner: (side, slope) => `El segundo punto está a la ${side === 'left' ? 'izquierda' : 'derecha'}. Pendiente ${slope}.`,
+}

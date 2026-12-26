@@ -1,0 +1,135 @@
+{
+  "schema": 2,
+  "id": "atlas.solids",
+  "rev": 2,
+  "locale": "en",
+  "title": "Solids lab: cylinder and cone",
+  "goals": ["cone-slice", "cone-formula"],
+  "tasks": [
+    {
+      "id": "cylinder-volume",
+      "title": "Volume of a cylinder",
+      "prompt": "The cylinder has radius 3 cm and height 6 cm. Its volume is a multiple of π cm³. Which multiple?",
+      "hint": "Every horizontal slice of a cylinder is the base circle, area πr². Stack that area up the whole height.",
+      "scene": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "radius_cm": 3,
+        "height_cm": 6,
+        "table": {
+          "caption": "Slice area of the cylinder at heights above the base",
+          "columns": ["slice height (% of height)", "slice area (multiples of π cm²)"],
+          "rows": [[0, 9], [50, 9], [100, 9]]
+        }
+      },
+      "answer": { "kind": "numeric", "value": 54, "abs_tol": 0.01 },
+      "misconceptions": [
+        {
+          "tag": "radius-not-squared",
+          "repair": "The base area is π times the radius squared: 3 × 3 = 9, not 3.",
+          "answers": [18]
+        }
+      ]
+    },
+    {
+      "id": "predict-cone",
+      "requires": ["cylinder-volume"],
+      "title": "Predict the cone",
+      "prompt": "Replace the cylinder with a cone of the same base and the same height. What happens to the volume?",
+      "hint": "Look at the slice areas of a cone: they shrink towards the apex, and faster than in a straight line.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          { "key": "same", "text": "It stays the same" },
+          { "key": "half", "text": "It halves" },
+          { "key": "third", "text": "It falls to one third" }
+        ],
+        "correct": "third"
+      },
+      "misconceptions": [
+        {
+          "tag": "cone-half-cylinder",
+          "repair": "The slice radius falls in a straight line, but the slice area falls with its square, so the cone keeps less than half: one third.",
+          "answers": ["half"]
+        }
+      ]
+    },
+    {
+      "id": "cone-volume",
+      "requires": ["predict-cone"],
+      "title": "Volume of a cone",
+      "prompt": "The cone has radius 3 cm and height 6 cm. Its volume is a multiple of π cm³. Which multiple?",
+      "hint": "A cone holds one third of the cylinder with the same base and height.",
+      "scene": {
+        "kind": "solid",
+        "shape": "cone",
+        "radius_cm": 3,
+        "height_cm": 6,
+        "table": {
+          "caption": "Slice area of the cone at heights above the base",
+          "columns": ["slice height (% of height)", "slice area (multiples of π cm²)"],
+          "rows": [[0, 9], [25, 5.0625], [50, 2.25], [75, 0.5625], [100, 0]]
+        }
+      },
+      "answer": { "kind": "numeric", "value": 18, "abs_tol": 0.01 },
+      "misconceptions": [
+        {
+          "tag": "cone-half-cylinder",
+          "repair": "Half of the cylinder would be 27. The slice areas fall with the square of the height left, so the cone holds one third of the cylinder.",
+          "answers": [27]
+        },
+        {
+          "tag": "cone-as-cylinder",
+          "repair": "54 is the cylinder with the same base and height. The cone narrows to a point, so it holds less.",
+          "answers": [54]
+        }
+      ]
+    },
+    {
+      "id": "cone-slice",
+      "requires": ["cone-volume"],
+      "title": "Slice halfway up a cone",
+      "prompt": "A cone has radius 4 cm and height 8 cm. Cut it horizontally halfway up. The slice is a circle whose area is a multiple of π cm². Which multiple?",
+      "hint": "Halfway up, the radius of the slice is half of the base radius. The area goes with the radius squared.",
+      "scene": {
+        "kind": "solid",
+        "shape": "cone",
+        "radius_cm": 4,
+        "height_cm": 8,
+        "table": {
+          "caption": "Slice area of the cone at heights above the base",
+          "columns": ["slice height (% of height)", "slice area (multiples of π cm²)"],
+          "rows": [[0, 16], [25, 9], [75, 1], [100, 0]]
+        }
+      },
+      "answer": { "kind": "numeric", "value": 4, "abs_tol": 0.01 },
+      "misconceptions": [
+        {
+          "tag": "area-scales-linearly",
+          "repair": "Half the radius gives a quarter of the area, not half.",
+          "answers": [8]
+        }
+      ]
+    },
+    {
+      "id": "cone-formula",
+      "requires": ["cone-volume"],
+      "title": "Write the cone's volume",
+      "prompt": "Write the volume of a cone divided by π, as an expression in its radius r and height h.",
+      "hint": "Start from the cylinder, r²h, and take the fraction a cone keeps.",
+      "answer": { "kind": "expression", "expr": "r^2*h/3", "vars": { "r": [1, 5], "h": [2, 9] } },
+      "misconceptions": [
+        {
+          "tag": "cone-half-cylinder",
+          "repair": "A cone keeps one third of the cylinder r²h, not half.",
+          "answers": ["r^2*h/2"]
+        },
+        {
+          "tag": "radius-not-squared",
+          "repair": "The base area goes with the radius squared: r², not r.",
+          "answers": ["r*h/3"]
+        }
+      ]
+    }
+  ]
+}

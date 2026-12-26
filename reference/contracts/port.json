@@ -1,0 +1,5 @@
+{
+  "request": {"v":1,"kind":"attempt_submit","request_id":"r7","session_id":"s3","client_event":"e14","scene_rev":12,"answer":{"kind":"vertex_form","values":[2,2,-1]}},
+  "receipt": {"v":1,"kind":"attempt_committed","request_id":"r7","session_id":"s3","client_event":"e14","attempt_id":"a11","correct":true,"hints_at_submission":0,"next":"steep"},
+  "conflict": {"v":1,"kind":"error","request_id":"r8","code":"conflict","retryable":false,"message":"This submission already has a different answer. Reload the attempt."}
+}

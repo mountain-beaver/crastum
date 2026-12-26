@@ -1,0 +1,892 @@
+{
+  "schema": 2,
+  "id": "atlas.chain-rule",
+  "rev": 1,
+  "locale": "en",
+  "title": "The chain rule",
+  "goals": [
+    "right-place",
+    "find-slip",
+    "shrinking"
+  ],
+  "tasks": [
+    {
+      "id": "two-rates",
+      "title": "Two rates in a chain",
+      "prompt": "A balloon rises 5 m every second. For every metre of height the air gets 0.006 °C colder.\nHow fast does the temperature around the balloon change, in °C per second? A fall is a negative number.",
+      "hint": "Follow one second: how many metres does the balloon cover, and what does the temperature do on each of them?",
+      "answer": {
+        "kind": "numeric",
+        "value": -0.03,
+        "abs_tol": 1e-06,
+        "unit": "°C/s"
+      },
+      "misconceptions": [
+        {
+          "tag": "lost-sign",
+          "repair": "Check the direction. Think it over in words: after one second, is the air around the balloon warmer or colder than before?",
+          "answers": [
+            0.03
+          ]
+        },
+        {
+          "tag": "height-only",
+          "repair": "This is the change for one metre of height. The balloon covers more than one metre in a second.",
+          "answers": [
+            -0.006
+          ]
+        },
+        {
+          "tag": "added",
+          "repair": "Two rates in a chain are not added: metres per second and degrees per metre have different units. For each metre passed the same change happens again.",
+          "answers": [
+            4.994
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A balloon rises 4 m every second. For every metre of height the air gets 0.007 °C colder.\nHow fast does the temperature around the balloon change, in °C per second? A fall is a negative number.",
+          "hint": "Follow one second: how many metres does the balloon cover, and what does the temperature do on each of them?",
+          "answer": {
+            "kind": "numeric",
+            "value": -0.028,
+            "abs_tol": 1e-06,
+            "unit": "°C/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "lost-sign",
+              "repair": "Check the direction. Think it over in words: after one second, is the air around the balloon warmer or colder than before?",
+              "answers": [
+                0.028
+              ]
+            },
+            {
+              "tag": "height-only",
+              "repair": "This is the change for one metre of height. The balloon covers more than one metre in a second.",
+              "answers": [
+                -0.007
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "Two rates in a chain are not added: metres per second and degrees per metre have different units. For each metre passed the same change happens again.",
+              "answers": [
+                3.993
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A balloon rises 20 m every second. For every metre of height the air gets 0.0065 °C colder.\nHow fast does the temperature around the balloon change, in °C per second? A fall is a negative number.",
+          "hint": "Follow one second: how many metres does the balloon cover, and what does the temperature do on each of them?",
+          "answer": {
+            "kind": "numeric",
+            "value": -0.13,
+            "abs_tol": 1e-06,
+            "unit": "°C/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "lost-sign",
+              "repair": "Check the direction. Think it over in words: after one second, is the air around the balloon warmer or colder than before?",
+              "answers": [
+                0.13
+              ]
+            },
+            {
+              "tag": "height-only",
+              "repair": "This is the change for one metre of height. The balloon covers more than one metre in a second.",
+              "answers": [
+                -0.0065
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "Two rates in a chain are not added: metres per second and degrees per metre have different units. For each metre passed the same change happens again.",
+              "answers": [
+                19.9935
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A balloon sinks 3 m every second. For every metre of height the air gets 0.006 °C colder.\nHow fast does the temperature around the balloon change, in °C per second? A fall is a negative number.",
+          "hint": "Follow one second: how many metres does the balloon cover, and what does the temperature do on each of them?",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.018,
+            "abs_tol": 1e-06,
+            "unit": "°C/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "lost-sign",
+              "repair": "Check the direction. Think it over in words: after one second, is the air around the balloon warmer or colder than before?",
+              "answers": [
+                -0.018
+              ]
+            },
+            {
+              "tag": "height-only",
+              "repair": "This is the change for one metre of height. The balloon covers more than one metre in a second.",
+              "answers": [
+                -0.006
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "Two rates in a chain are not added: metres per second and degrees per metre have different units. For each metre passed the same change happens again.",
+              "answers": [
+                -3.006
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-inside",
+      "title": "A bracket under a power",
+      "requires": [
+        "two-rates"
+      ],
+      "prompt": "Write the derivative of y = (5x + 2)² as a formula in x.",
+      "hint": "The derivative of the outer function, taken at the inside, times the derivative of the inside.",
+      "answer": {
+        "kind": "expression",
+        "expr": "10*(5*x+2)",
+        "vars": {
+          "x": [
+            0,
+            2
+          ]
+        }
+      },
+      "misconceptions": [
+        {
+          "tag": "no-inner",
+          "repair": "Only the outer link is here. The inside changes at its own rate, and that factor is missing.",
+          "answers": [
+            "2*(5*x+2)"
+          ]
+        },
+        {
+          "tag": "at-x",
+          "repair": "The outer factor was taken at x. The outer function never sees x itself: look at what stands inside the bracket.",
+          "answers": [
+            "10*x"
+          ]
+        },
+        {
+          "tag": "at-slope",
+          "repair": "The outer factor was taken at the derivative of the inside. It is taken at the inside itself; the derivative of the inside is only the second factor.",
+          "answers": [
+            "50",
+            "10"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Write the derivative of y = (4x − 1)² as a formula in x.",
+          "hint": "The derivative of the outer function, taken at the inside, times the derivative of the inside.",
+          "answer": {
+            "kind": "expression",
+            "expr": "8*(4*x-1)",
+            "vars": {
+              "x": [
+                0,
+                2
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "no-inner",
+              "repair": "Only the outer link is here. The inside changes at its own rate, and that factor is missing.",
+              "answers": [
+                "2*(4*x-1)"
+              ]
+            },
+            {
+              "tag": "at-x",
+              "repair": "The outer factor was taken at x. The outer function never sees x itself: look at what stands inside the bracket.",
+              "answers": [
+                "8*x"
+              ]
+            },
+            {
+              "tag": "at-slope",
+              "repair": "The outer factor was taken at the derivative of the inside. It is taken at the inside itself; the derivative of the inside is only the second factor.",
+              "answers": [
+                "32",
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Write the derivative of y = (2x + 7)³ as a formula in x.",
+          "hint": "The derivative of the outer function, taken at the inside, times the derivative of the inside.",
+          "answer": {
+            "kind": "expression",
+            "expr": "6*(2*x+7)^2",
+            "vars": {
+              "x": [
+                0,
+                2
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "no-inner",
+              "repair": "Only the outer link is here. The inside changes at its own rate, and that factor is missing.",
+              "answers": [
+                "3*(2*x+7)^2"
+              ]
+            },
+            {
+              "tag": "at-x",
+              "repair": "The outer factor was taken at x. The outer function never sees x itself: look at what stands inside the bracket.",
+              "answers": [
+                "6*x^2"
+              ]
+            },
+            {
+              "tag": "at-slope",
+              "repair": "The outer factor was taken at the derivative of the inside. It is taken at the inside itself; the derivative of the inside is only the second factor.",
+              "answers": [
+                "24",
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Write the derivative of y = (7 − 3x)² as a formula in x.",
+          "hint": "The derivative of the outer function, taken at the inside, times the derivative of the inside.",
+          "answer": {
+            "kind": "expression",
+            "expr": "-6*(7-3*x)",
+            "vars": {
+              "x": [
+                0,
+                2
+              ]
+            }
+          },
+          "misconceptions": [
+            {
+              "tag": "no-inner",
+              "repair": "Only the outer link is here. The inside changes at its own rate, and that factor is missing.",
+              "answers": [
+                "2*(7-3*x)"
+              ]
+            },
+            {
+              "tag": "lost-minus",
+              "repair": "The size is right and the sign is not. Look at whether the inside grows or falls as x grows.",
+              "answers": [
+                "6*(7-3*x)"
+              ]
+            },
+            {
+              "tag": "at-x",
+              "repair": "The outer factor was taken at x. The outer function never sees x itself: look at what stands inside the bracket.",
+              "answers": [
+                "-6*x"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "right-place",
+      "title": "Which slope of g",
+      "requires": [
+        "two-rates"
+      ],
+      "prompt": "y = g(f(x)). Known: f(2) = 5, f′(2) = 3, g′(2) = 7, g′(5) = 4.\nHow fast does y change per unit of x at x = 2?",
+      "hint": "First find what goes into g: the value of f. Take the slope of g there, and multiply by the slope of f at x.",
+      "answer": {
+        "kind": "numeric",
+        "value": 12,
+        "abs_tol": 0.0001
+      },
+      "misconceptions": [
+        {
+          "tag": "at-x",
+          "repair": "The slope of g was read at the input of the whole chain. g does not receive that number: what does it receive?",
+          "answers": [
+            21
+          ]
+        },
+        {
+          "tag": "outer-only",
+          "repair": "This is the slope of g alone. The step also passed through f first, and f changes it by its own factor.",
+          "answers": [
+            4
+          ]
+        },
+        {
+          "tag": "added",
+          "repair": "The two factors are added here. A step stretched by the first link is stretched again by the second.",
+          "answers": [
+            7
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "y = g(f(x)). Known: f(1) = 3, f′(1) = 2, g′(1) = 8, g′(3) = 5.\nHow fast does y change per unit of x at x = 1?",
+          "hint": "First find what goes into g: the value of f. Take the slope of g there, and multiply by the slope of f at x.",
+          "answer": {
+            "kind": "numeric",
+            "value": 10,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "at-x",
+              "repair": "The slope of g was read at the input of the whole chain. g does not receive that number: what does it receive?",
+              "answers": [
+                16
+              ]
+            },
+            {
+              "tag": "outer-only",
+              "repair": "This is the slope of g alone. The step also passed through f first, and f changes it by its own factor.",
+              "answers": [
+                5
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "The two factors are added here. A step stretched by the first link is stretched again by the second.",
+              "answers": [
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "y = g(f(x)). Known: f(4) = 1, f′(4) = −2, g′(4) = 6, g′(1) = 3.\nHow fast does y change per unit of x at x = 4?",
+          "hint": "First find what goes into g: the value of f. Take the slope of g there, and multiply by the slope of f at x.",
+          "answer": {
+            "kind": "numeric",
+            "value": -6,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "at-x",
+              "repair": "The slope of g was read at the input of the whole chain. g does not receive that number: what does it receive?",
+              "answers": [
+                -12
+              ]
+            },
+            {
+              "tag": "outer-only",
+              "repair": "This is the slope of g alone. The step also passed through f first, and f changes it by its own factor.",
+              "answers": [
+                3
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "The two factors are added here. A step stretched by the first link is stretched again by the second.",
+              "answers": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "y = g(f(x)). Known: f(3) = 6, f′(3) = 0.5, g′(3) = 9, g′(6) = 8.\nHow fast does y change per unit of x at x = 3?",
+          "hint": "First find what goes into g: the value of f. Take the slope of g there, and multiply by the slope of f at x.",
+          "answer": {
+            "kind": "numeric",
+            "value": 4.0,
+            "abs_tol": 0.0001
+          },
+          "misconceptions": [
+            {
+              "tag": "at-x",
+              "repair": "The slope of g was read at the input of the whole chain. g does not receive that number: what does it receive?",
+              "answers": [
+                4.5
+              ]
+            },
+            {
+              "tag": "outer-only",
+              "repair": "This is the slope of g alone. The step also passed through f first, and f changes it by its own factor.",
+              "answers": [
+                8
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "The two factors are added here. A step stretched by the first link is stretched again by the second.",
+              "answers": [
+                8.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find-slip",
+      "title": "Find the mistake",
+      "requires": [
+        "square-inside"
+      ],
+      "prompt": "Nik differentiates y = (4x + 3)² and writes: y′ = 2x · 4 = 8x. What went wrong?",
+      "hint": "Work out the two factors yourself: the slope of the outer function where the inside stands, and the slope of the inside. Then compare them, and how they are joined, with what is written.",
+      "answer": {
+        "kind": "choice",
+        "options": [
+          {
+            "key": "inner",
+            "text": "The factor 4 of the inside should not be there"
+          },
+          {
+            "key": "sum",
+            "text": "The factors 2x and 4 should have been added"
+          },
+          {
+            "key": "place",
+            "text": "The outer factor was taken at x, not at 4x + 3"
+          },
+          {
+            "key": "expand",
+            "text": "The bracket had to be expanded before anything"
+          }
+        ],
+        "correct": "place"
+      },
+      "misconceptions": [
+        {
+          "tag": "inner",
+          "repair": "The inside changes 4 times as fast as x, so its step is stretched before the square gets it. The 4 belongs there.",
+          "answers": [
+            "inner"
+          ]
+        },
+        {
+          "tag": "sum",
+          "repair": "Factors in a chain multiply: a step stretched by one link is stretched again by the next.",
+          "answers": [
+            "sum"
+          ]
+        },
+        {
+          "tag": "expand",
+          "repair": "Expanding is allowed but not needed. The chain rule works with the bracket as it is; look at the first factor.",
+          "answers": [
+            "expand"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Mia differentiates y = (6x − 5)² and writes: y′ = 2(6x − 5). What went wrong?",
+          "hint": "Work out the two factors yourself: the slope of the outer function where the inside stands, and the slope of the inside. Then compare them, and how they are joined, with what is written.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "inner",
+                "text": "The factor 6 of the inside is missing"
+              },
+              {
+                "key": "place",
+                "text": "The outer factor should be 2x, not 2(6x − 5)"
+              },
+              {
+                "key": "five",
+                "text": "There should be a factor −5 from the inside"
+              },
+              {
+                "key": "keep",
+                "text": "The square should stay: (6x − 5)² · 6"
+              }
+            ],
+            "correct": "inner"
+          },
+          "misconceptions": [
+            {
+              "tag": "place",
+              "repair": "The outer square receives 6x − 5, not x, so its slope is taken there. Something else is missing.",
+              "answers": [
+                "place"
+              ]
+            },
+            {
+              "tag": "five",
+              "repair": "A constant that is subtracted shifts the inside but does not make it change faster. What does the step of x become inside?",
+              "answers": [
+                "five"
+              ]
+            },
+            {
+              "tag": "keep",
+              "repair": "The outer function has to be differentiated too: the slope of u² is not u².",
+              "answers": [
+                "keep"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Tim differentiates y = (2x + 9)³ and writes: y′ = 3 · 2² · 2 = 24. What went wrong?",
+          "hint": "Work out the two factors yourself: the slope of the outer function where the inside stands, and the slope of the inside. Then compare them, and how they are joined, with what is written.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "last",
+                "text": "The last factor 2 should not be there"
+              },
+              {
+                "key": "slope",
+                "text": "The outer factor must be taken at 2x + 9, not at 2"
+              },
+              {
+                "key": "nine",
+                "text": "The number 9 gives one more factor of 9"
+              },
+              {
+                "key": "sum",
+                "text": "The two factors should have been added"
+              }
+            ],
+            "correct": "slope"
+          },
+          "misconceptions": [
+            {
+              "tag": "last",
+              "repair": "The last 2 is the slope of the inside, and it belongs there. Look at where the outer factor was taken.",
+              "answers": [
+                "last"
+              ]
+            },
+            {
+              "tag": "nine",
+              "repair": "Adding 9 shifts the inside without changing how fast it grows. The trouble is in the first factor.",
+              "answers": [
+                "nine"
+              ]
+            },
+            {
+              "tag": "sum",
+              "repair": "Factors in a chain are multiplied, as Tim did. The trouble is in what the first factor was taken from.",
+              "answers": [
+                "sum"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "Ada differentiates y = (x² + 4)² and writes: y′ = 2(x² + 4) + 2x. What went wrong?",
+          "hint": "Work out the two factors yourself: the slope of the outer function where the inside stands, and the slope of the inside. Then compare them, and how they are joined, with what is written.",
+          "answer": {
+            "kind": "choice",
+            "options": [
+              {
+                "key": "place",
+                "text": "The first factor should be 2x, not 2(x² + 4)"
+              },
+              {
+                "key": "inner",
+                "text": "The last term 2x should not be there"
+              },
+              {
+                "key": "four",
+                "text": "The number 4 should appear in the last term"
+              },
+              {
+                "key": "times",
+                "text": "The two factors were added, not multiplied"
+              }
+            ],
+            "correct": "times"
+          },
+          "misconceptions": [
+            {
+              "tag": "place",
+              "repair": "The outer square receives x² + 4, so its slope 2(x² + 4) is right. Look at what joins the two pieces.",
+              "answers": [
+                "place"
+              ]
+            },
+            {
+              "tag": "inner",
+              "repair": "2x is the slope of the inside and it is needed. Look at how it was joined to the rest.",
+              "answers": [
+                "inner"
+              ]
+            },
+            {
+              "tag": "four",
+              "repair": "A constant does not change, so it leaves no trace in the slope of the inside. Look at the sign between the pieces.",
+              "answers": [
+                "four"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gear-train",
+      "title": "From pedals to road",
+      "requires": [
+        "two-rates"
+      ],
+      "prompt": "A cyclist turns the pedals 1.5 times each second. Each turn of the pedals turns the rear wheel 3 times, and each turn of the wheel moves the bicycle 2.1 m.\nHow fast does the bicycle move, in m/s?",
+      "hint": "Follow one second from the pedals on: first the turns of the pedals, then the turns of the wheel, then the metres.",
+      "answer": {
+        "kind": "numeric",
+        "value": 9.45,
+        "abs_tol": 0.001,
+        "unit": "m/s"
+      },
+      "misconceptions": [
+        {
+          "tag": "added",
+          "repair": "The three numbers are added. Each link multiplies what comes into it: follow one second from the pedals to the road.",
+          "answers": [
+            6.6
+          ]
+        },
+        {
+          "tag": "no-gear",
+          "repair": "One link is skipped: in the same time the rear wheel makes more turns than the pedals.",
+          "answers": [
+            3.15
+          ]
+        },
+        {
+          "tag": "no-pedals",
+          "repair": "This is the way covered in one turn of the pedals. How many turns are there in a second?",
+          "answers": [
+            6.3
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A cyclist turns the pedals 1.2 times each second. Each turn of the pedals turns the rear wheel 2.5 times, and each turn of the wheel moves the bicycle 2.2 m.\nHow fast does the bicycle move, in m/s?",
+          "hint": "Follow one second from the pedals on: first the turns of the pedals, then the turns of the wheel, then the metres.",
+          "answer": {
+            "kind": "numeric",
+            "value": 6.6,
+            "abs_tol": 0.001,
+            "unit": "m/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "added",
+              "repair": "The three numbers are added. Each link multiplies what comes into it: follow one second from the pedals to the road.",
+              "answers": [
+                5.9
+              ]
+            },
+            {
+              "tag": "no-gear",
+              "repair": "One link is skipped: in the same time the rear wheel makes more turns than the pedals.",
+              "answers": [
+                2.64
+              ]
+            },
+            {
+              "tag": "no-pedals",
+              "repair": "This is the way covered in one turn of the pedals. How many turns are there in a second?",
+              "answers": [
+                5.5
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A cyclist turns the pedals 2 times each second. Each turn of the pedals turns the rear wheel 3 times, and each turn of the wheel moves the bicycle 2 m.\nHow fast does the bicycle move, in m/s?",
+          "hint": "Follow one second from the pedals on: first the turns of the pedals, then the turns of the wheel, then the metres.",
+          "answer": {
+            "kind": "numeric",
+            "value": 12,
+            "abs_tol": 0.001,
+            "unit": "m/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "added",
+              "repair": "The three numbers are added. Each link multiplies what comes into it: follow one second from the pedals to the road.",
+              "answers": [
+                7
+              ]
+            },
+            {
+              "tag": "no-gear",
+              "repair": "One link is skipped: in the same time the rear wheel makes more turns than the pedals.",
+              "answers": [
+                4
+              ]
+            },
+            {
+              "tag": "no-pedals",
+              "repair": "This is the way covered in one turn of the pedals. How many turns are there in a second?",
+              "answers": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A cyclist turns the pedals 0.5 times each second. Each turn of the pedals turns the rear wheel 4 times, and each turn of the wheel moves the bicycle 2.3 m.\nHow fast does the bicycle move, in m/s?",
+          "hint": "Follow one second from the pedals on: first the turns of the pedals, then the turns of the wheel, then the metres.",
+          "answer": {
+            "kind": "numeric",
+            "value": 4.6,
+            "abs_tol": 0.001,
+            "unit": "m/s"
+          },
+          "misconceptions": [
+            {
+              "tag": "added",
+              "repair": "The three numbers are added. Each link multiplies what comes into it: follow one second from the pedals to the road.",
+              "answers": [
+                6.8
+              ]
+            },
+            {
+              "tag": "no-gear",
+              "repair": "One link is skipped: in the same time the rear wheel makes more turns than the pedals.",
+              "answers": [
+                1.15
+              ]
+            },
+            {
+              "tag": "no-pedals",
+              "repair": "This is the way covered in one turn of the pedals. How many turns are there in a second?",
+              "answers": [
+                9.2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrinking",
+      "title": "Through the layers",
+      "requires": [
+        "gear-train"
+      ],
+      "prompt": "A small change passes through 4 layers. Each layer multiplies it by 0.5. A change of 0.08 goes in.\nWhat comes out?",
+      "hint": "Every layer multiplies what it receives, so the factor works once for each layer.",
+      "answer": {
+        "kind": "numeric",
+        "value": 0.005,
+        "abs_tol": 1e-07
+      },
+      "misconceptions": [
+        {
+          "tag": "once",
+          "repair": "This is what comes out of the first layer. The change still has other layers to pass.",
+          "answers": [
+            0.04
+          ]
+        },
+        {
+          "tag": "added",
+          "repair": "The factor was multiplied by the number of layers. A second layer takes what the first gave out and multiplies that again.",
+          "answers": [
+            0.16
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "A small change passes through 3 layers. Each layer multiplies it by 2. A change of 0.05 goes in.\nWhat comes out?",
+          "hint": "Every layer multiplies what it receives, so the factor works once for each layer.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.4,
+            "abs_tol": 1e-07
+          },
+          "misconceptions": [
+            {
+              "tag": "once",
+              "repair": "This is what comes out of the first layer. The change still has other layers to pass.",
+              "answers": [
+                0.1
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "The factor was multiplied by the number of layers. A second layer takes what the first gave out and multiplies that again.",
+              "answers": [
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A small change passes through 4 layers. Each layer multiplies it by 0.1. A change of 300 goes in.\nWhat comes out?",
+          "hint": "Every layer multiplies what it receives, so the factor works once for each layer.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.03,
+            "abs_tol": 1e-07
+          },
+          "misconceptions": [
+            {
+              "tag": "once",
+              "repair": "This is what comes out of the first layer. The change still has other layers to pass.",
+              "answers": [
+                30.0
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "The factor was multiplied by the number of layers. A second layer takes what the first gave out and multiplies that again.",
+              "answers": [
+                120.0
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A small change passes through 3 layers. Each layer multiplies it by 1.5. A change of 8 goes in.\nWhat comes out?",
+          "hint": "Every layer multiplies what it receives, so the factor works once for each layer.",
+          "answer": {
+            "kind": "numeric",
+            "value": 27.0,
+            "abs_tol": 1e-07
+          },
+          "misconceptions": [
+            {
+              "tag": "once",
+              "repair": "This is what comes out of the first layer. The change still has other layers to pass.",
+              "answers": [
+                12.0
+              ]
+            },
+            {
+              "tag": "added",
+              "repair": "The factor was multiplied by the number of layers. A second layer takes what the first gave out and multiplies that again.",
+              "answers": [
+                36.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

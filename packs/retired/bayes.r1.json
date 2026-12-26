@@ -1,0 +1,1013 @@
+{
+  "schema": 2,
+  "id": "atlas.bayes",
+  "rev": 1,
+  "locale": "en",
+  "title": "Bayes' rule",
+  "goals": [
+    "two-towns",
+    "same-error",
+    "turn-round"
+  ],
+  "tasks": [
+    {
+      "id": "flagged",
+      "title": "What a flag means",
+      "prompt": "An invented workshop: of 1000 parts, 20 are cracked. A scanner flags 18 of the cracked parts and also 42 sound ones. A part is flagged. What is the probability that it is cracked?",
+      "hint": "Among everything that was flagged, what share is the real thing?",
+      "answer": {
+        "kind": "numeric",
+        "value": 0.3,
+        "abs_tol": 0.005
+      },
+      "misconceptions": [
+        {
+          "tag": "catch-rate",
+          "repair": "This is the share of the real ones that get flagged. The question starts from the flag and asks what stands behind it.",
+          "answers": [
+            0.9
+          ]
+        },
+        {
+          "tag": "against-false",
+          "repair": "This compares the right flags with the wrong ones. A share is taken of all flags together.",
+          "answers": [
+            0.429
+          ]
+        },
+        {
+          "tag": "of-everything",
+          "repair": "This is a share of everything, flagged or not. The flag has already thrown the rest away.",
+          "answers": [
+            0.018
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "An invented mailbox: of 1000 letters, 200 are spam. A filter marks 180 of the spam letters and 120 ordinary ones. A letter is marked. What is the probability that it is spam?",
+          "hint": "Among everything that was flagged, what share is the real thing?",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.6,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "catch-rate",
+              "repair": "This is the share of the real ones that get flagged. The question starts from the flag and asks what stands behind it.",
+              "answers": [
+                0.9
+              ]
+            },
+            {
+              "tag": "against-false",
+              "repair": "This compares the right flags with the wrong ones. A share is taken of all flags together.",
+              "answers": [
+                1.5
+              ]
+            },
+            {
+              "tag": "of-everything",
+              "repair": "This is a share of everything, flagged or not. The flag has already thrown the rest away.",
+              "answers": [
+                0.18
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "An invented checkpoint: of 500 bags, 10 hold a forbidden item. A scanner beeps for 9 of those 10 and for 36 other bags. It beeps. What is the probability that the bag holds the item?",
+          "hint": "Among everything that was flagged, what share is the real thing?",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.2,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "catch-rate",
+              "repair": "This is the share of the real ones that get flagged. The question starts from the flag and asks what stands behind it.",
+              "answers": [
+                0.9
+              ]
+            },
+            {
+              "tag": "against-false",
+              "repair": "This compares the right flags with the wrong ones. A share is taken of all flags together.",
+              "answers": [
+                0.25
+              ]
+            },
+            {
+              "tag": "of-everything",
+              "repair": "This is a share of everything, flagged or not. The flag has already thrown the rest away.",
+              "answers": [
+                0.018
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "An invented greenhouse: of 1000 plants, 100 have a fungus. A quick check flags 80 of them and 120 healthy plants. A plant is flagged. What is the probability that it has the fungus?",
+          "hint": "Among everything that was flagged, what share is the real thing?",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.4,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "catch-rate",
+              "repair": "This is the share of the real ones that get flagged. The question starts from the flag and asks what stands behind it.",
+              "answers": [
+                0.8
+              ]
+            },
+            {
+              "tag": "against-false",
+              "repair": "This compares the right flags with the wrong ones. A share is taken of all flags together.",
+              "answers": [
+                0.667
+              ]
+            },
+            {
+              "tag": "of-everything",
+              "repair": "This is a share of everything, flagged or not. The flag has already thrown the rest away.",
+              "answers": [
+                0.08
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rates",
+      "title": "From rates to a chance",
+      "requires": [
+        "flagged"
+      ],
+      "prompt": "In an invented mailbox 20% of all letters are spam. A certain word is in 40% of the spam letters and in 5% of the ordinary ones. A letter contains the word. What is the probability that it is spam? Answer with a number from 0 to 1.",
+      "hint": "For each side, multiply how common it is by how often the sign shows there. Then divide the side you ask about by the sum.",
+      "answer": {
+        "kind": "numeric",
+        "value": 0.667,
+        "abs_tol": 0.005
+      },
+      "misconceptions": [
+        {
+          "tag": "sign-rate",
+          "repair": "This is how often the sign shows when the guess is right. The question asks the reverse: the sign is there, is the guess right?",
+          "answers": [
+            0.4
+          ]
+        },
+        {
+          "tag": "no-prior",
+          "repair": "This weighs both sides as if they were equally common. Multiply each by how often it happens in the first place.",
+          "answers": [
+            0.889
+          ]
+        },
+        {
+          "tag": "start",
+          "repair": "This is the chance before anything was seen. The sign should move it.",
+          "answers": [
+            0.2
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Machine B makes 40% of all parts and machine A makes the rest. Of the parts from B 5% are faulty, of the parts from A 2%. A part is faulty. What is the probability that B made it? Answer with a number from 0 to 1.",
+          "hint": "For each side, multiply how common it is by how often the sign shows there. Then divide the side you ask about by the sum.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.625,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "sign-rate",
+              "repair": "This is how often the sign shows when the guess is right. The question asks the reverse: the sign is there, is the guess right?",
+              "answers": [
+                0.05
+              ]
+            },
+            {
+              "tag": "no-prior",
+              "repair": "This weighs both sides as if they were equally common. Multiply each by how often it happens in the first place.",
+              "answers": [
+                0.714
+              ]
+            },
+            {
+              "tag": "start",
+              "repair": "This is the chance before anything was seen. The sign should move it.",
+              "answers": [
+                0.4
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "It rains on 20% of all days. Of the rainy days 70% begin with a cloudy morning, of the dry ones 25%. The morning is cloudy. What is the probability of rain that day? Answer with a number from 0 to 1.",
+          "hint": "For each side, multiply how common it is by how often the sign shows there. Then divide the side you ask about by the sum.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.412,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "sign-rate",
+              "repair": "This is how often the sign shows when the guess is right. The question asks the reverse: the sign is there, is the guess right?",
+              "answers": [
+                0.7
+              ]
+            },
+            {
+              "tag": "no-prior",
+              "repair": "This weighs both sides as if they were equally common. Multiply each by how often it happens in the first place.",
+              "answers": [
+                0.737
+              ]
+            },
+            {
+              "tag": "start",
+              "repair": "This is the chance before anything was seen. The sign should move it.",
+              "answers": [
+                0.2
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A drawer holds 3 fair coins and 1 coin with heads on both sides. You take one at random without looking and toss it: heads. What is the probability that you hold the two-headed coin?",
+          "hint": "For each side, multiply how common it is by how often the sign shows there. Then divide the side you ask about by the sum.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.4,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "sign-rate",
+              "repair": "This is how often the sign shows when the guess is right. The question asks the reverse: the sign is there, is the guess right?",
+              "answers": [
+                1
+              ]
+            },
+            {
+              "tag": "no-prior",
+              "repair": "This weighs both sides as if they were equally common. Multiply each by how often it happens in the first place.",
+              "answers": [
+                0.667
+              ]
+            },
+            {
+              "tag": "start",
+              "repair": "This is the chance before anything was seen. The sign should move it.",
+              "answers": [
+                0.25
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-towns",
+      "title": "The same test, two places",
+      "requires": [
+        "rates"
+      ],
+      "prompt": "The same sensor watches two invented forests. In one, fires start often, in the other almost never. It reports a fire in both. Where is a report more likely to be a real fire?",
+      "hint": "Compare the real finds with the false alarms in each place. Which of the two changes when the thing itself is rarer?",
+      "answer": {
+        "kind": "choice",
+        "correct": "often",
+        "options": [
+          {
+            "key": "same",
+            "text": "Equally: the sensor is the same"
+          },
+          {
+            "key": "rare",
+            "text": "In the forest where fires are rare"
+          },
+          {
+            "key": "often",
+            "text": "In the forest where fires are frequent"
+          },
+          {
+            "key": "size",
+            "text": "It depends only on the size of the forests"
+          }
+        ]
+      },
+      "misconceptions": [
+        {
+          "tag": "same",
+          "repair": "The sensor is the same, the forests are not. In the quiet forest almost every report has nothing behind it.",
+          "answers": [
+            "same"
+          ]
+        },
+        {
+          "tag": "rare",
+          "repair": "A rare fire leaves fewer real finds while the false alarms stay. That makes a report less trustworthy.",
+          "answers": [
+            "rare"
+          ]
+        },
+        {
+          "tag": "size",
+          "repair": "A larger forest grows real finds and false alarms together. What matters is their proportion.",
+          "answers": [
+            "size"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "One spelling checker reads two invented texts. The first is full of typos, the second was proofread. It underlines a word in each. Which underlined word is more likely to be a real typo?",
+          "hint": "Compare the real finds with the false alarms in each place. Which of the two changes when the thing itself is rarer?",
+          "answer": {
+            "kind": "choice",
+            "correct": "messy",
+            "options": [
+              {
+                "key": "messy",
+                "text": "The one in the text full of typos"
+              },
+              {
+                "key": "clean",
+                "text": "The one in the proofread text"
+              },
+              {
+                "key": "same",
+                "text": "Equally: the checker is the same"
+              },
+              {
+                "key": "long",
+                "text": "The one in the longer text"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "clean",
+              "repair": "A clean text holds few typos, so a larger part of the underlines are mistakes of the checker.",
+              "answers": [
+                "clean"
+              ]
+            },
+            {
+              "tag": "same",
+              "repair": "The checker works the same way, but it looks at different texts. How common typos are changes the answer.",
+              "answers": [
+                "same"
+              ]
+            },
+            {
+              "tag": "long",
+              "repair": "Length adds typos and false underlines alike. Look at how often a word is wrong.",
+              "answers": [
+                "long"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "An invented metal detector beeps the same way in two places: on a beach where coins lie often and in a park where they are very rare. Where is a beep more likely to mean a coin?",
+          "hint": "Compare the real finds with the false alarms in each place. Which of the two changes when the thing itself is rarer?",
+          "answer": {
+            "kind": "choice",
+            "correct": "beach",
+            "options": [
+              {
+                "key": "park",
+                "text": "In the park"
+              },
+              {
+                "key": "same",
+                "text": "Equally: the detector is the same"
+              },
+              {
+                "key": "beach",
+                "text": "On the beach"
+              },
+              {
+                "key": "depends",
+                "text": "It depends only on how large each place is"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "park",
+              "repair": "Where coins are very rare, most beeps come from other metal.",
+              "answers": [
+                "park"
+              ]
+            },
+            {
+              "tag": "same",
+              "repair": "The detector is the same, but the ground is not. What lies in it changes what a beep means.",
+              "answers": [
+                "same"
+              ]
+            },
+            {
+              "tag": "depends",
+              "repair": "A larger place holds more of everything. What matters is how many coins there are next to other metal.",
+              "answers": [
+                "depends"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "title": "The second test",
+      "requires": [
+        "rates"
+      ],
+      "prompt": "After one positive result the probability of the condition is 0.5. A second, independent test finds it with probability 0.9 and raises a false alarm with probability 0.3. It is positive too. What is the probability now?",
+      "hint": "The chance after the first result is the starting chance for the second. From there the rule is the same.",
+      "answer": {
+        "kind": "numeric",
+        "value": 0.75,
+        "abs_tol": 0.005
+      },
+      "misconceptions": [
+        {
+          "tag": "test-rate",
+          "repair": "This is how often the second test finds it. Where you started, after the first test, matters as well.",
+          "answers": [
+            0.9
+          ]
+        },
+        {
+          "tag": "unmoved",
+          "repair": "This is still the answer after the first test. A second positive result is new evidence.",
+          "answers": [
+            0.5
+          ]
+        },
+        {
+          "tag": "top-only",
+          "repair": "That is only the top of the fraction. Divide it by all the positive cases.",
+          "answers": [
+            0.45
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "After one alarm the probability of a leak is 0.2. A second, independent sensor detects a leak with probability 0.9 and alarms falsely with probability 0.1. It alarms too. What is the probability of a leak now?",
+          "hint": "The chance after the first result is the starting chance for the second. From there the rule is the same.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.692,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "test-rate",
+              "repair": "This is how often the second test finds it. Where you started, after the first test, matters as well.",
+              "answers": [
+                0.9
+              ]
+            },
+            {
+              "tag": "unmoved",
+              "repair": "This is still the answer after the first test. A second positive result is new evidence.",
+              "answers": [
+                0.2
+              ]
+            },
+            {
+              "tag": "top-only",
+              "repair": "That is only the top of the fraction. Divide it by all the positive cases.",
+              "answers": [
+                0.18
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "After one clue the probability that a letter is spam is 0.6. A second, independent clue is found in 50% of spam letters and in 25% of ordinary ones. This letter has it. What is the probability of spam now?",
+          "hint": "The chance after the first result is the starting chance for the second. From there the rule is the same.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.75,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "test-rate",
+              "repair": "This is how often the second test finds it. Where you started, after the first test, matters as well.",
+              "answers": [
+                0.5
+              ]
+            },
+            {
+              "tag": "unmoved",
+              "repair": "This is still the answer after the first test. A second positive result is new evidence.",
+              "answers": [
+                0.6
+              ]
+            },
+            {
+              "tag": "top-only",
+              "repair": "That is only the top of the fraction. Divide it by all the positive cases.",
+              "answers": [
+                0.3
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "After one test the probability that a sample is contaminated is 0.25. A second, independent test detects contamination with probability 0.9 and is wrong on a clean sample with probability 0.3. It is positive. What is the probability now?",
+          "hint": "The chance after the first result is the starting chance for the second. From there the rule is the same.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.5,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "test-rate",
+              "repair": "This is how often the second test finds it. Where you started, after the first test, matters as well.",
+              "answers": [
+                0.9
+              ]
+            },
+            {
+              "tag": "unmoved",
+              "repair": "This is still the answer after the first test. A second positive result is new evidence.",
+              "answers": [
+                0.25
+              ]
+            },
+            {
+              "tag": "top-only",
+              "repair": "That is only the top of the fraction. Divide it by all the positive cases.",
+              "answers": [
+                0.225
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same-error",
+      "title": "Does a repeat count",
+      "requires": [
+        "second"
+      ],
+      "prompt": "A scanner flags a shiny part as cracked because of a glare. The engineer runs the same scanner again under the same lamp and gets the same flag. Why does the repeat add little?",
+      "hint": "A second result adds news only if it could have come out differently for a false alarm.",
+      "answer": {
+        "kind": "choice",
+        "correct": "shared",
+        "options": [
+          {
+            "key": "always",
+            "text": "A second test never adds anything"
+          },
+          {
+            "key": "shared",
+            "text": "The same cause makes the same mistake again"
+          },
+          {
+            "key": "double",
+            "text": "The repeat counts twice as much as the first"
+          },
+          {
+            "key": "zero",
+            "text": "The part cannot be cracked after two flags"
+          }
+        ]
+      },
+      "misconceptions": [
+        {
+          "tag": "always",
+          "repair": "A test with mistakes of its own does add news. Here the trouble is where the mistake comes from.",
+          "answers": [
+            "always"
+          ]
+        },
+        {
+          "tag": "double",
+          "repair": "The repeat sees the same glare. It cannot tell more than the first look did.",
+          "answers": [
+            "double"
+          ]
+        },
+        {
+          "tag": "zero",
+          "repair": "A flag never rules a crack out. Ask what the repeat could reveal that the first did not.",
+          "answers": [
+            "zero"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "Two friends say a new film is good. Both of them only read the same review. Why is the second opinion worth little as evidence?",
+          "hint": "A second result adds news only if it could have come out differently for a false alarm.",
+          "answer": {
+            "kind": "choice",
+            "correct": "source",
+            "options": [
+              {
+                "key": "source",
+                "text": "It repeats the source of the first"
+              },
+              {
+                "key": "friends",
+                "text": "Friends never add evidence"
+              },
+              {
+                "key": "more",
+                "text": "Two voices always count as two independent facts"
+              },
+              {
+                "key": "bad",
+                "text": "The film must then be bad"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "friends",
+              "repair": "A friend who saw the film would add news. What matters is where the opinion comes from.",
+              "answers": [
+                "friends"
+              ]
+            },
+            {
+              "tag": "more",
+              "repair": "The number of voices is not the number of sources.",
+              "answers": [
+                "more"
+              ]
+            },
+            {
+              "tag": "bad",
+              "repair": "A repeated opinion says nothing against the film. It just adds little.",
+              "answers": [
+                "bad"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A kitchen scale shows 20 grams too much. A bag is weighed twice on it, and both readings are over the limit. Why does the second reading not confirm that the bag is too heavy?",
+          "hint": "A second result adds news only if it could have come out differently for a false alarm.",
+          "answer": {
+            "kind": "choice",
+            "correct": "device",
+            "options": [
+              {
+                "key": "twice",
+                "text": "Two readings are always one reading"
+              },
+              {
+                "key": "bag",
+                "text": "A bag cannot be weighed twice"
+              },
+              {
+                "key": "sum",
+                "text": "The two errors of 20 grams cancel out"
+              },
+              {
+                "key": "device",
+                "text": "The same error of the same scale repeats"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "twice",
+              "repair": "Readings from two good scales would tell more. What repeats here is one flaw.",
+              "answers": [
+                "twice"
+              ]
+            },
+            {
+              "tag": "bag",
+              "repair": "Nothing forbids it. Ask what the second reading shares with the first.",
+              "answers": [
+                "bag"
+              ]
+            },
+            {
+              "tag": "sum",
+              "repair": "An error that is always upward does not cancel, it repeats.",
+              "answers": [
+                "sum"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claim",
+      "title": "Which way round",
+      "requires": [
+        "rates"
+      ],
+      "prompt": "In an invented report, 9 of 10 winners of a race trained in the morning. What follows about a person who trains in the morning?",
+      "hint": "Ask which group the given share is taken of, and which group the question is about.",
+      "answer": {
+        "kind": "choice",
+        "correct": "nothing",
+        "options": [
+          {
+            "key": "nine",
+            "text": "They win with probability 9 in 10"
+          },
+          {
+            "key": "one",
+            "text": "They lose with probability 1 in 10"
+          },
+          {
+            "key": "nothing",
+            "text": "Nothing yet about their chance to win"
+          },
+          {
+            "key": "always",
+            "text": "Morning training is how to win"
+          }
+        ]
+      },
+      "misconceptions": [
+        {
+          "tag": "nine",
+          "repair": "The 9 in 10 is counted among winners. The question is about everyone who trains in the morning.",
+          "answers": [
+            "nine"
+          ]
+        },
+        {
+          "tag": "one",
+          "repair": "Turning the number over does not change whose share it is.",
+          "answers": [
+            "one"
+          ]
+        },
+        {
+          "tag": "always",
+          "repair": "A share among winners shows neither a cause nor the chances of someone who trains.",
+          "answers": [
+            "always"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "In an invented mailbox, 95 of 100 spam letters contain a link. A letter contains a link. What can be said?",
+          "hint": "Ask which group the given share is taken of, and which group the question is about.",
+          "answer": {
+            "kind": "choice",
+            "correct": "unknown",
+            "options": [
+              {
+                "key": "spam",
+                "text": "It is spam with probability 95 in 100"
+              },
+              {
+                "key": "unknown",
+                "text": "The chance of spam also depends on how often ordinary letters have links"
+              },
+              {
+                "key": "five",
+                "text": "It is ordinary mail with probability 5 in 100"
+              },
+              {
+                "key": "surely",
+                "text": "It is surely spam"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "spam",
+              "repair": "The 95 in 100 is counted among spam letters. Here you start from a letter with a link.",
+              "answers": [
+                "spam"
+              ]
+            },
+            {
+              "tag": "five",
+              "repair": "This is 100 minus 95 of spam letters, which again says nothing about ordinary ones.",
+              "answers": [
+                "five"
+              ]
+            },
+            {
+              "tag": "surely",
+              "repair": "Ordinary letters can hold links too, so a link proves nothing on its own.",
+              "answers": [
+                "surely"
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "In an invented town, 8 of 10 broken windows were broken on windy days. Today is windy. What can be said about a window breaking?",
+          "hint": "Ask which group the given share is taken of, and which group the question is about.",
+          "answer": {
+            "kind": "choice",
+            "correct": "need",
+            "options": [
+              {
+                "key": "eight",
+                "text": "A window breaks today with probability 8 in 10"
+              },
+              {
+                "key": "two",
+                "text": "A window breaks today with probability 2 in 10"
+              },
+              {
+                "key": "wind",
+                "text": "Wind is the only cause"
+              },
+              {
+                "key": "need",
+                "text": "That also takes knowing how common wind and broken windows are"
+              }
+            ]
+          },
+          "misconceptions": [
+            {
+              "tag": "eight",
+              "repair": "The 8 in 10 is counted among broken windows, not among windy days.",
+              "answers": [
+                "eight"
+              ]
+            },
+            {
+              "tag": "two",
+              "repair": "The rest of the broken windows says nothing about today either.",
+              "answers": [
+                "two"
+              ]
+            },
+            {
+              "tag": "wind",
+              "repair": "Some windows broke on calm days, so there are other causes.",
+              "answers": [
+                "wind"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn-round",
+      "title": "Turn the share round",
+      "requires": [
+        "claim"
+      ],
+      "prompt": "In an invented school 40 pupils play chess and 50 sing in the choir. 10 pupils do both, that is 25% of the chess players. What share of the singers play chess?",
+      "hint": "Divide those who are in both groups by the group the question names.",
+      "answer": {
+        "kind": "numeric",
+        "value": 0.2,
+        "abs_tol": 0.005
+      },
+      "misconceptions": [
+        {
+          "tag": "other-base",
+          "repair": "This divides by the other group. Read which group the question is about.",
+          "answers": [
+            0.25
+          ]
+        },
+        {
+          "tag": "group-ratio",
+          "repair": "This compares the two groups with each other. You need those who are in both, out of one group.",
+          "answers": [
+            0.8
+          ]
+        },
+        {
+          "tag": "count",
+          "repair": "This is the number of those in both groups. A share divides it by a whole group.",
+          "answers": [
+            10
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "prompt": "At an invented station 30 trains were late and 40 trains ran in snow. 12 trains did both, that is 30% of the trains in snow. What share of the late trains ran in snow?",
+          "hint": "Divide those who are in both groups by the group the question names.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.4,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "other-base",
+              "repair": "This divides by the other group. Read which group the question is about.",
+              "answers": [
+                0.3
+              ]
+            },
+            {
+              "tag": "group-ratio",
+              "repair": "This compares the two groups with each other. You need those who are in both, out of one group.",
+              "answers": [
+                0.75
+              ]
+            },
+            {
+              "tag": "count",
+              "repair": "This is the number of those in both groups. A share divides it by a whole group.",
+              "answers": [
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "In an invented club 24 members cycle and 30 swim. 6 do both, that is 20% of the swimmers. What share of the cyclists swim?",
+          "hint": "Divide those who are in both groups by the group the question names.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.25,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "other-base",
+              "repair": "This divides by the other group. Read which group the question is about.",
+              "answers": [
+                0.2
+              ]
+            },
+            {
+              "tag": "group-ratio",
+              "repair": "This compares the two groups with each other. You need those who are in both, out of one group.",
+              "answers": [
+                0.8
+              ]
+            },
+            {
+              "tag": "count",
+              "repair": "This is the number of those in both groups. A share divides it by a whole group.",
+              "answers": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "prompt": "A library holds 20 old books and 75 thick ones. 15 books are both, that is 20% of the thick ones. What share of the old books are thick?",
+          "hint": "Divide those who are in both groups by the group the question names.",
+          "answer": {
+            "kind": "numeric",
+            "value": 0.75,
+            "abs_tol": 0.005
+          },
+          "misconceptions": [
+            {
+              "tag": "other-base",
+              "repair": "This divides by the other group. Read which group the question is about.",
+              "answers": [
+                0.2
+              ]
+            },
+            {
+              "tag": "group-ratio",
+              "repair": "This compares the two groups with each other. You need those who are in both, out of one group.",
+              "answers": [
+                0.267
+              ]
+            },
+            {
+              "tag": "count",
+              "repair": "This is the number of those in both groups. A share divides it by a whole group.",
+              "answers": [
+                15
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
