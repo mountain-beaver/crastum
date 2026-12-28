@@ -96,6 +96,8 @@ No hay cuenta, ni analíticas, ni servidores nuestros. Los datos solo salen de t
 | Pides ejercicios | El título del tema, hasta 16 turnos, tu petición, hasta 12 preguntas anteriores de este tema, hasta cinco errores recientes con tus respuestas incorrectas y las ideas de la última comprobación que aún no se han comprobado | El modelo que conectas |
 | Respondes con tus propias palabras | El ejercicio, los puntos que se buscan en la respuesta y tu respuesta | El modelo que conectas |
 | Un tema nuevo tuyo recibe su primera respuesta completa | Esa pregunta y esa respuesta, una vez más, para que el modelo dé al tema un título, una materia y palabras de búsqueda | El modelo que conectas |
+| Un tema se alarga | Sus turnos más antiguos y el resumen anterior, para que el modelo escriba un resumen breve; los mensajes siguientes llevan ese resumen | El modelo que conectas |
+| Pides que un dibujo se haga de otra forma | El dibujo, el texto de la respuesta que lo rodea y el motivo que elegiste | El modelo que conectas |
 | Pides un plan | Tu objetivo tal como lo escribiste, su materia y el idioma de la interfaz | El modelo que conectas |
 | Conectas un modelo o compruebas la conexión | Ningún texto tuyo: una solicitud de la lista de modelos, o de la versión del programa y el estado de la sesión | El modelo que conectas |
 | La sincronización está activada | Copias cifradas de tus datos. El almacenamiento sigue viendo tamaños de archivo, horas e identificadores de dispositivo | Tu propio bucket |

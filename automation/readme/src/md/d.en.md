@@ -96,6 +96,8 @@ There is no account, no analytics and no server of ours. Data leaves your comput
 | You ask for tasks | The title of the topic, up to 16 turns, your request, up to 12 earlier questions of this topic, up to five recent misses with your wrong answers and the points of the last check that are not checked yet | The model you connect |
 | You answer in your own words | The task, the points it looks for and your answer | The model you connect |
 | A new topic of yours gets its first full reply | That question and that reply, once more, so that the model gives the topic a title, a subject and search words | The model you connect |
+| A topic grows long | Its older turns and the summary so far, so that the model writes a short summary; later messages carry that summary | The model you connect |
+| You ask for a drawing to be made anew | The drawing, the text of the reply around it and the reason you chose | The model you connect |
 | You ask for a plan | Your goal as you wrote it, its subject and the language of the interface | The model you connect |
 | You connect a model or check the connection | None of your texts: a request for the list of models, or for the version and sign-in state of the program | The model you connect |
 | Sync is on | Encrypted copies of your data. The storage still sees file sizes, times and device ids | Your own bucket |
