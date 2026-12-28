@@ -1,16 +1,16 @@
 <sub><a href="README.md">English</a> · <b>Русский</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a></sub>
 
-<h1><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/ru/title-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/title-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/title-dark.svg"><img src="docs/media/readme/ru/title-light.svg" alt="Crastum. Спросить. Подвигать. Ответить. Завтра он спросит снова." width="100%"></picture></h1>
+<h1><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/ru/title-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/title-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/title-dark.svg"><img src="docs/media/readme/ru/title-light.svg" alt="Crastum. Спросить. Подвигать. Ответить. Завтра он спросит снова." width="100%"></picture></h1>
 
 **Бесплатный ИИ-тьютор для Linux, macOS и Windows.** Объясняет с помощью той модели, которой вы уже пользуетесь, а потом проверяет, что вы справитесь сами.
 
 <a href="https://mountain-beaver.github.io/crastum/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/demo-dark.svg"><img src="docs/media/readme/ru/demo-light.svg" alt="Открыть в браузере"></picture></a>&nbsp; <a href="#установка"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/download-dark.svg"><img src="docs/media/readme/ru/download-light.svg" alt="Скачать"></picture></a>
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/ru/pair-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/pair-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/pair-dark.webp"><img src="docs/media/readme/ru/pair-light.webp" alt="Два настоящих экрана Crastum. Сегодня, 19:12: шарик катится с горки, ответ 15 на вопрос о средней скорости между секундой 1 и секундой 4 неверен, и приложение говорит почему: это метры, их надо поделить на секунды. Завтра, 08:05: тот же вопрос, но про секунду 2 и секунду 5." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/ru/pair-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/pair-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/pair-dark.webp"><img src="docs/media/readme/ru/pair-light.webp" alt="Два настоящих экрана Crastum. Сегодня, 19:12: шарик катится с горки, ответ 15 на вопрос о средней скорости между секундой 1 и секундой 4 неверен, и приложение говорит почему: это метры, их надо поделить на секунды. Завтра, 08:05: тот же вопрос, но про секунду 2 и секунду 5." width="100%"></picture></p>
 
 <sub>Два настоящих экрана одного ученика. Второй вопрос ещё открыт: он ждёт в конце страницы.</sub>
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/ru/window-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/window-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/window-dark.webp"><img src="docs/media/readme/ru/window-light.webp" alt="Окно Crastum с шестью номерами. В боковой панели: 1 Новая тема, 4 Повторение, 5 План обучения, 6 папка «Контрольная», осталось 10 дней. В уроке о градиентном спуске: 2 кривая с шариком, который можно двигать, 3 ход заданий." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/ru/window-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/window-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/window-dark.webp"><img src="docs/media/readme/ru/window-light.webp" alt="Окно Crastum с шестью номерами. В боковой панели: 1 Новая тема, 4 Повторение, 5 План обучения, 6 папка «Контрольная», осталось 10 дней. В уроке о градиентном спуске: 2 кривая с шариком, который можно двигать, 3 ход заданий." width="100%"></picture></p>
 
 1. [**Спросить**](#1-вечером-вы-спрашиваете) о чём угодно, своими словами.
 2. [**Подвигать**](#2-двигаете-модель-пока-не-станет-ясно) модель, пока не станет ясно.
@@ -23,13 +23,13 @@
 
 Подключите Claude Code, Codex CLI, Gemini CLI, Ollama или API-ключ и спрашивайте на том языке, на котором думаете. Одна величина сохраняет один цвет в тексте, в формуле и на графике.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/ru/chat-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/chat-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/chat-dark.webp"><img src="docs/media/readme/ru/chat-light.webp" alt="Вопрос о тормозном пути и ответ: скорость бирюзовая, а путь оранжевый в предложении, в формуле и на графике." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/ru/chat-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/chat-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/chat-dark.webp"><img src="docs/media/readme/ru/chat-light.webp" alt="Вопрос о тормозном пути и ответ: скорость бирюзовая, а путь оранжевый в предложении, в формуле и на графике." width="100%"></picture></p>
 
 ## 2. Двигаете модель, пока не станет ясно
 
 ИИ ещё не подключён? Внутри уже есть 31 урок и 3D-лаборатория, и в каждом есть модель, которую двигают рукой. В настольном приложении им не нужны ни аккаунт, ни ключ, ни сеть. **[Сначала угадайте наклон](https://mountain-beaver.github.io/crastum/?route=course/derivative)**: урок откроется в браузере сразу на первом вопросе.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/ru/models-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/models-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/models-dark.webp"><img src="docs/media/readme/ru/models-light.webp" alt="Десять моделей приложения: синус как колесо обозрения, цилиндр и секущая плоскость, производная, градиентный спуск, парабола, наклон прямой, гармонические колебания, закон Ома, двоичный поиск и степени двойки." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/ru/models-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/models-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/models-dark.webp"><img src="docs/media/readme/ru/models-light.webp" alt="Десять моделей приложения: синус как колесо обозрения, цилиндр и секущая плоскость, производная, градиентный спуск, парабола, наклон прямой, гармонические колебания, закон Ома, двоичный поиск и степени двойки." width="100%"></picture></p>
 
 ## 3. Отвечаете сами
 
@@ -39,7 +39,7 @@
 
 Ошибка возвращается на следующий день. Задание, решённое без помощи, каждый раз ждёт дольше.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/ru/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/strip-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/strip-dark.svg"><img src="docs/media/readme/ru/strip-light.svg" alt="Когда возвращалось одно задание: ошибка 23 декабря, затем 24 декабря, 26 декабря, 5 января, 5 февраля и 2 мая." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/ru/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/strip-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/strip-dark.svg"><img src="docs/media/readme/ru/strip-light.svg" alt="Когда возвращалось одно задание: ошибка 23 декабря, затем 24 декабря, 26 декабря, 5 января, 5 февраля и 2 мая." width="100%"></picture></p>
 
 <sub>Даты, которые приложение назначило одному настоящему заданию: одна ошибка, потом каждый раз верный ответ. Расписание считает FSRS-6.</sub>
 
@@ -47,13 +47,13 @@
 
 Следующий шаг выбирают ваши ответы, и план говорит почему.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/ru/plan-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/plan-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/plan-dark.webp"><img src="docs/media/readme/ru/plan-light.webp" alt="План обучения. Следующая тема: Сдвиг параболы, и причина: разберём, где возникла ошибка." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/ru/plan-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/plan-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/plan-dark.webp"><img src="docs/media/readme/ru/plan-light.webp" alt="План обучения. Следующая тема: Сдвиг параболы, и причина: разберём, где возникла ошибка." width="100%"></picture></p>
 
 ## 6. Перед контрольной повторения ближе
 
 Соберите темы в папку и укажите дату контрольной. Ни одно повторение не назначается позже, чем за день до неё.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/ru/folder-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/folder-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/folder-dark.webp"><img src="docs/media/readme/ru/folder-light.webp" alt="Папка «Контрольная»: осталось 10 дней, держатся 2 навыка из 4, остальное вернётся до контрольной." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/ru/folder-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/ru/folder-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/ru/folder-dark.webp"><img src="docs/media/readme/ru/folder-light.webp" alt="Папка «Контрольная»: осталось 10 дней, держатся 2 навыка из 4, остальное вернётся до контрольной." width="100%"></picture></p>
 
 ## Характеристики
 

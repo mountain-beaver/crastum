@@ -17,7 +17,9 @@ def pic(l, name, alt, width=' width="100%"'):
     d = R / "d/assets" / l; ext = "svg" if (d / f"{name}-light.svg").exists() else "webp"; a = f"assets/{l}/"
     need = [f"{name}-{t}.{ext}" for t in ("light", "dark")]; phone = (d / f"{name}-phone-light.{ext}").exists()
     assert all((d / n).exists() for n in need), (l, name); s = ""
-    if phone: s = f'<source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="{a}{name}-phone-dark.{ext}"><source media="(max-width: 600px)" srcset="{a}{name}-phone-light.{ext}">'
+    # No space in the phone query: when the reader picks a theme on GitHub, its script finds "prefers-color-scheme: dark"
+    # and replaces the whole media, max-width included, so a desktop would get the phone picture.
+    if phone: s = f'<source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="{a}{name}-phone-dark.{ext}"><source media="(max-width: 600px)" srcset="{a}{name}-phone-light.{ext}">'
     return f'<picture>{s}<source media="(prefers-color-scheme: dark)" srcset="{a}{name}-dark.{ext}"><img src="{a}{name}-light.{ext}" alt="{alt}"{width}></picture>'
 def page(v, t, name):
     exe = glob.glob("/nix/store/*-cmark-gfm-0.29.0.gfm.13/bin/cmark-gfm")[0]

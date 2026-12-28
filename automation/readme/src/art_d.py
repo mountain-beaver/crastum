@@ -25,7 +25,7 @@ def plates(t, th):
     keep(f"title-{th}", svg(940, 142, b, label))
     z = min(fit(t, one, range(20, 14, -1), 360, 500, -.01), fit(t, two, range(20, 14, -1), 360, 600, -.01))
     b = mark(-6, -3, 66, c["ink"]) + t(60, 49, T["brand"], 62, c["ink"], 600, tr=-.05) + t(0, 96, one, z, c["muted"], 500, tr=-.01) + t(0, 96 + z * 1.32, two, z, c["ink"], 600, tr=-.01)
-    keep(f"title-phone-{th}", svg(360, 132, b, label))
+    keep(f"title-phone-{th}", svg(360, 132, f'<path fill="{PAGE[th]}" d="M0 0H360V132H0z"/>' + b, label))
     room = 346                                           # both buttons stand in one row of a phone
     for z in (17, 16, 15, 14):
         ws = {k: round(t.width(T[k], z, 600, -.01) + 2 * (z + 3)) for k in ("demo", "download")}
@@ -52,7 +52,7 @@ def screens(s, th):
     h = P["pair-desk"]["h"] - 2; z = SIZE["pair"]; zp = SIZE["pair-phone"]
     put("pair", 1084, h + 44, lab(2, 0, T["a_left"], z) + lab(556, 0, T["a_right"], z, c["sun"]) + cut("miss-desk-dark", 0, 44, 530, h, edge=ed) + cut("next-desk-light", 554, 44, 530, h, edge=el))
     q = P["pair-phone"]; k = 390 / q["w"]; h1 = (q["h"] - 52) * k - 2; top = q["top"] - 6; h2 = (q["end"] - top + 18) * k
-    put("pair-phone", 390, 34 + h1 + 28 + 34 + h2, lab(1, 0, T["a_left"], zp) + cut("miss-phone-dark", 0, 34, 390, h1, 52, k, ed) + lab(1, h1 + 62, T["a_right"], zp, c["sun"]) + cut("next-phone-light", 0, h1 + 96, 390, h2, top, k, el))
+    put("pair-phone", 390, 34 + h1 + 28 + 34 + h2, f'<div class=a style="inset:0;background:{PAGE[th]}"></div>' + lab(1, 0, T["a_left"], zp) + cut("miss-phone-dark", 0, 34, 390, h1, 52, k, ed) + lab(1, h1 + 62, T["a_right"], zp, c["sun"]) + cut("next-phone-light", 0, h1 + 96, 390, h2, top, k, el))
     # rooms of the app, cut under the last whole thing
     for name, tag, w, cy, pad in (("chat", "chat", 940, 52, 9), ("chat-phone", "chat-phone", 390, 56, 14), ("plan", "plan-desk", 900, 48, 20), ("plan-phone", "plan-phone", 390, 48, 14), ("folder", "folder-desk", 900, P["folder-desk-top"] - 26, 17), ("folder-phone", "folder-phone", 390, P["folder-phone-top"] - 22, 18)):
         h = P[tag] + pad - cy; put(name, w, h, cut(f"{tag}-{th}", 0, 0, w, h, cy, edge=e))

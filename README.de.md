@@ -1,16 +1,16 @@
 <sub><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a></sub>
 
-<h1><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/de/title-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/de/title-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/title-dark.svg"><img src="docs/media/readme/de/title-light.svg" alt="Crastum. Frag. Probier. Antworte. Morgen fragt er dich wieder." width="100%"></picture></h1>
+<h1><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/de/title-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/de/title-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/title-dark.svg"><img src="docs/media/readme/de/title-light.svg" alt="Crastum. Frag. Probier. Antworte. Morgen fragt er dich wieder." width="100%"></picture></h1>
 
 **Ein kostenloser KI-Tutor für Linux, macOS und Windows.** Er erklärt mit der KI, die du schon nutzt. Dann prüft er, ob du es auch selbst kannst.
 
 <a href="https://mountain-beaver.github.io/crastum/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/demo-dark.svg"><img src="docs/media/readme/de/demo-light.svg" alt="Im Browser testen"></picture></a>&nbsp; <a href="#installation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/download-dark.svg"><img src="docs/media/readme/de/download-light.svg" alt="Download"></picture></a>
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/de/pair-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/pair-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/pair-dark.webp"><img src="docs/media/readme/de/pair-light.webp" alt="Zwei echte Bildschirme von Crastum. Heute, 19:12: Eine Kugel rollt eine Rampe hinab. Die Antwort 15 für die Durchschnittsgeschwindigkeit zwischen Sekunde 1 und Sekunde 4 ist falsch, und die App sagt, warum: Das sind die Meter, teile sie durch die Sekunden. Morgen, 08:05: Dieselbe Frage zielt auf Sekunde 2 und Sekunde 5." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/de/pair-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/pair-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/pair-dark.webp"><img src="docs/media/readme/de/pair-light.webp" alt="Zwei echte Bildschirme von Crastum. Heute, 19:12: Eine Kugel rollt eine Rampe hinab. Die Antwort 15 für die Durchschnittsgeschwindigkeit zwischen Sekunde 1 und Sekunde 4 ist falsch, und die App sagt, warum: Das sind die Meter, teile sie durch die Sekunden. Morgen, 08:05: Dieselbe Frage zielt auf Sekunde 2 und Sekunde 5." width="100%"></picture></p>
 
 <sub>Zwei echte Bildschirme derselben Person. Die zweite Frage ist noch offen: Sie wartet am Ende dieser Seite.</sub>
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/de/window-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/window-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/window-dark.webp"><img src="docs/media/readme/de/window-light.webp" alt="Das Fenster von Crastum mit sechs nummerierten Teilen. In der Seitenleiste: 1 Neues Thema, 4 Wiederholen, 5 Plan, 6 ein Ordner namens Analysis-Test, noch 10 Tage. In der Lektion über den Gradientenabstieg: 2 die Kurve mit einer Kugel, die du bewegen kannst, 3 der Fortschritt bei den Aufgaben." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/de/window-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/window-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/window-dark.webp"><img src="docs/media/readme/de/window-light.webp" alt="Das Fenster von Crastum mit sechs nummerierten Teilen. In der Seitenleiste: 1 Neues Thema, 4 Wiederholen, 5 Plan, 6 ein Ordner namens Analysis-Test, noch 10 Tage. In der Lektion über den Gradientenabstieg: 2 die Kurve mit einer Kugel, die du bewegen kannst, 3 der Fortschritt bei den Aufgaben." width="100%"></picture></p>
 
 1. [**Frag**](#1-abends-fragst-du) nach allem, in deinen eigenen Worten.
 2. [**Beweg**](#2-du-bewegst-es-bis-es-sinn-ergibt) das Modell, bis es Sinn ergibt.
@@ -23,13 +23,13 @@
 
 Verbinde Claude Code, Codex CLI, Gemini CLI, Ollama oder einen API-Schlüssel und frag in der Sprache, in der du denkst. Eine Größe behält eine Farbe: im Text, in der Formel und im Graphen.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/de/chat-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/chat-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/chat-dark.webp"><img src="docs/media/readme/de/chat-light.webp" alt="Eine Frage zum Bremsweg und die Antwort: Die Geschwindigkeit ist im Satz, in der Formel und im Graphen blaugrün, der Weg orange." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/de/chat-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/chat-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/chat-dark.webp"><img src="docs/media/readme/de/chat-light.webp" alt="Eine Frage zum Bremsweg und die Antwort: Die Geschwindigkeit ist im Satz, in der Formel und im Graphen blaugrün, der Weg orange." width="100%"></picture></p>
 
 ## 2. Du bewegst es, bis es Sinn ergibt
 
 Noch keine KI? 31 Lektionen und ein 3D-Labor sind schon eingebaut, jeweils mit einem Modell, das du selbst bewegst. In der Desktop-App brauchen sie kein Konto, keinen Schlüssel und kein Netz. **[Rate zuerst die Steigung](https://mountain-beaver.github.io/crastum/?route=course/derivative)**: Die Lektion öffnet sich im Browser gleich bei der ersten Frage.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/de/models-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/models-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/models-dark.webp"><img src="docs/media/readme/de/models-light.webp" alt="Zehn Modelle der App: der Sinus als Riesenrad, ein von einer Ebene geschnittener Zylinder, Ableitung, Gradientenabstieg, Parabel, Steigung, harmonische Schwingung, ohmsches Gesetz, binäre Suche und Zweierpotenzen." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/de/models-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/models-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/models-dark.webp"><img src="docs/media/readme/de/models-light.webp" alt="Zehn Modelle der App: der Sinus als Riesenrad, ein von einer Ebene geschnittener Zylinder, Ableitung, Gradientenabstieg, Parabel, Steigung, harmonische Schwingung, ohmsches Gesetz, binäre Suche und Zweierpotenzen." width="100%"></picture></p>
 
 ## 3. Du antwortest allein
 
@@ -39,7 +39,7 @@ Eine Lektion bringt ihre eigenen Aufgaben mit. Ein Gespräch gibt dir eine bis d
 
 Ein Fehler ist am nächsten Tag fällig. Eine Aufgabe, die du ohne Hilfe löst, wartet jedes Mal länger.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/de/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/de/strip-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/strip-dark.svg"><img src="docs/media/readme/de/strip-light.svg" alt="Wann eine Aufgabe wiederkam: am 23. Dezember falsch beantwortet, dann am 24. Dezember, 26. Dezember, 5. Januar, 5. Februar und 2. Mai." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/de/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/de/strip-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/strip-dark.svg"><img src="docs/media/readme/de/strip-light.svg" alt="Wann eine Aufgabe wiederkam: am 23. Dezember falsch beantwortet, dann am 24. Dezember, 26. Dezember, 5. Januar, 5. Februar und 2. Mai." width="100%"></picture></p>
 
 <sub>Termine, die die App einer echten Aufgabe gegeben hat: einmal falsch, danach bei jeder Wiederkehr richtig beantwortet. Den Zeitplan berechnet FSRS-6.</sub>
 
@@ -47,13 +47,13 @@ Ein Fehler ist am nächsten Tag fällig. Eine Aufgabe, die du ohne Hilfe löst, 
 
 Deine Antworten bestimmen den nächsten Schritt, und der Plan sagt, warum.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/de/plan-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/plan-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/plan-dark.webp"><img src="docs/media/readme/de/plan-light.webp" alt="Ein Lernplan. Das nächste Thema ist „Eine Parabel verschieben“, mit der Begründung: Sehen wir uns an, wo du hängengeblieben bist." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/de/plan-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/plan-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/plan-dark.webp"><img src="docs/media/readme/de/plan-light.webp" alt="Ein Lernplan. Das nächste Thema ist „Eine Parabel verschieben“, mit der Begründung: Sehen wir uns an, wo du hängengeblieben bist." width="100%"></picture></p>
 
 ## 6. Vor der Prüfung wiederholst du früher
 
 Leg Themen in einen Ordner und gib ihm einen Prüfungstermin. Keine Wiederholung wird später als auf den Tag davor gelegt.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/de/folder-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/folder-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/folder-dark.webp"><img src="docs/media/readme/de/folder-light.webp" alt="Ein Ordner namens Analysis-Test: noch 10 Tage, 2 von 4 Fähigkeiten sind sicher, der Rest kommt vor der Prüfung noch einmal." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/de/folder-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/de/folder-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/de/folder-dark.webp"><img src="docs/media/readme/de/folder-light.webp" alt="Ein Ordner namens Analysis-Test: noch 10 Tage, 2 von 4 Fähigkeiten sind sicher, der Rest kommt vor der Prüfung noch einmal." width="100%"></picture></p>
 
 ## Technische Daten
 

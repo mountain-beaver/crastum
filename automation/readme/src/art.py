@@ -19,6 +19,7 @@ if os.environ.get("README_ONLY_LIB"): SHOTS = RAW / f"d-{os.environ.get('SHOTS_L
 T = json.loads((Path(os.environ.get("README_TEXT", R / "src/text")) / f"{LANG}.json").read_text())
 C = {"dark": dict(ink="#F5F5F5", text="#DEDEDE", muted="#A1A1A1", line="#323235", bg="#050506", card="#121214", mint="#3FE0C5", sun="#FFB03B", violet="#B79CFF", bad="#FF9C85", btn="#F5F5F5", btnt="#111113", edge="rgba(255,255,255,.16)"),
      "light": dict(ink="#191919", text="#262626", muted="#5E5E61", line="#DADADC", bg="#FFFFFF", card="#FAFAFA", mint="#076C60", sun="#8A4B00", violet="#6A41CF", bad="#BB3518", btn="#191919", btnt="#FFFFFF", edge="rgba(0,0,0,.16)")}
+PAGE = {"dark": "#0D1117", "light": "#FFFFFF"}   # GitHub's page. Phone pictures are opaque: they follow the system theme, not the one chosen on GitHub
 MARK = "M5.900 16.000A12.5 12.5 0 0 1 27.392 7.317L23.435 11.137A7 7 0 0 0 11.400 16.000ZM24.592 24.683A12.5 12.5 0 0 1 3.100 16.000L8.600 16.000A7 7 0 0 0 20.635 20.863Z"
 
 class Type:
@@ -105,7 +106,7 @@ def strip(t, th, keep=lambda n, s: save("shared", n, s), lift=0):
     for i, (yy, (d, g)) in enumerate(zip(ys, S)):
         b += (f'<circle cx="15" cy="{yy}" r="12" fill="{c["bad"]}"/><path d="M11 {yy-4}l8 8m0-8l-8 8" stroke="{c["bg"]}" stroke-width="2.4" stroke-linecap="round"/>' if i == 0 else f'<circle cx="15" cy="{yy}" r="8" fill="{c["mint"]}"/>')
         b += t(44, yy + 6, d, 18, c["ink"], 600, tr=-.01) + t(130, yy + 6, g, 17, c["bad"] if i == 0 else c["muted"], 500)
-    keep(f"strip-phone-{th}", svg(360, 300, b, label))
+    keep(f"strip-phone-{th}", svg(360, 300, f'<path fill="{PAGE[th]}" d="M0 0H360V300H0z"/>' + b, label))
 
 # ------------------------------------------------------------------ rasters: real screens, cropped and framed
 class Sheet:

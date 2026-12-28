@@ -1,16 +1,16 @@
 <sub><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.de.md">Deutsch</a> · <b>Español</b> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a></sub>
 
-<h1><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/es/title-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/es/title-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/title-dark.svg"><img src="docs/media/readme/es/title-light.svg" alt="Crastum. Pregunta. Mueve. Responde. Mañana vuelve a preguntarte." width="100%"></picture></h1>
+<h1><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/es/title-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/es/title-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/title-dark.svg"><img src="docs/media/readme/es/title-light.svg" alt="Crastum. Pregunta. Mueve. Responde. Mañana vuelve a preguntarte." width="100%"></picture></h1>
 
 **Un tutor de IA gratuito para Linux, macOS y Windows.** Explica con la IA que ya usas y después comprueba que puedes hacerlo por tu cuenta.
 
 <a href="https://mountain-beaver.github.io/crastum/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/demo-dark.svg"><img src="docs/media/readme/es/demo-light.svg" alt="Abrir en el navegador"></picture></a>&nbsp; <a href="#instalar"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/download-dark.svg"><img src="docs/media/readme/es/download-light.svg" alt="Descargar"></picture></a>
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/es/pair-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/pair-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/pair-dark.webp"><img src="docs/media/readme/es/pair-light.webp" alt="Dos pantallas reales de Crastum. Hoy, 19:12: una bola rueda por una rampa, la respuesta 15 para la velocidad media entre el segundo 1 y el segundo 4 es incorrecta y la app dice por qué: eso son los metros, hay que dividirlos entre los segundos. Mañana, 08:05: la misma pregunta, ahora sobre el segundo 2 y el segundo 5." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/es/pair-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/pair-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/pair-dark.webp"><img src="docs/media/readme/es/pair-light.webp" alt="Dos pantallas reales de Crastum. Hoy, 19:12: una bola rueda por una rampa, la respuesta 15 para la velocidad media entre el segundo 1 y el segundo 4 es incorrecta y la app dice por qué: eso son los metros, hay que dividirlos entre los segundos. Mañana, 08:05: la misma pregunta, ahora sobre el segundo 2 y el segundo 5." width="100%"></picture></p>
 
 <sub>Dos pantallas reales de la misma persona. La segunda pregunta sigue abierta: te espera al final de esta página.</sub>
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/es/window-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/window-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/window-dark.webp"><img src="docs/media/readme/es/window-light.webp" alt="La ventana de Crastum con seis partes numeradas. En la barra lateral: 1 Nuevo tema, 4 Repaso, 5 Plan, 6 una carpeta llamada «Examen de cálculo» a la que le quedan 10 días. En la lección sobre el descenso de gradiente: 2 la curva con una bola que puedes mover, 3 el avance de los ejercicios." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/es/window-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/window-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/window-dark.webp"><img src="docs/media/readme/es/window-light.webp" alt="La ventana de Crastum con seis partes numeradas. En la barra lateral: 1 Nuevo tema, 4 Repaso, 5 Plan, 6 una carpeta llamada «Examen de cálculo» a la que le quedan 10 días. En la lección sobre el descenso de gradiente: 2 la curva con una bola que puedes mover, 3 el avance de los ejercicios." width="100%"></picture></p>
 
 1. [**Pregunta**](#1-por-la-tarde-preguntas) lo que quieras, con tus palabras.
 2. [**Mueve**](#2-mueves-el-modelo-hasta-entenderlo) el modelo hasta entenderlo.
@@ -23,13 +23,13 @@
 
 Conecta Claude Code, Codex CLI, Gemini CLI, Ollama o una clave API y pregunta en el idioma en el que piensas. Cada magnitud mantiene su color en el texto, en la fórmula y en la gráfica.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/es/chat-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/chat-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/chat-dark.webp"><img src="docs/media/readme/es/chat-light.webp" alt="Una pregunta sobre la distancia de frenado y la respuesta: la velocidad va en verde azulado y la distancia en naranja, en la frase, en la fórmula y en la gráfica." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/es/chat-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/chat-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/chat-dark.webp"><img src="docs/media/readme/es/chat-light.webp" alt="Una pregunta sobre la distancia de frenado y la respuesta: la velocidad va en verde azulado y la distancia en naranja, en la frase, en la fórmula y en la gráfica." width="100%"></picture></p>
 
 ## 2. Mueves el modelo hasta entenderlo
 
 ¿Aún sin IA? Vienen integradas 31 lecciones y un laboratorio 3D, cada uno con un modelo que mueves a mano. En la app de escritorio no necesitan cuenta, clave ni red. **[Adivina primero la pendiente](https://mountain-beaver.github.io/crastum/?route=course/derivative)**: la lección se abre en el navegador en su primera pregunta.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/es/models-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/models-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/models-dark.webp"><img src="docs/media/readme/es/models-light.webp" alt="Diez modelos de la app: el seno como una rueda gigante, un cilindro cortado por un plano, derivada, descenso de gradiente, parábola, pendiente, movimiento armónico, ley de Ohm, búsqueda binaria y potencias de dos." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/es/models-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/models-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/models-dark.webp"><img src="docs/media/readme/es/models-light.webp" alt="Diez modelos de la app: el seno como una rueda gigante, un cilindro cortado por un plano, derivada, descenso de gradiente, parábola, pendiente, movimiento armónico, ley de Ohm, búsqueda binaria y potencias de dos." width="100%"></picture></p>
 
 ## 3. Respondes sin ayuda
 
@@ -39,7 +39,7 @@ Cada lección trae sus ejercicios. Una conversación te da de uno a tres, creado
 
 Si fallas un ejercicio, toca de nuevo al día siguiente. El que resuelves sin ayuda espera cada vez más.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/es/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/es/strip-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/strip-dark.svg"><img src="docs/media/readme/es/strip-light.svg" alt="Cuándo volvió un mismo ejercicio: fallado el 23 de diciembre, y después el 24 de diciembre, el 26 de diciembre, el 5 de enero, el 5 de febrero y el 2 de mayo." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/es/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/es/strip-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/strip-dark.svg"><img src="docs/media/readme/es/strip-light.svg" alt="Cuándo volvió un mismo ejercicio: fallado el 23 de diciembre, y después el 24 de diciembre, el 26 de diciembre, el 5 de enero, el 5 de febrero y el 2 de mayo." width="100%"></picture></p>
 
 <sub>Las fechas que la app dio a un ejercicio real: un fallo y luego una respuesta correcta cada vez que volvió. El calendario es FSRS-6.</sub>
 
@@ -47,13 +47,13 @@ Si fallas un ejercicio, toca de nuevo al día siguiente. El que resuelves sin ay
 
 Tus respuestas eligen el siguiente paso, y el plan dice por qué.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/es/plan-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/plan-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/plan-dark.webp"><img src="docs/media/readme/es/plan-light.webp" alt="Un plan de estudio. El siguiente tema es «Trasladar una parábola», con el motivo: «Repasemos la parte que te costó»." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/es/plan-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/plan-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/plan-dark.webp"><img src="docs/media/readme/es/plan-light.webp" alt="Un plan de estudio. El siguiente tema es «Trasladar una parábola», con el motivo: «Repasemos la parte que te costó»." width="100%"></picture></p>
 
 ## 6. Antes del examen, los repasos se adelantan
 
 Reúne temas en una carpeta y ponle la fecha del examen. Ningún repaso se programa más tarde que el día anterior.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/es/folder-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/folder-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/folder-dark.webp"><img src="docs/media/readme/es/folder-light.webp" alt="Una carpeta llamada «Examen de cálculo»: quedan 10 días, habilidades afianzadas: 2 de 4, las demás vuelven antes del examen." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/es/folder-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/es/folder-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/es/folder-dark.webp"><img src="docs/media/readme/es/folder-light.webp" alt="Una carpeta llamada «Examen de cálculo»: quedan 10 días, habilidades afianzadas: 2 de 4, las demás vuelven antes del examen." width="100%"></picture></p>
 
 ## Especificaciones
 

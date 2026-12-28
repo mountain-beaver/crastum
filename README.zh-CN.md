@@ -1,16 +1,16 @@
 <sub><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <b>简体中文</b></sub>
 
-<h1><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/title-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/title-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/title-dark.svg"><img src="docs/media/readme/zh-CN/title-light.svg" alt="Crastum。问一问。动一动。答一答。明天，它再考你。" width="100%"></picture></h1>
+<h1><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/title-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/title-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/title-dark.svg"><img src="docs/media/readme/zh-CN/title-light.svg" alt="Crastum。问一问。动一动。答一答。明天，它再考你。" width="100%"></picture></h1>
 
 **一款免费的 AI 导师，支持 Linux、macOS 和 Windows。** 它借助你已经在用的 AI 讲解，然后检查你能不能自己做出来。
 
 <a href="https://mountain-beaver.github.io/crastum/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/demo-dark.svg"><img src="docs/media/readme/zh-CN/demo-light.svg" alt="在浏览器中试用"></picture></a>&nbsp; <a href="#安装"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/download-dark.svg"><img src="docs/media/readme/zh-CN/download-light.svg" alt="下载"></picture></a>
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/pair-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/pair-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/pair-dark.webp"><img src="docs/media/readme/zh-CN/pair-light.webp" alt="Crastum 的两个真实画面。今天 19:12：小球沿斜坡滚下，求第 1 秒到第 4 秒之间的平均速度，答案 15 是错的，应用说明了原因：这是米数，要除以秒数。明天 08:05：同一个问题，改问第 2 秒和第 5 秒。" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/pair-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/pair-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/pair-dark.webp"><img src="docs/media/readme/zh-CN/pair-light.webp" alt="Crastum 的两个真实画面。今天 19:12：小球沿斜坡滚下，求第 1 秒到第 4 秒之间的平均速度，答案 15 是错的，应用说明了原因：这是米数，要除以秒数。明天 08:05：同一个问题，改问第 2 秒和第 5 秒。" width="100%"></picture></p>
 
 <sub>同一位学习者的两个真实画面。第二个问题还没有作答：它在本页末尾等你。</sub>
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/window-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/window-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/window-dark.webp"><img src="docs/media/readme/zh-CN/window-light.webp" alt="Crastum 窗口，标有六个编号。侧边栏中：1 是 New topic，4 是 Review，5 是 Plan，6 是名为“Calculus test”、还剩 10 天的文件夹。梯度下降课程中：2 是带可拖动小球的曲线，3 是练习题进度。" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/window-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/window-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/window-dark.webp"><img src="docs/media/readme/zh-CN/window-light.webp" alt="Crastum 窗口，标有六个编号。侧边栏中：1 是 New topic，4 是 Review，5 是 Plan，6 是名为“Calculus test”、还剩 10 天的文件夹。梯度下降课程中：2 是带可拖动小球的曲线，3 是练习题进度。" width="100%"></picture></p>
 
 1. [**提问**](#1-晚上你来提问)：什么都能问，用你自己的话。
 2. [**动手**](#2-动手拖一拖直到想明白)：拖动模型，直到想明白。
@@ -23,13 +23,13 @@
 
 接入 Claude Code、Codex CLI、Gemini CLI、Ollama 或 API 密钥，用你思考时所用的语言提问。同一个量在文字、公式和图像里始终是同一种颜色。
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/chat-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/chat-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/chat-dark.webp"><img src="docs/media/readme/zh-CN/chat-light.webp" alt="一个关于刹车距离的问题和回答：在句子、公式和图像中，速度都是青色，距离都是橙色。" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/chat-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/chat-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/chat-dark.webp"><img src="docs/media/readme/zh-CN/chat-light.webp" alt="一个关于刹车距离的问题和回答：在句子、公式和图像中，速度都是青色，距离都是橙色。" width="100%"></picture></p>
 
 ## 2. 动手拖一拖，直到想明白
 
 还没有接入 AI？应用内置 31 节课和一个 3D 实验室，每一个都带有可以亲手拖动的模型。在桌面应用里使用它们，无需账号、无需密钥，也无需联网。**[先猜一猜斜率](https://mountain-beaver.github.io/crastum/?route=course/derivative)**：这节课会在浏览器中直接打开第一个问题。
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/models-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/models-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/models-dark.webp"><img src="docs/media/readme/zh-CN/models-light.webp" alt="应用里的其中十个模型：像摩天轮一样的正弦、被平面截开的圆柱、导数、梯度下降、抛物线、斜率、简谐运动、欧姆定律、二分查找和 2 的幂。" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/models-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/models-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/models-dark.webp"><img src="docs/media/readme/zh-CN/models-light.webp" alt="应用里的其中十个模型：像摩天轮一样的正弦、被平面截开的圆柱、导数、梯度下降、抛物线、斜率、简谐运动、欧姆定律、二分查找和 2 的幂。" width="100%"></picture></p>
 
 ## 3. 自己作答
 
@@ -39,7 +39,7 @@
 
 答错的题第二天到期。不靠帮助做对的题，间隔一次比一次长。
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/strip-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/strip-dark.svg"><img src="docs/media/readme/zh-CN/strip-light.svg" alt="同一道题回来的时间：12 月 23 日答错，之后是 12 月 24 日、12 月 26 日、1 月 5 日、2 月 5 日和 5 月 2 日。" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/strip-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/strip-dark.svg"><img src="docs/media/readme/zh-CN/strip-light.svg" alt="同一道题回来的时间：12 月 23 日答错，之后是 12 月 24 日、12 月 26 日、1 月 5 日、2 月 5 日和 5 月 2 日。" width="100%"></picture></p>
 
 <sub>应用给一道真实题目安排的日期：先答错一次，之后每次回来都答对。排期使用 FSRS-6。</sub>
 
@@ -47,13 +47,13 @@
 
 下一步由你的答案决定，计划会说明理由。
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/plan-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/plan-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/plan-dark.webp"><img src="docs/media/readme/zh-CN/plan-light.webp" alt="一份学习计划。下一个主题是 Shifting a parabola（抛物线平移），理由是：一起过一遍把你难住的那部分。" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/plan-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/plan-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/plan-dark.webp"><img src="docs/media/readme/zh-CN/plan-light.webp" alt="一份学习计划。下一个主题是 Shifting a parabola（抛物线平移），理由是：一起过一遍把你难住的那部分。" width="100%"></picture></p>
 
 ## 6. 考试之前，复习提前
 
 把主题放进文件夹，再给文件夹定一个考试日期。所有复习最晚排在考试前一天。
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/folder-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/folder-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/folder-dark.webp"><img src="docs/media/readme/zh-CN/folder-light.webp" alt="名为“Calculus test”的文件夹：还剩 10 天，4 项技能中有 2 项记得牢，其余会在考试前再次出现。" width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/zh-CN/folder-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/zh-CN/folder-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/zh-CN/folder-dark.webp"><img src="docs/media/readme/zh-CN/folder-light.webp" alt="名为“Calculus test”的文件夹：还剩 10 天，4 项技能中有 2 项记得牢，其余会在考试前再次出现。" width="100%"></picture></p>
 
 ## 规格
 

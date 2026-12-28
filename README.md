@@ -1,16 +1,16 @@
 <sub><b>English</b> · <a href="README.ru.md">Русский</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a></sub>
 
-<h1><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/en/title-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/en/title-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/title-dark.svg"><img src="docs/media/readme/en/title-light.svg" alt="Crastum. Ask it. Move it. Answer it. Tomorrow it asks you again." width="100%"></picture></h1>
+<h1><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/en/title-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/en/title-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/title-dark.svg"><img src="docs/media/readme/en/title-light.svg" alt="Crastum. Ask it. Move it. Answer it. Tomorrow it asks you again." width="100%"></picture></h1>
 
 **A free AI tutor for Linux, macOS and Windows.** It explains with the AI you already use, then checks that you can do it yourself.
 
 <a href="https://mountain-beaver.github.io/crastum/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/demo-dark.svg"><img src="docs/media/readme/en/demo-light.svg" alt="Try it in the browser"></picture></a>&nbsp; <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/download-dark.svg"><img src="docs/media/readme/en/download-light.svg" alt="Download"></picture></a>
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/en/pair-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/pair-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/pair-dark.webp"><img src="docs/media/readme/en/pair-light.webp" alt="Two real screens of Crastum. Today, 19:12: a ball rolls down a ramp, the answer 15 for the average speed between second 1 and second 4 is wrong, and the app says why: these are the metres, divide them by the seconds. Tomorrow, 08:05: the same question asks about second 2 and second 5." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/en/pair-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/pair-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/pair-dark.webp"><img src="docs/media/readme/en/pair-light.webp" alt="Two real screens of Crastum. Today, 19:12: a ball rolls down a ramp, the answer 15 for the average speed between second 1 and second 4 is wrong, and the app says why: these are the metres, divide them by the seconds. Tomorrow, 08:05: the same question asks about second 2 and second 5." width="100%"></picture></p>
 
 <sub>Two real screens of one learner. The second question is still open: it waits at the end of this page.</sub>
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/en/window-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/window-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/window-dark.webp"><img src="docs/media/readme/en/window-light.webp" alt="The Crastum window with six numbered parts. In the sidebar: 1 New topic, 4 Review, 5 Plan, 6 a folder called Calculus test with 10 days left. In the lesson about gradient descent: 2 the curve with a ball you can move, 3 the progress of the tasks." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/en/window-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/window-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/window-dark.webp"><img src="docs/media/readme/en/window-light.webp" alt="The Crastum window with six numbered parts. In the sidebar: 1 New topic, 4 Review, 5 Plan, 6 a folder called Calculus test with 10 days left. In the lesson about gradient descent: 2 the curve with a ball you can move, 3 the progress of the tasks." width="100%"></picture></p>
 
 1. [**Ask**](#1-in-the-evening-you-ask) anything, in your own words.
 2. [**Move**](#2-you-move-it-until-it-makes-sense) the model until it makes sense.
@@ -23,13 +23,13 @@
 
 Connect Claude Code, Codex CLI, Gemini CLI, Ollama or an API key, and ask in the language you think in. One quantity keeps one colour in the words, the formula and the graph.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/en/chat-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/chat-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/chat-dark.webp"><img src="docs/media/readme/en/chat-light.webp" alt="A question about braking distance and the answer: speed is teal and distance is orange in the sentence, in the formula and on the graph." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/en/chat-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/chat-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/chat-dark.webp"><img src="docs/media/readme/en/chat-light.webp" alt="A question about braking distance and the answer: speed is teal and distance is orange in the sentence, in the formula and on the graph." width="100%"></picture></p>
 
 ## 2. You move it until it makes sense
 
 No AI yet? Thirty-one lessons and a 3D lab are built in, each with a model you move by hand. In the desktop app they need no account, no key and no network. **[Guess the slope first](https://mountain-beaver.github.io/crastum/?route=course/derivative)**: this lesson opens in the browser on its first question.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/en/models-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/models-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/models-dark.webp"><img src="docs/media/readme/en/models-light.webp" alt="Ten models of the app: the sine as a Ferris wheel, a cylinder cut by a plane, derivative, gradient descent, parabola, slope, harmonic motion, Ohm's law, binary search and powers of two." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/en/models-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/models-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/models-dark.webp"><img src="docs/media/readme/en/models-light.webp" alt="Ten models of the app: the sine as a Ferris wheel, a cylinder cut by a plane, derivative, gradient descent, parabola, slope, harmonic motion, Ohm's law, binary search and powers of two." width="100%"></picture></p>
 
 ## 3. You answer on your own
 
@@ -39,7 +39,7 @@ A lesson brings its own tasks. A conversation gives you one to three, built from
 
 A miss is due the next day. A task you solve without help waits longer each time.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/en/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/en/strip-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/strip-dark.svg"><img src="docs/media/readme/en/strip-light.svg" alt="When one task came back: missed on 23 December, then 24 December, 26 December, 5 January, 5 February and 2 May." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/en/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/media/readme/en/strip-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/strip-dark.svg"><img src="docs/media/readme/en/strip-light.svg" alt="When one task came back: missed on 23 December, then 24 December, 26 December, 5 January, 5 February and 2 May." width="100%"></picture></p>
 
 <sub>Dates the app gave to one real task: missed once, then answered right every time it came back. The schedule is FSRS-6.</sub>
 
@@ -47,13 +47,13 @@ A miss is due the next day. A task you solve without help waits longer each time
 
 Your answers choose the next step, and the plan says why.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/en/plan-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/plan-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/plan-dark.webp"><img src="docs/media/readme/en/plan-light.webp" alt="A study plan. The next topic is Shifting a parabola, with the reason: let us go over the part that tripped you up." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/en/plan-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/plan-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/plan-dark.webp"><img src="docs/media/readme/en/plan-light.webp" alt="A study plan. The next topic is Shifting a parabola, with the reason: let us go over the part that tripped you up." width="100%"></picture></p>
 
 ## 6. Before the test it comes sooner
 
 Put topics into a folder and give it a test date. No review is planned later than the day before.
 
-<p><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/media/readme/en/folder-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/folder-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/folder-dark.webp"><img src="docs/media/readme/en/folder-light.webp" alt="A folder called Calculus test: 10 days left, 2 of 4 skills hold, the rest come back before the test." width="100%"></picture></p>
+<p><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="docs/media/readme/en/folder-phone-dark.webp"><source media="(max-width: 600px)" srcset="docs/media/readme/en/folder-phone-light.webp"><source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/en/folder-dark.webp"><img src="docs/media/readme/en/folder-light.webp" alt="A folder called Calculus test: 10 days left, 2 of 4 skills hold, the rest come back before the test." width="100%"></picture></p>
 
 ## Specification
 
