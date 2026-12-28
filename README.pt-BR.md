@@ -33,7 +33,7 @@ Ainda sem IA? Trinta e uma lições e um laboratório 3D já vêm no app, cada u
 
 ## 3. Você responde sozinho
 
-Cada lição traz as próprias tarefas. Uma conversa rende de uma a três, montadas com o que foi dito. Quando a resposta é exata, quem corrige é o app no seu computador, não a IA que ensinou você.
+Cada lição traz as próprias tarefas. Uma conversa rende de uma a três, montadas com o que foi dito. Quando a resposta é exata, quem corrige é o app no seu computador, não a IA que ensinou você. Uma explicação com as suas palavras vai para o modelo que você conectar: ele a compara com os pontos principais, e a opinião dele nunca altera suas revisões.
 
 ## 4. No dia seguinte, ele pergunta de novo
 
@@ -60,7 +60,7 @@ Junte tópicos em uma pasta e dê a ela uma data de prova. Nenhuma revisão é m
 <table>
 <tr><td><b>Roda em</b></td><td>Linux x86_64, macOS 12 ou mais recente, Windows</td></tr>
 <tr><td><b>Modelos</b></td><td>Claude Code, Codex CLI, Gemini CLI, Ollama, chaves de API ou nenhum</td></tr>
-<tr><td><b>Já vem com</b></td><td>31 lições, laboratório de sólidos 3D, tutor com roteiro</td></tr>
+<tr><td><b>Já vem com</b></td><td>31 lições, laboratório de sólidos 3D, tutor offline para os temas incluídos (não precisa de IA, só em inglês)</td></tr>
 <tr><td><b>Revisão</b></td><td>FSRS-6, no seu computador</td></tr>
 <tr><td><b>Interface</b></td><td>Inglês, russo, alemão, espanhol, português do Brasil; tema escuro e claro</td></tr>
 <tr><td><b>Seus dados</b></td><td>Um arquivo SQLite no seu computador; sincronização criptografada opcional pelo seu próprio bucket</td></tr>
@@ -225,7 +225,7 @@ O script entra sozinho no dev shell do [flake.nix](flake.nix).
 - A versão 0.1 é um lançamento inicial de um projeto pequeno. Ainda há arestas a aparar. Mantenha backups.
 - Nenhum efeito do Crastum sobre o aprendizado foi medido.
 - Os builds de Windows e macOS não foram testados manualmente.
-- Das 31 lições, 22 estão apenas em inglês e russo. Com a interface em português, elas aparecem em inglês. O tutor com roteiro lê apenas inglês. Um modelo conectado responde no idioma em que você escrever.
+- Das 31 lições, 22 estão apenas em inglês e russo. Com a interface em português, elas aparecem em inglês. O tutor offline lê apenas inglês. Um modelo conectado responde no idioma em que você escrever.
 - Outros números no dia seguinte vêm com as 24 lições mais novas e com as tarefas escritas por um modelo. As sete lições mais antigas repetem a mesma tarefa.
 - Não verificado: uma resposta completa do Codex CLI e do Gemini CLI (testados apenas sem login) e a opção de chaveiro com um chaveiro de sistema real.
 

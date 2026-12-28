@@ -33,7 +33,7 @@ Conecta Claude Code, Codex CLI, Gemini CLI, Ollama o una clave API y pregunta en
 
 ## 3. Respondes sin ayuda
 
-Cada lección trae sus ejercicios. Una conversación te da de uno a tres, creados a partir de lo que se dijo. Las respuestas inequívocas las corrige la app en tu equipo, no la IA que te explicó el tema.
+Cada lección trae sus ejercicios. Una conversación te da de uno a tres, creados a partir de lo que se dijo. Las respuestas inequívocas las corrige la app en tu equipo, no la IA que te explicó el tema. Una explicación con tus propias palabras va al modelo que conectes: la compara con los puntos clave, y su opinión nunca cambia tus repasos.
 
 ## 4. Al día siguiente vuelve a preguntar
 
@@ -60,7 +60,7 @@ Reúne temas en una carpeta y ponle la fecha del examen. Ningún repaso se progr
 <table>
 <tr><td><b>Funciona en</b></td><td>Linux x86_64, macOS 12 o posterior, Windows</td></tr>
 <tr><td><b>Modelos</b></td><td>Claude Code, Codex CLI, Gemini CLI, Ollama, claves API o ninguno</td></tr>
-<tr><td><b>Incluido</b></td><td>31 lecciones, laboratorio de sólidos 3D, tutor sin conexión con guion</td></tr>
+<tr><td><b>Incluido</b></td><td>31 lecciones, laboratorio de sólidos 3D, tutor sin conexión para los temas incluidos (no necesita IA, solo en inglés)</td></tr>
 <tr><td><b>Repaso</b></td><td>FSRS-6, en tu equipo</td></tr>
 <tr><td><b>Interfaz</b></td><td>Inglés, ruso, alemán, español y portugués de Brasil; oscura y clara</td></tr>
 <tr><td><b>Tus datos</b></td><td>Un archivo SQLite en tu equipo; sincronización cifrada opcional a través de tu propio bucket</td></tr>
@@ -225,7 +225,7 @@ El script entra por sí solo en el entorno de desarrollo de [flake.nix](flake.ni
 - La versión 0.1 es un lanzamiento temprano de un proyecto pequeño. Espera detalles por pulir y guarda copias de seguridad.
 - No se ha medido ningún efecto de Crastum en el aprendizaje.
 - Las compilaciones de Windows y macOS no se han probado a mano.
-- De las 31 lecciones, 22 están solo en inglés y ruso. Con la interfaz en español aparecen en inglés. El tutor con guion solo entiende inglés. Un modelo conectado responde en el idioma en que escribas.
+- De las 31 lecciones, 22 están solo en inglés y ruso. Con la interfaz en español aparecen en inglés. El tutor sin conexión solo entiende inglés. Un modelo conectado responde en el idioma en que escribas.
 - Las 24 lecciones más nuevas y los ejercicios escritos por un modelo traen otros números al día siguiente. Las siete lecciones más antiguas repiten el mismo ejercicio.
 - Sin verificar: una respuesta completa de Codex CLI y Gemini CLI (solo se comprobaron sin sesión iniciada) y la opción del llavero con un llavero real del sistema.
 
