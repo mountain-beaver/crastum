@@ -33,7 +33,7 @@ Noch keine KI? 31 Lektionen und ein 3D-Labor sind schon eingebaut, jeweils mit e
 
 ## 3. Du antwortest allein
 
-Eine Lektion bringt ihre eigenen Aufgaben mit. Ein Gespräch gibt dir eine bis drei, gebaut aus dem, was gesagt wurde. Eine eindeutige Antwort bewertet die App auf deinem Computer, nicht die KI, die es dir erklärt hat.
+Eine Lektion bringt ihre eigenen Aufgaben mit. Ein Gespräch gibt dir eine bis drei, gebaut aus dem, was gesagt wurde. Eine eindeutige Antwort bewertet die App auf deinem Computer, nicht die KI, die es dir erklärt hat. Eine Erklärung in deinen eigenen Worten geht an das verbundene Modell: Es vergleicht sie mit den Kernpunkten, und sein Urteil ändert nie deine Wiederholungen.
 
 ## 4. Am nächsten Tag fragt Crastum wieder
 
@@ -60,7 +60,7 @@ Leg Themen in einen Ordner und gib ihm einen Prüfungstermin. Keine Wiederholung
 <table>
 <tr><td><b>Läuft auf</b></td><td>Linux x86_64, macOS 12 oder neuer, Windows</td></tr>
 <tr><td><b>Modelle</b></td><td>Claude Code, Codex CLI, Gemini CLI, Ollama, API-Schlüssel oder keines</td></tr>
-<tr><td><b>Eingebaut</b></td><td>31 Lektionen, Labor mit 3D-Körpern, Tutor mit festem Skript</td></tr>
+<tr><td><b>Eingebaut</b></td><td>31 Lektionen, Labor mit 3D-Körpern, Offline-Tutor für die eingebauten Themen (ohne KI, nur auf Englisch)</td></tr>
 <tr><td><b>Wiederholung</b></td><td>FSRS-6, auf deinem Computer</td></tr>
 <tr><td><b>Oberfläche</b></td><td>Englisch, Russisch, Deutsch, Spanisch, brasilianisches Portugiesisch; dunkel und hell</td></tr>
 <tr><td><b>Deine Daten</b></td><td>Eine SQLite-Datei auf deinem Computer; auf Wunsch verschlüsselter Sync über deinen eigenen Bucket</td></tr>
@@ -225,7 +225,7 @@ Das Skript wechselt selbst in die Dev-Shell von [flake.nix](flake.nix).
 - Version 0.1 ist eine frühe Version eines kleinen Projekts. Rechne mit Ecken und Kanten und behalte Backups.
 - Eine Wirkung von Crastum auf das Lernen wurde nicht gemessen.
 - Die Builds für Windows und macOS wurden nicht von Hand ausprobiert.
-- Von den 31 Lektionen gibt es 22 nur auf Englisch und Russisch. In einer deutschen Oberfläche erscheinen sie auf Englisch. Der Tutor mit festem Skript liest nur Englisch. Ein verbundenes Modell antwortet in der Sprache, in der du schreibst.
+- Von den 31 Lektionen gibt es 22 nur auf Englisch und Russisch. In einer deutschen Oberfläche erscheinen sie auf Englisch. Der Offline-Tutor liest nur Englisch. Ein verbundenes Modell antwortet in der Sprache, in der du schreibst.
 - Andere Zahlen am nächsten Tag gibt es in den 24 neueren Lektionen und bei Aufgaben, die ein Modell geschrieben hat. Die sieben älteren Lektionen wiederholen dieselbe Aufgabe.
 - Nicht geprüft: eine vollständige Antwort von Codex CLI und Gemini CLI (nur ohne Anmeldung getestet) und die Schlüsselbund-Option mit einem echten System-Schlüsselbund.
 
