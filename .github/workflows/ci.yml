@@ -243,11 +243,13 @@ jobs:
         run: cargo-audit audit
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: ${{ !cancelled() }}
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
 
       - name: Install pnpm
+        if: ${{ !cancelled() }}
         run: npm install --global "pnpm@${PNPM_VERSION}"
 
       # From moderate up: DOMPurify, which guards model output, gets XSS advisories of that
