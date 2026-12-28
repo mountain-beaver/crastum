@@ -96,6 +96,8 @@ Não há conta, análise de uso nem servidor nosso. Os dados saem do seu computa
 | Você pede tarefas | O título do tópico, até 16 mensagens, o seu pedido, até 12 perguntas anteriores deste tópico, até cinco erros recentes com as suas respostas erradas e as ideias da última verificação que ainda não foram verificadas | O modelo de IA que você conectar |
 | Você responde com as suas palavras | A tarefa, os pontos que ela espera encontrar e a sua resposta | O modelo de IA que você conectar |
 | Um tópico novo seu recebe a primeira resposta completa | Essa pergunta e essa resposta, mais uma vez, para que o modelo dê ao tópico um título, uma matéria e palavras de busca | O modelo de IA que você conectar |
+| Um tópico fica longo | As mensagens mais antigas dele e o resumo anterior, para que o modelo escreva um resumo curto; as mensagens seguintes levam esse resumo | O modelo de IA que você conectar |
+| Você pede que um desenho seja feito de outro jeito | O desenho, o texto da resposta em volta dele e o motivo que você escolheu | O modelo de IA que você conectar |
 | Você pede um plano | Seu objetivo do jeito que você escreveu, a matéria dele e o idioma da interface | O modelo de IA que você conectar |
 | Você conecta um modelo ou testa a conexão | Nenhum texto seu: uma requisição da lista de modelos, ou da versão do programa e da situação do login | O modelo de IA que você conectar |
 | A sincronização está ligada | Cópias criptografadas dos seus dados. O armazenamento ainda vê tamanhos de arquivo, horários e IDs de dispositivo | Seu próprio bucket |

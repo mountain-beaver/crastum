@@ -96,6 +96,8 @@ Es gibt kein Konto, keine Analyse und keinen Server von uns. Daten verlassen dei
 | Du bittest um Aufgaben | Der Titel des Themas, bis zu 16 Beiträge, deine Bitte, bis zu 12 frühere Fragen zu diesem Thema, bis zu fünf letzte Fehler mit deinen falschen Antworten und die Gedanken der letzten Prüfung, die noch nicht geprüft sind | An das Modell, das du verbindest |
 | Du antwortest in eigenen Worten | Die Aufgabe, die Punkte, auf die sie achtet, und deine Antwort | An das Modell, das du verbindest |
 | Ein neues Thema von dir bekommt seine erste vollständige Antwort | Diese Frage und diese Antwort, noch einmal, damit das Modell dem Thema einen Titel, ein Fach und Suchwörter gibt | An das Modell, das du verbindest |
+| Ein Thema wird lang | Seine älteren Beiträge und die bisherige Zusammenfassung, damit das Modell eine kurze Zusammenfassung schreibt; spätere Nachrichten enthalten diese Zusammenfassung | An das Modell, das du verbindest |
+| Du lässt eine Zeichnung anders zeichnen | Die Zeichnung, der Text der Antwort um sie herum und der Grund, den du gewählt hast | An das Modell, das du verbindest |
 | Du bittest um einen Plan | Dein Ziel, so wie du es geschrieben hast, sein Fach und die Sprache der Oberfläche | An das Modell, das du verbindest |
 | Du verbindest ein Modell oder testest die Verbindung | Keiner deiner Texte: eine Anfrage nach der Liste der Modelle oder nach Version und Anmeldestatus des Programms | An das Modell, das du verbindest |
 | Sync ist an | Verschlüsselte Kopien deiner Daten. Der Speicher sieht trotzdem Dateigrößen, Zeiten und Gerätekennungen | An deinen eigenen Bucket |
