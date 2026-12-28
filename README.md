@@ -33,7 +33,7 @@ No AI yet? Thirty-one lessons and a 3D lab are built in, each with a model you m
 
 ## 3. You answer on your own
 
-A lesson brings its own tasks. A conversation gives you one to three, built from what was said. The app grades a definite answer on your computer, not the AI that taught you.
+A lesson brings its own tasks. A conversation gives you one to three, built from what was said. The app grades a definite answer on your computer, An explanation in your own words goes to the model you connect: it compares your answer with the key points, and its opinion never changes your reviews.
 
 ## 4. The next day it asks again
 
@@ -60,7 +60,7 @@ Put topics into a folder and give it a test date. No review is planned later tha
 <table>
 <tr><td><b>Runs on</b></td><td>Linux x86_64, macOS 12 or newer, Windows</td></tr>
 <tr><td><b>Models</b></td><td>Claude Code, Codex CLI, Gemini CLI, Ollama, API keys, or none</td></tr>
-<tr><td><b>Built in</b></td><td>31 lessons, 3D solids lab, scripted tutor</td></tr>
+<tr><td><b>Built in</b></td><td>31 lessons, 3D solids lab, offline tutor for the built-in topics (no AI needed, English only)r</td></tr>
 <tr><td><b>Review</b></td><td>FSRS-6, on your computer</td></tr>
 <tr><td><b>Interface</b></td><td>English, Russian, German, Spanish, Brazilian Portuguese; dark and light</td></tr>
 <tr><td><b>Your data</b></td><td>One SQLite file on your computer; optional encrypted sync through your own bucket</td></tr>
@@ -225,7 +225,7 @@ The script enters the dev shell of [flake.nix](flake.nix) by itself.
 - Version 0.1 is an early release by a small project. Expect rough edges and keep backups.
 - No effect of Crastum on learning has been measured.
 - The Windows and macOS builds have not been tried by hand.
-- Of the 31 lessons, 22 are in English and Russian only. The other nine have every language of the app. The scripted tutor reads English only. A connected model answers in the language you write.
+- Of the 31 lessons, 22 are in English and Russian only. The other nine have every language of the app. The offline tutor reads English only. A connected model answers in the language you write.
 - Other numbers on the next day come with the 24 newer lessons and with tasks written by a model. The seven older lessons repeat the same task.
 - Not verified: a full reply from Codex CLI and Gemini CLI (checked only without a sign-in), and the keyring option with a real system keyring.
 
